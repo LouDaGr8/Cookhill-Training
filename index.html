@@ -1,46 +1,41 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Cookhill CC — Senior Training Session Builder</title>
+  <title>Cookhill CC — Senior Session Builder</title>
 
-  <!-- Mobile Web App / Add to Home Screen Meta Tags -->
+  <!-- PWA & Mobile "Add to Home Screen" Meta Tags (Cookhill Navy #0C2340) -->
+  <meta name="theme-color" content="#0C2340" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Cookhill Training" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#0C2340" />
+  <meta name="application-name" content="Cookhill Training" />
 
-  <!-- Inline SVG Club Crest Favicon & Apple Touch Icon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230C2340'/%3E%3Cpath d='M50 14 L82 26 V52 C82 71 67 84 50 90 C33 84 18 71 18 52 V26 Z' fill='none' stroke='%2389CFF0' stroke-width='5'/%3E%3Ctext x='50' y='53' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='800' font-size='22'%3ECCC%3C/text%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%2389CFF0' font-family='sans-serif' font-weight='700' font-size='11'%3E1946%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230C2340'/%3E%3Cpath d='M50 14 L82 26 V52 C82 71 67 84 50 90 C33 84 18 71 18 52 V26 Z' fill='none' stroke='%2389CFF0' stroke-width='5'/%3E%3Ctext x='50' y='53' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='800' font-size='22'%3ECCC%3C/text%3E%3Ctext x='50' y='72' text-anchor='middle' fill='%2389CFF0' font-family='sans-serif' font-weight='700' font-size='11'%3E1946%3C/text%3E%3C/svg%3E" />
-
-  <!-- Load Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Load Google Fonts: League Spartan (Headings) & Lato (Body) -->
+  <!-- Cookhill CC Brand Typography: League Spartan (Headings) & Lato (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=League+Spartan:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=League+Spartan:wght@600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            heading: ['"League Spartan"', 'system-ui', 'sans-serif'],
-            sans: ['"Lato"', 'system-ui', 'sans-serif'],
-          },
           colors: {
             cookhill: {
-              navy: '#0C2340',
-              navyLight: '#15345B',
-              babyBlue: '#89CFF0',
-              babyBlueSoft: '#EBF7FD',
-              white: '#FFFFFF',
-              bg: '#F4F7FA',
+              navy: "#0C2340",
+              navyLight: "#16355C",
+              babyBlue: "#89CFF0",
+              babyBlueSoft: "#E6F4FC",
+              white: "#FFFFFF",
+              bg: "#F3F6FA"
             }
+          },
+          fontFamily: {
+            heading: ["'League Spartan'", "sans-serif"],
+            sans: ["'Lato'", "sans-serif"]
           }
         }
       }
@@ -48,11 +43,15 @@
   </script>
 
   <style>
-    h1, h2, h3, h4, .font-brand-heading {
-      font-family: 'League Spartan', system-ui, sans-serif;
+    body {
+      font-family: 'Lato', sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Custom range slider styled in Cookhill Navy & Baby Blue */
+    h1, h2, h3, h4, .font-brand-heading {
+      font-family: 'League Spartan', sans-serif;
+    }
+
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -61,28 +60,24 @@
     }
     input[type="range"]::-webkit-slider-runnable-track {
       height: 10px;
-      border-radius: 999px;
-      background: #DCE6F1;
+      border-radius: 9999px;
+      background: #CBD5E1;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
+      margin-top: -9px;
       height: 28px;
       width: 28px;
       border-radius: 50%;
       background: #0C2340;
       border: 3px solid #89CFF0;
-      margin-top: -9px;
       box-shadow: 0 2px 6px rgba(12, 35, 64, 0.35);
-      transition: transform 0.15s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:active {
-      transform: scale(1.12);
     }
     input[type="range"]::-moz-range-track {
       height: 10px;
-      border-radius: 999px;
-      background: #DCE6F1;
+      border-radius: 9999px;
+      background: #CBD5E1;
     }
     input[type="range"]::-moz-range-thumb {
       height: 28px;
@@ -92,26 +87,189 @@
       border: 3px solid #89CFF0;
       box-shadow: 0 2px 6px rgba(12, 35, 64, 0.35);
     }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.32s ease-in-out;
+    }
   </style>
 </head>
 <body class="bg-cookhill-bg text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ========================================================= -->
+  <!-- SPLASH SCREEN: PLAYERS VS. CAPTAINS (PIN PROTECTED)       -->
+  <!-- ========================================================= -->
+  <section
+    id="splash-screen"
+    class="fixed inset-0 z-40 bg-cookhill-navy text-cookhill-white flex flex-col justify-between overflow-y-auto px-4 py-8"
+  >
+    <div class="max-w-md w-full mx-auto my-auto space-y-6">
+      <!-- Brand Crest & Club Title -->
+      <div class="text-center space-y-3">
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-cookhill-navyLight border-2 border-cookhill-babyBlue p-3.5 flex items-center justify-center shadow-lg">
+          <img
+            src="./logo-white.png"
+            alt="Cookhill CC Crest"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div style="display:none;" class="w-full h-full items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true">
+              <path d="M32 4 L56 13 V32 C56 46 45 55 32 60 C19 55 8 46 8 32 V13 Z" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+              <line x1="22" y1="43" x2="42" y2="21" stroke="#89CFF0" stroke-width="3" stroke-linecap="round"/>
+              <line x1="42" y1="43" x2="22" y2="21" stroke="#89CFF0" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="32" cy="19" r="3.5" fill="#FFFFFF"/>
+              <text x="32" y="51" text-anchor="middle" fill="#FFFFFF" font-family="League Spartan, sans-serif" font-weight="800" font-size="11">CCC</text>
+            </svg>
+          </div>
+        </div>
+
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-cookhill-babyBlue text-cookhill-navy font-brand-heading text-xs font-extrabold uppercase tracking-wider">
+            Est. 1946 • The HBMG • One Club
+          </span>
+          <h1 class="font-brand-heading text-2xl sm:text-3xl font-extrabold tracking-wide text-cookhill-white mt-2.5 leading-tight">
+            Cookhill Cricket Club
+          </h1>
+          <p class="text-sm font-bold text-cookhill-babyBlue mt-0.5">
+            Senior Training Hub • The Roosters
+          </p>
+        </div>
+      </div>
+
+      <!-- Role Selection Cards -->
+      <div class="space-y-3.5 pt-1">
+        <!-- Players: Instant Access to Drill Library -->
+        <button
+          type="button"
+          onclick="window.enterPlayerMode()"
+          class="w-full p-5 rounded-2xl bg-cookhill-white text-cookhill-navy border-2 border-cookhill-babyBlue shadow-xl hover:bg-cookhill-babyBlueSoft active:scale-[0.99] transition-all text-left flex items-center justify-between gap-4"
+        >
+          <div class="space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-cookhill-babyBlue text-cookhill-navy font-brand-heading text-[10px] font-extrabold uppercase tracking-wider">
+              Instant Access
+            </span>
+            <h2 class="font-brand-heading text-xl font-extrabold text-cookhill-navy leading-snug">
+              Players
+            </h2>
+            <p class="text-xs text-slate-600 font-bold leading-relaxed">
+              View drill setups, top-down pitch diagrams &amp; coaching cues.
+            </p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-cookhill-navy text-cookhill-babyBlue flex items-center justify-center shrink-0 font-brand-heading text-lg font-extrabold">
+            →
+          </div>
+        </button>
+
+        <!-- Captains: PIN-Protected Session Planner -->
+        <button
+          type="button"
+          onclick="window.openPinModal()"
+          class="w-full p-5 rounded-2xl bg-cookhill-navyLight text-cookhill-white border-2 border-cookhill-babyBlue/50 hover:border-cookhill-babyBlue active:scale-[0.99] transition-all text-left flex items-center justify-between gap-4"
+        >
+          <div class="space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-cookhill-white/10 text-cookhill-babyBlue font-brand-heading text-[10px] font-extrabold uppercase tracking-wider">
+              🔒 PIN Protected
+            </span>
+            <h2 class="font-brand-heading text-xl font-extrabold text-cookhill-white leading-snug">
+              Captains
+            </h2>
+            <p class="text-xs text-cookhill-babyBlue/90 font-bold leading-relaxed">
+              Session Builder, Quick Start planner, kit lists &amp; WhatsApp export.
+            </p>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-cookhill-babyBlue text-cookhill-navy flex items-center justify-center shrink-0 font-brand-heading text-base font-extrabold">
+            PIN
+          </div>
+        </button>
+      </div>
+
+      <p class="text-center text-[11px] text-cookhill-babyBlue/75 font-bold pt-2">
+        1st XI &amp; 2nd XI Senior Squad • #CookhillCC #OneClub #TheRoosters
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- CAPTAINS 4-DIGIT PIN KEYPAD MODAL                         -->
+  <!-- ========================================================= -->
+  <div
+    id="pin-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pin-modal-title"
+    class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4"
+    onclick="if (event.target === this) window.closePinModal();"
+  >
+    <div id="pin-card" class="bg-cookhill-white w-full max-w-xs rounded-3xl shadow-2xl border-2 border-cookhill-babyBlue overflow-hidden">
+      <div class="bg-cookhill-navy text-cookhill-white px-4 py-3.5 flex items-center justify-between border-b-2 border-cookhill-babyBlue">
+        <div>
+          <h3 id="pin-modal-title" class="font-brand-heading text-base font-extrabold tracking-wide">
+            Captains' PIN Access
+          </h3>
+          <p class="text-[11px] text-cookhill-babyBlue font-bold">Enter 4-digit club PIN</p>
+        </div>
+        <button
+          type="button"
+          onclick="window.closePinModal()"
+          aria-label="Close PIN keypad"
+          class="w-8 h-8 rounded-lg bg-cookhill-navyLight hover:bg-cookhill-babyBlue hover:text-cookhill-navy text-cookhill-white font-extrabold flex items-center justify-center transition"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- 4-Dot Visual Indicator -->
+        <div class="flex items-center justify-center gap-3.5 py-2" id="pin-dots">
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-cookhill-navy bg-transparent transition-all"></span>
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-cookhill-navy bg-transparent transition-all"></span>
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-cookhill-navy bg-transparent transition-all"></span>
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-cookhill-navy bg-transparent transition-all"></span>
+        </div>
+
+        <p id="pin-error-text" class="hidden text-center text-xs font-extrabold text-rose-600">
+          Incorrect PIN — try again
+        </p>
+
+        <!-- Numeric Keypad (0-9, Clear, Backspace) -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" onclick="window.pressPinDigit('1')" class="font-brand-heading py-3.5 rounded-xl bg-cookhill-bg hover:bg-cookhill-babyBlueSoft active:bg-cookhill-babyBlue text-cookhill-navy font-extrabold text-xl border border-slate-200 transition">1</button>
+          <button type="button" onclick="window.pressPinDigit('2')" class="font-brand-heading py-3.5 rounded-xl bg-cookhill-bg hover:bg-cookhill-babyBlueSoft active:bg-cookhill-babyBlue text-cookhill-navy font-extrabold text-xl border border-slate-200 transition">2</button>
+          <button type="button" onclick="window.pressPinDigit('3')" class="font-brand-heading py-3.5 rounded-xl bg-cookhill-bg hover:bg-cookhill-babyBlueSoft active:bg-cookhill-babyBlue text-cookhill-navy font-extrabold text-xl border border-slate-200 transition">3</button>
+          <button type="button" onclick="window.pressPinDigit('4')" class="font-brand-heading py-3.5 rounded-xl bg-cookhill-bg hover:bg-cookhill-babyBlueSoft active:bg-cookhill-babyBlue text-cookhill-navy font-extrabold text-xl border border-slate-200 transition">4</button>
+          <button type="button" onclick="window.pressPinDigit('5')" class="font-brand-heading py-3.5 rounded-xl bg-cookhill-bg hover:bg-cookhill-babyBlueSoft active:bg-cookhill-babyBlue text-cookhill-navy font-extrabold text-xl border border-slate-200 transition">5</button>
+          <button type="button" onclick="window.pressPinDigit('6')" class="font-brand-heading py-3.5 rounded-xl bg-cookhill-bg hover:bg-cookhill-babyBlueSoft active:bg-cookhill-babyBlue text-cookhill-navy font-extrabold text-xl border border-slate-200 transition">6</button>
+          <button type="button" onclick="window.pressPinDigit('7')" class="font-brand-heading py-3.5 rounded-xl bg-cookhill-bg hover:bg-cookhill-babyBlueSoft active:bg-cookhill-babyBlue text-cookhill-navy font-extrabold text-xl border border-slate-200 transition">7</button>
+          <button type="button" onclick="window.pressPinDigit('8')" class="font-brand-heading py-3.5 rounded-xl bg-cookhill-bg hover:bg-cookhill-babyBlueSoft active:bg-cookhill-babyBlue text-cookhill-navy font-extrabold text-xl border border-slate-200 transition">8</button>
+          <button type="button" onclick="window.pressPinDigit('9')" class="font-brand-heading py-3.5 rounded-xl bg-cookhill-bg hover:bg-cookhill-babyBlueSoft active:bg-cookhill-babyBlue text-cookhill-navy font-extrabold text-xl border border-slate-200 transition">9</button>
+          <button type="button" onclick="window.clearPinInput()" class="font-brand-heading py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold text-xs uppercase tracking-wider border border-slate-200 transition">Clear</button>
+          <button type="button" onclick="window.pressPinDigit('0')" class="font-brand-heading py-3.5 rounded-xl bg-cookhill-bg hover:bg-cookhill-babyBlueSoft active:bg-cookhill-babyBlue text-cookhill-navy font-extrabold text-xl border border-slate-200 transition">0</button>
+          <button type="button" onclick="window.backspacePinDigit()" aria-label="Backspace" class="font-brand-heading py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-cookhill-navy font-extrabold text-base border border-slate-200 transition">⌫</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ========================================================= -->
   <!-- COOKHILL CC BRAND HEADER                                  -->
   <!-- ========================================================= -->
   <header class="bg-cookhill-navy text-cookhill-white sticky top-0 z-30 shadow-md border-b-2 border-cookhill-babyBlue">
     <div class="max-w-2xl mx-auto px-4 pt-3.5 pb-3">
-      <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center justify-between gap-2.5">
         <div class="flex items-center gap-3 min-w-0">
           <!-- Crest Box with >=20% Clear Exclusion Space per Brand Guide v2.1 -->
           <div class="w-12 h-12 rounded-xl bg-cookhill-navyLight border border-cookhill-babyBlue/50 p-2 flex items-center justify-center shrink-0 shadow-inner">
             <img
-              src="logo-white.png"
+              src="./logo-white.png"
               alt="Cookhill CC Crest"
               class="w-full h-full object-contain"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
-            <!-- Bespoke Inverse White & Baby Blue Fallback Crest -->
             <div style="display:none;" class="w-full h-full items-center justify-center">
               <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true">
                 <path d="M32 4 L56 13 V32 C56 46 45 55 32 60 C19 55 8 46 8 32 V13 Z" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
@@ -128,19 +286,28 @@
               <span class="font-brand-heading text-lg sm:text-xl font-extrabold tracking-wide text-cookhill-white leading-none">
                 COOKHILL CC
               </span>
-              <span class="px-2 py-0.5 rounded bg-cookhill-babyBlue text-cookhill-navy font-brand-heading text-[10px] font-extrabold uppercase tracking-wider">
-                Est. 1946
+              <span id="role-header-badge" class="px-2 py-0.5 rounded bg-cookhill-babyBlue text-cookhill-navy font-brand-heading text-[10px] font-extrabold uppercase tracking-wider">
+                Captains
               </span>
             </div>
             <p class="text-[11px] sm:text-xs text-cookhill-babyBlue font-bold truncate mt-1">
-              The Roosters • Senior Training Session Builder • The HBMG
+              The Roosters • 1st XI &amp; 2nd XI • The HBMG
             </p>
           </div>
         </div>
+
+        <!-- Switch Role / Lock Button -->
+        <button
+          type="button"
+          onclick="window.switchRole()"
+          class="font-brand-heading shrink-0 py-2 px-3 rounded-xl bg-cookhill-navyLight hover:bg-cookhill-babyBlue hover:text-cookhill-navy text-cookhill-white text-xs font-extrabold border border-cookhill-babyBlue/60 transition"
+        >
+          Switch Role
+        </button>
       </div>
 
-      <!-- Navigation Tabs -->
-      <nav class="grid grid-cols-2 gap-2 mt-3.5 bg-slate-950/40 p-1 rounded-xl border border-white/10" role="tablist">
+      <!-- Navigation Tabs (Shown in Captains Mode; Hidden in Players Mode) -->
+      <nav id="captain-nav-tabs" class="grid grid-cols-2 gap-2 mt-3.5 bg-slate-950/40 p-1 rounded-xl border border-white/10" role="tablist">
         <button
           id="tab-builder"
           type="button"
@@ -165,198 +332,204 @@
   <main class="flex-1 max-w-2xl w-full mx-auto px-4 py-5 pb-12">
 
     <!-- ========================================================= -->
-    <!-- VIEW 1: SESSION BUILDER                                   -->
+    <!-- VIEW 1: SESSION BUILDER (CAPTAINS ONLY)                   -->
     <!-- ========================================================= -->
     <section id="view-builder" class="space-y-4">
 
-      <!-- Controls Card -->
+      <!-- Control Card -->
       <div class="bg-cookhill-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/90 space-y-5">
 
-        <!-- 1. Session Mode -->
+        <!-- 1. Mode Selector -->
         <div>
           <label class="font-brand-heading block text-xs font-extrabold uppercase tracking-wider text-cookhill-navy/70 mb-2">
             1. Session Mode
           </label>
           <div class="grid grid-cols-2 gap-2.5">
             <button
-              type="button"
               id="mode-quickstart"
+              type="button"
               onclick="window.setMode('quickstart')"
               class="p-3.5 rounded-xl border-2 text-left transition-all flex flex-col justify-between bg-cookhill-babyBlueSoft border-cookhill-navy shadow-sm"
             >
-              <div class="flex items-center justify-between w-full">
-                <span class="font-brand-heading text-xs font-extrabold uppercase text-cookhill-navy">⚡ Player-Led</span>
-                <span class="w-2.5 h-2.5 rounded-full bg-cookhill-babyBlue border border-cookhill-navy"></span>
+              <div class="flex items-center justify-between w-full mb-1">
+                <span class="text-lg">⚡</span>
+                <span class="font-brand-heading text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cookhill-babyBlue text-cookhill-navy">
+                  Player-Led
+                </span>
               </div>
-              <span class="font-brand-heading text-base font-extrabold text-cookhill-navy mt-1 leading-snug">Quick Start</span>
-              <span class="text-[11px] text-slate-600 mt-0.5">Warm-up + Opening Drills</span>
+              <div class="font-brand-heading font-extrabold text-sm sm:text-base text-cookhill-navy leading-snug">Quick Start</div>
+              <div class="text-xs text-slate-600 mt-0.5">Warm-up + 1 to 3 drills</div>
             </button>
 
             <button
-              type="button"
               id="mode-full"
+              type="button"
               onclick="window.setMode('full')"
               class="p-3.5 rounded-xl border-2 text-left transition-all flex flex-col justify-between bg-cookhill-white border-slate-200 hover:border-cookhill-babyBlue"
             >
-              <div class="flex items-center justify-between w-full">
-                <span class="font-brand-heading text-xs font-extrabold uppercase text-slate-500">📋 Structured</span>
+              <div class="flex items-center justify-between w-full mb-1">
+                <span class="text-lg">📋</span>
+                <span class="font-brand-heading text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cookhill-navy text-cookhill-white">
+                  30–120m
+                </span>
               </div>
-              <span class="font-brand-heading text-base font-extrabold text-cookhill-navy mt-1 leading-snug">Full Session</span>
-              <span class="text-[11px] text-slate-500 mt-0.5">30–120 min multi-block</span>
+              <div class="font-brand-heading font-extrabold text-sm sm:text-base text-cookhill-navy leading-snug">Full Session</div>
+              <div class="text-xs text-slate-600 mt-0.5">Complete structured plan</div>
             </button>
           </div>
 
-          <!-- Explanatory Quick Start Banner -->
+          <!-- Quick Start Banner -->
           <div
             id="quickstart-banner"
-            class="mt-3 p-3.5 rounded-xl bg-cookhill-babyBlueSoft border border-cookhill-babyBlue text-cookhill-navy text-xs flex items-start gap-2.5"
+            class="mt-3 p-3.5 rounded-xl bg-cookhill-babyBlueSoft border border-cookhill-babyBlue text-cookhill-navy text-xs space-y-1.5"
           >
-            <span class="text-base leading-none shrink-0 mt-0.5">⚡</span>
-            <p class="leading-relaxed">
-              <strong class="font-extrabold">Quick Start Mode:</strong> Designed for player-led warm-up and initial drills when captains are running late—or before moving straight into open batting &amp; bowling nets.
-            </p>
+            <div class="flex items-center gap-2 font-brand-heading font-extrabold text-cookhill-navy text-sm">
+              <span>📣</span>
+              <span>When to use Quick Start</span>
+            </div>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700 leading-relaxed">
+              <li><strong>Captains delayed:</strong> Players can lead the warm-up and opening drill(s) before captains arrive.</li>
+              <li><strong>Open nets session:</strong> Run a sharp structured warm-up &amp; drill block before moving straight into batting &amp; bowling nets.</li>
+            </ul>
           </div>
         </div>
 
-        <!-- 2. Dynamic Duration Selector -->
-        <div class="pt-1 border-t border-slate-100">
-          <!-- A. Player-Led Duration (Quick Start Only — 15m increments) -->
-          <div id="quickstart-duration-section" class="p-3.5 rounded-xl bg-cookhill-babyBlueSoft/80 border-2 border-cookhill-babyBlue">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <label class="font-brand-heading text-xs font-extrabold uppercase tracking-wider text-cookhill-navy flex items-center gap-1.5">
-                <span>⚡ 2. Player-Led Duration</span>
-              </label>
-              <span class="px-2 py-0.5 rounded-md bg-cookhill-navy text-cookhill-babyBlue font-brand-heading text-[10px] font-extrabold uppercase tracking-wider">
-                15m Increments
-              </span>
-            </div>
-            <div class="grid grid-cols-4 gap-2">
-              <button
-                type="button"
-                data-qs-duration="15"
-                onclick="window.setQuickStartDuration(15)"
-                class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-white text-cookhill-navy border-cookhill-babyBlue hover:border-cookhill-navy"
-              >
-                <span class="font-brand-heading block text-sm font-extrabold">15m</span>
-                <span class="block text-[10px] font-bold opacity-75">Warm-up</span>
-              </button>
-              <button
-                type="button"
-                data-qs-duration="30"
-                onclick="window.setQuickStartDuration(30)"
-                class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-navy text-cookhill-white border-cookhill-navy shadow-sm"
-              >
-                <span class="font-brand-heading block text-sm font-extrabold">30m</span>
-                <span class="block text-[10px] font-bold text-cookhill-babyBlue">+1 Drill</span>
-              </button>
-              <button
-                type="button"
-                data-qs-duration="45"
-                onclick="window.setQuickStartDuration(45)"
-                class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-white text-cookhill-navy border-cookhill-babyBlue hover:border-cookhill-navy"
-              >
-                <span class="font-brand-heading block text-sm font-extrabold">45m</span>
-                <span class="block text-[10px] font-bold opacity-75">+2 Drills</span>
-              </button>
-              <button
-                type="button"
-                data-qs-duration="60"
-                onclick="window.setQuickStartDuration(60)"
-                class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-white text-cookhill-navy border-cookhill-babyBlue hover:border-cookhill-navy"
-              >
-                <span class="font-brand-heading block text-sm font-extrabold">60m</span>
-                <span class="block text-[10px] font-bold opacity-75">+3 Drills</span>
-              </button>
-            </div>
-            <p id="qs-duration-breakdown" class="text-[11px] font-bold text-cookhill-navy mt-2">
-              Includes: 10m Warm-up + 2m Water Break + 18m Drill 1
-            </p>
-          </div>
-
-          <!-- B. Full Session Length (Full Session Only) -->
-          <div id="duration-section" class="hidden">
-            <label class="font-brand-heading block text-xs font-extrabold uppercase tracking-wider text-cookhill-navy/70 mb-2">
-              2. Session Length
+        <!-- 2A. Player-Led Duration (Shown ONLY when Quick Start is active) -->
+        <div id="quickstart-duration-section" class="pt-1 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2 gap-2">
+            <label class="font-brand-heading block text-xs font-extrabold uppercase tracking-wider text-cookhill-navy">
+              2. Player-Led Duration (15m Increments)
             </label>
-            <div class="grid grid-cols-4 gap-2">
-              <button
-                type="button"
-                data-duration="30"
-                onclick="window.setDuration(30)"
-                class="dur-btn font-brand-heading py-3 rounded-xl border-2 text-sm font-extrabold transition-all bg-cookhill-white text-cookhill-navy border-slate-200"
-              >
-                30m
-              </button>
-              <button
-                type="button"
-                data-duration="60"
-                onclick="window.setDuration(60)"
-                class="dur-btn font-brand-heading py-3 rounded-xl border-2 text-sm font-extrabold transition-all bg-cookhill-navy text-cookhill-white border-cookhill-navy shadow-sm"
-              >
-                60m
-              </button>
-              <button
-                type="button"
-                data-duration="90"
-                onclick="window.setDuration(90)"
-                class="dur-btn font-brand-heading py-3 rounded-xl border-2 text-sm font-extrabold transition-all bg-cookhill-white text-cookhill-navy border-slate-200"
-              >
-                90m
-              </button>
-              <button
-                type="button"
-                data-duration="120"
-                onclick="window.setDuration(120)"
-                class="dur-btn font-brand-heading py-3 rounded-xl border-2 text-sm font-extrabold transition-all bg-cookhill-white text-cookhill-navy border-slate-200"
-              >
-                120m
-              </button>
-            </div>
+            <span class="font-brand-heading text-[11px] font-extrabold text-cookhill-navy bg-cookhill-babyBlue px-2 py-0.5 rounded-md">
+              Quick Start Window
+            </span>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <button
+              type="button"
+              data-qs-duration="15"
+              onclick="window.setQuickStartDuration(15)"
+              class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-white text-cookhill-navy border-cookhill-babyBlue hover:border-cookhill-navy"
+            >
+              <span class="font-brand-heading block text-sm font-extrabold">15m</span>
+              <span class="block text-[10px] font-bold opacity-75">Warm-up</span>
+            </button>
+            <button
+              type="button"
+              data-qs-duration="30"
+              onclick="window.setQuickStartDuration(30)"
+              class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-navy text-cookhill-white border-cookhill-navy shadow-sm"
+            >
+              <span class="font-brand-heading block text-sm font-extrabold">30m</span>
+              <span class="block text-[10px] font-bold text-cookhill-babyBlue">+1 Drill</span>
+            </button>
+            <button
+              type="button"
+              data-qs-duration="45"
+              onclick="window.setQuickStartDuration(45)"
+              class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-white text-cookhill-navy border-cookhill-babyBlue hover:border-cookhill-navy"
+            >
+              <span class="font-brand-heading block text-sm font-extrabold">45m</span>
+              <span class="block text-[10px] font-bold opacity-75">+2 Drills</span>
+            </button>
+            <button
+              type="button"
+              data-qs-duration="60"
+              onclick="window.setQuickStartDuration(60)"
+              class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-white text-cookhill-navy border-cookhill-babyBlue hover:border-cookhill-navy"
+            >
+              <span class="font-brand-heading block text-sm font-extrabold">60m</span>
+              <span class="block text-[10px] font-bold opacity-75">+3 Drills</span>
+            </button>
+          </div>
+          <p id="qs-duration-breakdown" class="text-[11px] text-cookhill-navy font-bold mt-2">
+            Includes: 10m Warm-up + 2m Water Break + 18m Drill 1
+          </p>
+        </div>
+
+        <!-- 2B. Full Session Length (Shown ONLY when Full Session is active) -->
+        <div id="duration-section" class="hidden pt-1 border-t border-slate-100">
+          <label class="font-brand-heading block text-xs font-extrabold uppercase tracking-wider text-cookhill-navy/70 mb-2">
+            2. Session Length
+          </label>
+          <div class="grid grid-cols-4 gap-2">
+            <button
+              type="button"
+              data-duration="30"
+              onclick="window.setDuration(30)"
+              class="dur-btn font-brand-heading py-3 rounded-xl border-2 text-sm font-extrabold transition-all bg-cookhill-white text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue"
+            >
+              30m
+            </button>
+            <button
+              type="button"
+              data-duration="60"
+              onclick="window.setDuration(60)"
+              class="dur-btn font-brand-heading py-3 rounded-xl border-2 text-sm font-extrabold transition-all bg-cookhill-navy text-cookhill-white border-cookhill-navy shadow-sm"
+            >
+              60m
+            </button>
+            <button
+              type="button"
+              data-duration="90"
+              onclick="window.setDuration(90)"
+              class="dur-btn font-brand-heading py-3 rounded-xl border-2 text-sm font-extrabold transition-all bg-cookhill-white text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue"
+            >
+              90m
+            </button>
+            <button
+              type="button"
+              data-duration="120"
+              onclick="window.setDuration(120)"
+              class="dur-btn font-brand-heading py-3 rounded-xl border-2 text-sm font-extrabold transition-all bg-cookhill-white text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue"
+            >
+              120m
+            </button>
           </div>
         </div>
 
         <!-- 3. Session Environment Selector -->
         <div class="pt-1 border-t border-slate-100">
           <label class="font-brand-heading block text-xs font-extrabold uppercase tracking-wider text-cookhill-navy/70 mb-2">
-            3. Session Environment &amp; Kit Source
+            3. Training Environment &amp; Kit Source
           </label>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button
               type="button"
-              data-env="Outdoor Training (The HBMG)"
-              onclick="window.setEnvironment('Outdoor Training (The HBMG)')"
+              data-env="outdoor"
+              onclick="window.setEnvironment('outdoor')"
               class="env-btn py-3 px-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold text-center transition-all bg-cookhill-navy text-cookhill-white border-cookhill-navy shadow-sm"
             >
               Outdoor (The HBMG)
             </button>
             <button
               type="button"
-              data-env="Winter Nets (Indoor)"
-              onclick="window.setEnvironment('Winter Nets (Indoor)')"
+              data-env="indoor"
+              onclick="window.setEnvironment('indoor')"
               class="env-btn py-3 px-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold text-center transition-all bg-cookhill-white text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue"
             >
               Winter Nets (Indoor)
             </button>
             <button
               type="button"
-              data-env="Pre-Match (Away Bag)"
-              onclick="window.setEnvironment('Pre-Match (Away Bag)')"
+              data-env="prematch"
+              onclick="window.setEnvironment('prematch')"
               class="env-btn py-3 px-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold text-center transition-all bg-cookhill-white text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue"
             >
               Pre-Match (Away Bag)
             </button>
           </div>
 
-          <!-- Away Bag Constraint Banner -->
+          <!-- Dynamic Kit Allowance Banner (Populated from equipment.json) -->
           <div
-            id="away-bag-banner"
-            class="hidden mt-3 p-3 rounded-xl bg-cookhill-babyBlueSoft border border-cookhill-babyBlue text-cookhill-navy text-xs flex items-start gap-2.5"
+            id="kit-pool-banner"
+            class="mt-3 p-3 rounded-xl bg-cookhill-babyBlueSoft border border-cookhill-babyBlue text-cookhill-navy text-xs flex items-start gap-2.5"
           >
             <span class="text-base leading-none shrink-0 mt-0.5">🎒</span>
-            <div>
-              <p class="font-extrabold">Restricted to Away Match Bag Kit</p>
-              <p class="text-slate-700 mt-0.5">
-                Max available: <strong>12 Cones, 4 Balls, 1 Katchet Ramp, 1 Set Spring Stumps</strong>. Shed-only drills and station multipliers are capped to fit the bag.
+            <div class="min-w-0">
+              <p id="kit-pool-title" class="font-extrabold">Kit Source: The HBMG Shed &amp; Nets</p>
+              <p id="kit-pool-items" class="text-slate-700 mt-0.5 leading-relaxed">
+                Available: 40 Cones • 24 Cricket Balls • 4 Sets of Stumps • 2 Katchet Ramps • 2 Target Mats
               </p>
             </div>
           </div>
@@ -376,68 +549,58 @@
           </div>
         </div>
 
-        <!-- 4. Squad Numbers (6 to 25+) -->
+        <!-- 4. Squad Turnout (6 to 25+) -->
         <div class="pt-1 border-t border-slate-100">
           <div class="flex items-center justify-between mb-2">
             <label for="player-slider" class="font-brand-heading text-xs font-extrabold uppercase tracking-wider text-cookhill-navy/70">
-              4. Squad Numbers (6–25+)
+              4. Squad Turnout (6 – 25+)
             </label>
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                onclick="window.adjustPlayers(-1)"
-                aria-label="Decrease players"
-                class="w-9 h-9 rounded-xl bg-cookhill-bg hover:bg-cookhill-babyBlueSoft active:bg-cookhill-babyBlue font-extrabold text-cookhill-navy text-lg flex items-center justify-center border border-slate-200 transition"
-              >
-                −
-              </button>
-              <span id="player-count-badge" class="font-brand-heading px-3 py-1.5 rounded-xl bg-cookhill-navy text-cookhill-babyBlue font-extrabold text-sm min-w-[106px] text-center">
-                12 Players
-              </span>
-              <button
-                type="button"
-                onclick="window.adjustPlayers(1)"
-                aria-label="Increase players"
-                class="w-9 h-9 rounded-xl bg-cookhill-bg hover:bg-cookhill-babyBlueSoft active:bg-cookhill-babyBlue font-extrabold text-cookhill-navy text-lg flex items-center justify-center border border-slate-200 transition"
-              >
-                +
-              </button>
-            </div>
+            <span id="player-count-badge" class="font-brand-heading px-3 py-1 rounded-full bg-cookhill-babyBlue text-cookhill-navy text-sm font-extrabold">
+              12 Players
+            </span>
           </div>
 
-          <input
-            id="player-slider"
-            type="range"
-            min="6"
-            max="26"
-            value="12"
-            oninput="window.setPlayers(this.value)"
-            class="w-full my-2"
-          />
-
-          <!-- Quick-Tap Squad Size Presets -->
-          <div class="grid grid-cols-5 gap-1.5 mt-1.5">
-            <button type="button" onclick="window.setPlayers(8)" data-preset="8" class="preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue">
-              8
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              onclick="window.adjustPlayers(-1)"
+              aria-label="Decrease players"
+              class="w-11 h-11 rounded-xl bg-cookhill-bg hover:bg-cookhill-babyBlueSoft active:bg-cookhill-babyBlue text-cookhill-navy font-extrabold text-xl flex items-center justify-center shrink-0 transition"
+            >
+              −
             </button>
-            <button type="button" onclick="window.setPlayers(12)" data-preset="12" class="preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-navy text-cookhill-white border-cookhill-navy">
-              12
-            </button>
-            <button type="button" onclick="window.setPlayers(16)" data-preset="16" class="preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue">
-              16
-            </button>
-            <button type="button" onclick="window.setPlayers(20)" data-preset="20" class="preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue">
-              20
-            </button>
-            <button type="button" onclick="window.setPlayers(26)" data-preset="26" class="preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue">
-              25+
+            <input
+              id="player-slider"
+              type="range"
+              min="6"
+              max="26"
+              value="12"
+              oninput="window.setPlayers(this.value)"
+              class="w-full"
+            />
+            <button
+              type="button"
+              onclick="window.adjustPlayers(1)"
+              aria-label="Increase players"
+              class="w-11 h-11 rounded-xl bg-cookhill-bg hover:bg-cookhill-babyBlueSoft active:bg-cookhill-babyBlue text-cookhill-navy font-extrabold text-xl flex items-center justify-center shrink-0 transition"
+            >
+              +
             </button>
           </div>
 
-          <!-- Dynamic Group Split Hint -->
-          <p id="squad-split-hint" class="text-[11px] font-bold text-cookhill-navy mt-2 flex items-center gap-1.5">
-            <span class="text-cookhill-babyBlue bg-cookhill-navy rounded-full w-4 h-4 inline-flex items-center justify-center text-[10px]">✓</span>
-            <span>Single squad size—runs <strong>1 station</strong> per drill with high reps.</span>
+          <!-- Quick Squad Size Presets -->
+          <div class="grid grid-cols-5 gap-1.5 mt-2.5">
+            <button type="button" onclick="window.setPlayers(8)" data-preset="8" class="preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue">8</button>
+            <button type="button" onclick="window.setPlayers(12)" data-preset="12" class="preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-navy text-cookhill-white border-cookhill-navy shadow-sm">12</button>
+            <button type="button" onclick="window.setPlayers(16)" data-preset="16" class="preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue">16</button>
+            <button type="button" onclick="window.setPlayers(20)" data-preset="20" class="preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue">20</button>
+            <button type="button" onclick="window.setPlayers(26)" data-preset="26" class="preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue">25+</button>
+          </div>
+
+          <!-- Dynamic Station Split Info Callout -->
+          <p id="squad-split-hint" class="text-[11px] text-slate-600 mt-2 flex items-center gap-1.5 font-bold">
+            <span class="text-cookhill-babyBlue bg-cookhill-navy rounded-full w-4 h-4 inline-flex items-center justify-center text-[10px]">⚡</span>
+            <span>Large squad (12)—auto-splits into <strong>2 parallel stations</strong> where kit allows.</span>
           </p>
         </div>
 
@@ -449,191 +612,189 @@
           <div class="grid grid-cols-3 gap-2 bg-cookhill-bg p-1.5 rounded-xl border border-slate-200/80">
             <button
               type="button"
-              data-intensity="Fun"
-              onclick="window.setIntensity('Fun')"
-              class="int-btn py-2.5 px-2 rounded-lg text-sm font-bold transition-all text-slate-600"
+              data-intensity="Fun / Social"
+              onclick="window.setIntensity('Fun / Social')"
+              class="int-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600"
             >
-              🎉 Fun
+              🎉 Fun / Social
             </button>
             <button
               type="button"
-              data-intensity="Moderate"
-              onclick="window.setIntensity('Moderate')"
-              class="int-btn py-2.5 px-2 rounded-lg text-sm font-extrabold transition-all bg-cookhill-navy text-cookhill-white shadow-sm"
+              data-intensity="Match Sharp"
+              onclick="window.setIntensity('Match Sharp')"
+              class="int-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all bg-cookhill-navy text-cookhill-white shadow-sm"
             >
-              🎯 Moderate
+              🎯 Match Sharp
             </button>
             <button
               type="button"
-              data-intensity="High"
-              onclick="window.setIntensity('High')"
-              class="int-btn py-2.5 px-2 rounded-lg text-sm font-bold transition-all text-slate-600"
+              data-intensity="High Intensity"
+              onclick="window.setIntensity('High Intensity')"
+              class="int-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600"
             >
-              🔥 High
+              🔥 High Intensity
             </button>
           </div>
         </div>
 
-        <!-- 6. Multi-Select Outcomes -->
+        <!-- 6. Desired Outcomes -->
         <div class="pt-1 border-t border-slate-100">
           <div class="flex items-center justify-between mb-2">
             <label class="font-brand-heading text-xs font-extrabold uppercase tracking-wider text-cookhill-navy/70">
-              6. Session Outcomes (Pick 1–3)
+              6. Desired Outcomes (Pick 1–3)
             </label>
-            <span id="outcome-counter" class="text-xs font-extrabold text-cookhill-navy bg-cookhill-babyBlue/40 px-2 py-0.5 rounded-md">
+            <span id="outcome-counter" class="text-xs font-bold text-cookhill-navy/70">
               2 selected
             </span>
           </div>
           <div id="outcome-chips" class="flex flex-wrap gap-2">
             <!-- Chips injected by JS -->
           </div>
-          <p class="text-[11px] text-slate-500 mt-2">
-            Selected outcomes are balanced automatically across session blocks, with 2-minute water &amp; station reset breaks between drills.
-          </p>
         </div>
 
-        <!-- 7. Primary Build CTA (Baby Blue Highlight Button per Brand Guide) -->
+        <!-- Generate CTA Button -->
         <div class="pt-2">
           <button
             type="button"
             onclick="window.generateSession()"
-            class="font-brand-heading w-full py-4 px-5 rounded-xl bg-cookhill-babyBlue hover:bg-sky-300 active:scale-[0.99] text-cookhill-navy font-extrabold text-base tracking-wide shadow-md border-2 border-cookhill-navy transition-all flex items-center justify-center gap-2"
+            class="font-brand-heading w-full py-4 px-5 rounded-2xl bg-cookhill-navy hover:bg-cookhill-navyLight active:scale-[0.99] text-cookhill-white font-extrabold text-base tracking-wide shadow-lg shadow-cookhill-navy/25 border-2 border-cookhill-babyBlue flex items-center justify-center gap-2 transition-all"
           >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-            <span>Build Roosters Session Plan</span>
+            <span>🏏</span>
+            <span>Generate Training Plan</span>
           </button>
         </div>
-
       </div>
 
       <!-- ========================================================= -->
-      <!-- GENERATED SESSION OUTPUT AREA                             -->
+      <!-- GENERATED SESSION PLAN OUTPUT                             -->
       <!-- ========================================================= -->
-      <div id="session-output" class="hidden space-y-4">
+      <div id="session-output" class="hidden space-y-4 pt-1">
 
-        <!-- Header Summary Card -->
-        <div class="bg-cookhill-navy text-cookhill-white rounded-2xl p-4 shadow-md border-2 border-cookhill-babyBlue">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span id="output-mode-badge" class="font-brand-heading inline-block px-2.5 py-0.5 rounded bg-cookhill-babyBlue text-cookhill-navy text-[10px] font-extrabold uppercase tracking-wider">
-                  Quick Start • 30 Mins
-                </span>
-                <span id="output-buffer-badge" class="hidden inline-block px-2 py-0.5 rounded bg-cookhill-white/15 text-cookhill-babyBlue text-[10px] font-bold">
-                  10m Hall Setup/Pack-Away Included
-                </span>
-              </div>
-              <h2 id="output-headline" class="font-brand-heading text-lg font-extrabold mt-1.5 leading-snug text-cookhill-white">
-                30 Mins • 12 Players • Outdoor Training (The HBMG)
-              </h2>
-              <p id="output-subline" class="text-xs text-cookhill-babyBlue mt-0.5 font-bold">
-                Focus: Catching, Throwing • Intensity: Moderate
-              </p>
+        <!-- Session Overview Banner -->
+        <div class="bg-cookhill-navy text-cookhill-white rounded-2xl p-4 sm:p-5 shadow-md border-2 border-cookhill-babyBlue space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="output-mode-badge" class="font-brand-heading px-2.5 py-1 rounded-md bg-cookhill-babyBlue text-cookhill-navy text-xs font-extrabold uppercase tracking-wider">
+                Quick Start • 30 Mins
+              </span>
+              <span id="output-buffer-badge" class="hidden font-brand-heading px-2 py-0.5 rounded-md bg-white/10 text-cookhill-babyBlue text-[11px] font-bold">
+                +10m Hall Buffer
+              </span>
             </div>
             <button
               type="button"
               onclick="window.shuffleSession()"
-              title="Shuffle / Re-roll Drills"
-              class="font-brand-heading shrink-0 py-2 px-3 rounded-xl bg-cookhill-navyLight hover:bg-cookhill-babyBlue hover:text-cookhill-navy text-xs font-extrabold text-cookhill-white border border-cookhill-babyBlue/60 flex items-center gap-1.5 transition"
+              class="font-brand-heading text-xs font-extrabold bg-cookhill-navyLight hover:bg-cookhill-babyBlue hover:text-cookhill-navy text-cookhill-white px-3 py-1.5 rounded-lg border border-cookhill-babyBlue/50 flex items-center gap-1 transition shrink-0"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-              </svg>
-              <span>Shuffle</span>
+              <span>↻</span>
+              <span>Shuffle Drills</span>
             </button>
+          </div>
+          <div>
+            <h2 id="output-headline" class="font-brand-heading text-xl font-extrabold leading-snug text-cookhill-white">
+              30 Mins • 12 Players • Outdoor (The HBMG)
+            </h2>
+            <p id="output-subline" class="text-xs text-cookhill-babyBlue mt-0.5 font-bold">
+              Focus: Catching, Throwing • Intensity: Match Sharp
+            </p>
           </div>
         </div>
 
         <!-- Master Kit Grab-List Card -->
         <div class="bg-cookhill-white rounded-2xl p-4 shadow-sm border-2 border-cookhill-babyBlue">
-          <div class="flex items-center justify-between mb-2.5">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-cookhill-navy text-cookhill-babyBlue flex items-center justify-center font-extrabold text-sm">
+          <div class="flex items-center justify-between mb-2.5 gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-lg bg-cookhill-navy text-cookhill-babyBlue flex items-center justify-center font-extrabold text-sm shrink-0">
                 🧰
               </span>
-              <h3 id="kit-source-title" class="font-brand-heading font-extrabold text-sm text-cookhill-navy uppercase tracking-wide">
-                Master Grab-List (From Shed)
+              <h3 id="kit-source-title" class="font-brand-heading font-extrabold text-sm text-cookhill-navy uppercase tracking-wide truncate">
+                Master Grab-List (The HBMG Shed &amp; Nets)
               </h3>
             </div>
-            <span id="kit-trip-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-cookhill-babyBlueSoft text-cookhill-navy">
-              Single Trip
+            <span id="kit-trip-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-cookhill-babyBlueSoft text-cookhill-navy shrink-0">
+              Kit Verified
             </span>
           </div>
           <div id="master-kit-list" class="flex flex-wrap gap-2">
             <!-- Kit pills injected by JS -->
           </div>
           <p id="kit-station-note" class="hidden text-[11px] text-slate-500 mt-2.5 pt-2 border-t border-slate-100">
-            * Equipment totals automatically scaled for parallel stations so groups don't stand in long queues.
+            * Equipment totals scaled for parallel stations and capped to available stock in equipment.json.
           </p>
         </div>
 
-        <!-- Timed Session Timeline -->
-        <div id="timeline-blocks" class="space-y-3">
-          <!-- Timeline cards & transition pills injected by JS -->
+        <!-- Timeline Drill Blocks -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="font-brand-heading text-xs font-extrabold uppercase tracking-wider text-cookhill-navy/70">
+              Session Timeline (Includes 2m Water Breaks)
+            </h3>
+            <span class="text-[11px] text-cookhill-navy font-bold">Tap any drill for setup diagram</span>
+          </div>
+          <div id="timeline-blocks" class="space-y-3">
+            <!-- Timeline cards injected by JS -->
+          </div>
         </div>
 
-        <!-- Bottom Captains' Sense-Check & WhatsApp Copy Card -->
-        <div class="bg-cookhill-navy text-cookhill-white rounded-2xl p-4 sm:p-5 shadow-md border-2 border-cookhill-babyBlue space-y-3">
-          <div class="flex items-start gap-2.5">
-            <span class="text-lg leading-none shrink-0 mt-0.5">👀</span>
+        <!-- Bottom Sense-Check & Copy to WhatsApp Card -->
+        <div class="bg-cookhill-white rounded-2xl p-4 sm:p-5 shadow-md border-2 border-cookhill-babyBlue space-y-3">
+          <div class="flex items-start justify-between gap-2">
             <div>
-              <h3 class="font-brand-heading text-base font-extrabold text-cookhill-white tracking-wide">
-                Captains' Sense-Check &amp; WhatsApp Export
+              <span class="font-brand-heading inline-block px-2 py-0.5 rounded bg-cookhill-babyBlue text-cookhill-navy text-[10px] font-extrabold uppercase tracking-wider mb-1">
+                Captains' Sense-Check
+              </span>
+              <h3 class="font-brand-heading text-base font-extrabold text-cookhill-navy">
+                Happy with the drills &amp; kit list?
               </h3>
-              <p class="text-xs text-cookhill-babyBlue mt-0.5 leading-relaxed">
-                Review the timeline, parallel station splits, and kit totals above before copying into the squad WhatsApp group.
+              <p class="text-xs text-slate-600 mt-0.5">
+                Review the timings, station splits, and kit above, then copy the formatted details for WhatsApp.
               </p>
             </div>
           </div>
 
-          <!-- Live Preview of Neutral WhatsApp Message -->
-          <pre id="whatsapp-preview" class="p-3 rounded-xl bg-slate-950/60 border border-cookhill-babyBlue/30 text-[11px] text-slate-100 font-sans whitespace-pre-wrap leading-relaxed max-h-52 overflow-y-auto"></pre>
+          <!-- Live Preview of WhatsApp Message -->
+          <pre
+            id="whatsapp-preview"
+            class="p-3 rounded-xl bg-cookhill-bg border border-slate-200 text-[11px] text-slate-700 font-sans whitespace-pre-wrap leading-relaxed max-h-48 overflow-y-auto"
+          ></pre>
 
           <button
             type="button"
             onclick="window.copyWhatsAppMessage()"
-            class="font-brand-heading w-full py-3.5 px-4 rounded-xl bg-cookhill-babyBlue hover:bg-sky-300 active:scale-[0.99] text-cookhill-navy font-extrabold text-sm tracking-wide shadow transition-all flex items-center justify-center gap-2"
+            class="font-brand-heading w-full py-3.5 px-4 rounded-xl bg-cookhill-navy hover:bg-cookhill-navyLight active:scale-[0.99] text-cookhill-white font-extrabold text-sm tracking-wide shadow-md border-2 border-cookhill-babyBlue flex items-center justify-center gap-2 transition"
           >
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-            </svg>
-            <span>Copy WhatsApp Setup Message</span>
+            <span>📋</span>
+            <span>Copy WhatsApp Message</span>
           </button>
         </div>
 
       </div>
-
     </section>
 
     <!-- ========================================================= -->
-    <!-- VIEW 2: DRILL LIBRARY                                     -->
+    <!-- VIEW 2: DRILL LIBRARY (PLAYERS & CAPTAINS)                -->
     <!-- ========================================================= -->
     <section id="view-library" class="hidden space-y-4">
       <div class="bg-cookhill-white rounded-2xl p-4 shadow-sm border border-slate-200/90 space-y-3">
         <div>
-          <h2 class="font-brand-heading text-base font-extrabold text-cookhill-navy">Cookhill CC Senior Drill Playbook</h2>
-          <p class="text-xs text-slate-500">Tap any drill card to view the pitch diagram, 3-step setup, cues &amp; 15s demo clip.</p>
+          <h2 class="font-brand-heading text-lg font-extrabold text-cookhill-navy">Cookhill CC Senior Drill Library</h2>
+          <p class="text-xs text-slate-600">Standardised drill cards &amp; setups for The Roosters.</p>
         </div>
 
         <!-- Search Input -->
-        <div class="relative">
+        <div>
           <input
             id="library-search"
-            type="text"
+            type="search"
+            placeholder="Search drill name, code (e.g. FLD-01), or skill..."
             oninput="window.searchLibrary(this.value)"
-            placeholder="Search by drill name, code (e.g. FLD-01), or skill..."
-            class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-cookhill-bg border border-slate-200 text-xs font-semibold text-cookhill-navy placeholder:text-slate-400 focus:outline-none focus:border-cookhill-navy"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-cookhill-bg border border-slate-200 text-xs font-bold text-cookhill-navy placeholder-slate-400 focus:outline-none focus:border-cookhill-navy"
           />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-          </svg>
         </div>
 
-        <!-- Category Filter Pills -->
-        <div class="flex flex-wrap gap-1.5" id="library-filters">
-          <button type="button" onclick="window.filterLibrary('ALL')" data-libfilter="ALL" id="lib-all-btn" class="lib-filter-btn font-brand-heading px-3 py-1.5 rounded-lg text-xs font-extrabold bg-cookhill-navy text-cookhill-white">
+        <!-- Category Filter Chips -->
+        <div class="flex flex-wrap gap-2">
+          <button id="lib-all-btn" type="button" onclick="window.filterLibrary('ALL')" data-libfilter="ALL" class="lib-filter-btn font-brand-heading px-3 py-1.5 rounded-lg text-xs font-extrabold bg-cookhill-navy text-cookhill-white">
             All (6)
           </button>
           <button type="button" onclick="window.filterLibrary('FLD')" data-libfilter="FLD" class="lib-filter-btn font-brand-heading px-3 py-1.5 rounded-lg text-xs font-bold bg-cookhill-bg text-cookhill-navy hover:bg-cookhill-babyBlueSoft">
@@ -646,7 +807,7 @@
             Bowling (BWL)
           </button>
           <button type="button" onclick="window.filterLibrary('AWAY')" data-libfilter="AWAY" class="lib-filter-btn font-brand-heading px-3 py-1.5 rounded-lg text-xs font-bold bg-cookhill-babyBlueSoft text-cookhill-navy border border-cookhill-babyBlue hover:bg-cookhill-babyBlue/50">
-            🎒 Away Bag Ready
+            🎒 Away Bag Compatible
           </button>
         </div>
       </div>
@@ -658,14 +819,14 @@
 
   </main>
 
-  <!-- Subtle Branded Footer with Data Source Status Badge -->
+  <!-- Subtle Branded Footer with Live JSON Sync Status -->
   <footer class="max-w-2xl w-full mx-auto px-4 pb-8 pt-2 text-center space-y-2">
     <p class="text-[11px] font-bold text-cookhill-navy/60">
       One Club • The Roosters • The Howard Brazil Memorial Ground
     </p>
     <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cookhill-white border border-slate-200 shadow-2xs text-[11px] font-bold text-cookhill-navy">
       <span id="status-dot" class="w-2 h-2 rounded-full bg-cookhill-babyBlue border border-cookhill-navy"></span>
-      <span id="data-source-badge">Built-in Offline Fallback</span>
+      <span id="data-source-badge">Syncing drills.json &amp; equipment.json...</span>
     </div>
   </footer>
 
@@ -677,70 +838,101 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="modal-drill-title"
-    class="hidden fixed inset-0 z-50 bg-cookhill-navy/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+    class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
     onclick="if (event.target === this) window.closeDrillModal();"
   >
-    <div class="bg-cookhill-white w-full max-w-xl max-h-[90vh] rounded-t-3xl sm:rounded-2xl shadow-2xl border-2 border-cookhill-babyBlue flex flex-col overflow-hidden">
-      <!-- Modal Sticky Header -->
-      <div class="bg-cookhill-navy text-cookhill-white px-4 py-3.5 flex items-center justify-between gap-3 shrink-0 border-b-2 border-cookhill-babyBlue">
-        <div class="flex items-center gap-2 min-w-0">
-          <span id="modal-drill-code" class="font-brand-heading px-2.5 py-0.5 rounded-md bg-cookhill-babyBlue text-cookhill-navy text-xs font-extrabold shrink-0">
+    <div class="bg-cookhill-white w-full max-w-lg max-h-[90vh] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col border-t-4 sm:border-2 border-cookhill-babyBlue">
+      <!-- Modal Header -->
+      <div class="bg-cookhill-navy text-cookhill-white px-5 py-4 flex items-center justify-between gap-3 shrink-0 border-b-2 border-cookhill-babyBlue">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modal-drill-code" class="font-brand-heading px-2.5 py-1 rounded-lg bg-cookhill-babyBlue text-cookhill-navy font-extrabold text-xs shrink-0">
             FLD-01
           </span>
-          <h3 id="modal-drill-title" class="font-brand-heading text-base font-extrabold truncate">
-            Drill Name
+          <h3 id="modal-drill-title" class="font-brand-heading font-extrabold text-base sm:text-lg truncate">
+            Drill Title
           </h3>
         </div>
         <button
           type="button"
           onclick="window.closeDrillModal()"
           aria-label="Close drill details"
-          class="w-8 h-8 rounded-lg bg-cookhill-navyLight hover:bg-cookhill-babyBlue hover:text-cookhill-navy text-cookhill-white font-extrabold flex items-center justify-center shrink-0 transition"
+          class="w-9 h-9 rounded-xl bg-cookhill-navyLight hover:bg-cookhill-babyBlue hover:text-cookhill-navy text-cookhill-white flex items-center justify-center font-extrabold shrink-0 transition"
         >
           ✕
         </button>
       </div>
 
       <!-- Modal Scrollable Body -->
-      <div id="modal-drill-body" class="p-4 sm:p-5 overflow-y-auto space-y-4">
-        <!-- Populated dynamically by openDrillModal() -->
+      <div id="modal-drill-body" class="p-5 overflow-y-auto space-y-4">
+        <!-- Populated dynamically -->
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification (Never uses alert()) -->
+  <!-- Toast Notification -->
   <div
     id="toast"
     role="status"
     aria-live="polite"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 bg-cookhill-navy text-cookhill-white px-4 py-3 rounded-xl shadow-xl border-2 border-cookhill-babyBlue flex items-center gap-2.5 text-sm font-bold whitespace-nowrap"
+    class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-200 bg-cookhill-navy text-cookhill-white border-2 border-cookhill-babyBlue text-xs font-extrabold px-4 py-3 rounded-full shadow-xl flex items-center gap-2"
   >
-    <span class="w-5 h-5 rounded-full bg-cookhill-babyBlue text-cookhill-navy flex items-center justify-center text-xs font-extrabold">✓</span>
-    <span id="toast-message">Copied to Clipboard!</span>
+    <span class="text-cookhill-babyBlue">✓</span>
+    <span id="toast-text">Copied!</span>
   </div>
 
-  <!-- Hidden textarea fallback for clipboard copy inside sandboxed iframes -->
-  <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
-
+  <!-- ========================================================= -->
+  <!-- APPLICATION JAVASCRIPT                                    -->
+  <!-- ========================================================= -->
   <script>
     (function () {
       "use strict";
 
       // =========================================================================
-      // 1. KIT INVENTORY CAPS (SHED VS. AWAY MATCH BAG)
+      // CAPTAIN ACCESS PIN (EDIT HERE ANYTIME)
       // =========================================================================
-      const SHED_INVENTORY = {
-        cones: 36,
-        balls: 36,
-        stumps: 4,
-        katchet: 2
+      const CAPTAIN_PIN = "1946";
+      const STORAGE_UNLOCK_KEY = "cookhill_captain_unlocked";
+
+      // =========================================================================
+      // 1. FALLBACK KIT INVENTORY (MATCHES equipment.json SCHEMA)
+      // =========================================================================
+      const FALLBACK_EQUIPMENT = {
+        outdoor: {
+          label: "The HBMG Shed & Nets",
+          items: {
+            "Cones": 40,
+            "Cricket Balls": 24,
+            "Sets of Stumps": 4,
+            "Katchet Ramps": 2,
+            "Target Mats": 2
+          }
+        },
+        indoor: {
+          label: "Winter Nets Kit Bag",
+          items: {
+            "Cones": 20,
+            "Cricket Balls": 18,
+            "Sets of Stumps": 2,
+            "Katchet Ramps": 1,
+            "Target Mats": 1
+          }
+        },
+        prematch: {
+          label: "Away Match Kit Bag",
+          items: {
+            "Cones": 12,
+            "Cricket Balls": 6,
+            "Sets of Stumps": 1,
+            "Katchet Ramps": 1,
+            "Target Mats": 0
+          }
+        }
       };
 
-      const AWAY_BAG_INVENTORY = {
-        cones: 12,
-        balls: 4,
-        stumps: 1,
-        katchet: 1
+      const ENVIRONMENT_DISPLAY_NAMES = {
+        outdoor: "Outdoor (The HBMG)",
+        indoor: "Winter Nets (Indoor)",
+        prematch: "Pre-Match (Away Bag)"
       };
 
       const OUTCOME_OPTIONS = [
@@ -753,175 +945,7 @@
       ];
 
       // =========================================================================
-      // 2. BUILT-IN SVG DIAGRAM TEMPLATES (FALLBACK WHEN NO PNG PROVIDED)
-      // =========================================================================
-      const SVG_DIAGRAMS = {
-        diamond: `
-          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl bg-emerald-800 border border-cookhill-navy/20">
-            <rect x="0" y="0" width="320" height="190" fill="#1E6B3A"/>
-            <rect x="0" y="38" width="320" height="38" fill="#237A43"/>
-            <rect x="0" y="114" width="320" height="38" fill="#237A43"/>
-            <g transform="translate(152, 168)">
-              <rect x="0" y="0" width="3" height="12" fill="#89CFF0" rx="1"/>
-              <rect x="6" y="0" width="3" height="12" fill="#89CFF0" rx="1"/>
-              <rect x="12" y="0" width="3" height="12" fill="#89CFF0" rx="1"/>
-              <rect x="0" y="-2" width="15" height="2" fill="#FFFFFF"/>
-            </g>
-            <defs>
-              <marker id="arrow-white" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
-                <polygon points="0 0, 7 3.5, 0 7" fill="#FFFFFF"/>
-              </marker>
-              <marker id="arrow-blue" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <polygon points="0 0, 6 3, 0 6" fill="#89CFF0"/>
-              </marker>
-            </defs>
-            <line x1="168" y1="145" x2="232" y2="102" stroke="#FFFFFF" stroke-width="2.5" marker-end="url(#arrow-white)"/>
-            <line x1="232" y1="88" x2="168" y2="42" stroke="#FFFFFF" stroke-width="2.5" marker-end="url(#arrow-white)"/>
-            <line x1="152" y1="42" x2="88" y2="88" stroke="#FFFFFF" stroke-width="2.5" marker-end="url(#arrow-white)"/>
-            <line x1="88" y1="102" x2="152" y2="145" stroke="#FFFFFF" stroke-width="2.5" marker-end="url(#arrow-white)"/>
-            <path d="M 174 152 Q 225 142 242 108" fill="none" stroke="#89CFF0" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-blue)"/>
-            <circle cx="160" cy="152" r="8" fill="#0C2340" stroke="#89CFF0" stroke-width="2"/>
-            <text x="160" y="155" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800">A</text>
-            <circle cx="242" cy="95" r="8" fill="#0C2340" stroke="#89CFF0" stroke-width="2"/>
-            <text x="242" y="98" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800">B</text>
-            <circle cx="160" cy="36" r="8" fill="#0C2340" stroke="#89CFF0" stroke-width="2"/>
-            <text x="160" y="39" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800">C</text>
-            <circle cx="78" cy="95" r="8" fill="#0C2340" stroke="#89CFF0" stroke-width="2"/>
-            <text x="78" y="98" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800">D</text>
-            <text x="12" y="20" fill="#FFFFFF" font-size="9" font-weight="700">10–12m Diamond • White = Throw • Blue = Sprint Follow</text>
-          </svg>
-        `,
-        gates: `
-          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl bg-emerald-800 border border-cookhill-navy/20">
-            <rect x="0" y="0" width="320" height="190" fill="#1E6B3A"/>
-            <rect x="0" y="45" width="320" height="45" fill="#237A43"/>
-            <rect x="0" y="135" width="320" height="45" fill="#237A43"/>
-            <defs>
-              <marker id="arrow-w3" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
-                <polygon points="0 0, 7 3.5, 0 7" fill="#FFFFFF"/>
-              </marker>
-              <marker id="arrow-b3" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
-                <polygon points="0 0, 7 3.5, 0 7" fill="#89CFF0"/>
-              </marker>
-            </defs>
-            <rect x="44" y="83" width="5" height="24" rx="1.5" fill="#89CFF0" stroke="#FFF" stroke-width="1"/>
-            <text x="46" y="120" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="800">STUMPS</text>
-            <circle cx="115" cy="52" r="5" fill="#0C2340" stroke="#89CFF0" stroke-width="1.5"/>
-            <circle cx="115" cy="76" r="5" fill="#0C2340" stroke="#89CFF0" stroke-width="1.5"/>
-            <circle cx="165" cy="83" r="5" fill="#0C2340" stroke="#89CFF0" stroke-width="1.5"/>
-            <circle cx="165" cy="107" r="5" fill="#0C2340" stroke="#89CFF0" stroke-width="1.5"/>
-            <circle cx="215" cy="114" r="5" fill="#0C2340" stroke="#89CFF0" stroke-width="1.5"/>
-            <circle cx="215" cy="138" r="5" fill="#0C2340" stroke="#89CFF0" stroke-width="1.5"/>
-            <circle cx="276" cy="95" r="10" fill="#FFF" stroke="#0C2340" stroke-width="2"/>
-            <text x="276" y="98" text-anchor="middle" fill="#0C2340" font-size="8" font-weight="800">FLD</text>
-            <line x1="262" y1="95" x2="172" y2="95" stroke="#89CFF0" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#arrow-b3)"/>
-            <line x1="158" y1="95" x2="56" y2="95" stroke="#FFFFFF" stroke-width="2.5" marker-end="url(#arrow-w3)"/>
-            <text x="12" y="20" fill="#FFFFFF" font-size="9" font-weight="700">3 Staggered Gates (10m/14m/18m) • Attack &amp; Shy at Stumps</text>
-          </svg>
-        `,
-        katchet: `
-          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl bg-emerald-800 border border-cookhill-navy/20">
-            <rect x="0" y="0" width="320" height="190" fill="#1E6B3A"/>
-            <rect x="0" y="45" width="320" height="45" fill="#237A43"/>
-            <rect x="0" y="135" width="320" height="45" fill="#237A43"/>
-            <defs>
-              <marker id="arrow-w2" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
-                <polygon points="0 0, 7 3.5, 0 7" fill="#FFFFFF"/>
-              </marker>
-            </defs>
-            <circle cx="54" cy="95" r="10" fill="#0C2340" stroke="#89CFF0" stroke-width="2"/>
-            <text x="54" y="98" text-anchor="middle" fill="#FFF" font-size="8" font-weight="800">FDR</text>
-            <rect x="128" y="80" width="16" height="30" rx="3" fill="#89CFF0" stroke="#0C2340" stroke-width="1.5"/>
-            <text x="136" y="122" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-weight="700">KATCHET</text>
-            <rect x="210" y="34" width="14" height="4" fill="#89CFF0"/>
-            <circle cx="217" cy="52" r="8" fill="#0C2340" stroke="#89CFF0" stroke-width="1.5"/>
-            <text x="217" y="55" text-anchor="middle" fill="#FFF" font-size="7" font-weight="800">WK</text>
-            <circle cx="236" cy="76" r="8" fill="#FFF" stroke="#0C2340" stroke-width="2"/>
-            <text x="236" y="79" text-anchor="middle" fill="#0C2340" font-size="7" font-weight="800">1S</text>
-            <circle cx="250" cy="102" r="8" fill="#FFF" stroke="#0C2340" stroke-width="2"/>
-            <text x="250" y="105" text-anchor="middle" fill="#0C2340" font-size="7" font-weight="800">2S</text>
-            <circle cx="262" cy="130" r="8" fill="#FFF" stroke="#0C2340" stroke-width="2"/>
-            <text x="262" y="133" text-anchor="middle" fill="#0C2340" font-size="7" font-weight="800">GUL</text>
-            <line x1="66" y1="95" x2="124" y2="95" stroke="#89CFF0" stroke-width="2" marker-end="url(#arrow-w2)"/>
-            <line x1="146" y1="92" x2="225" y2="78" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrow-w2)"/>
-            <line x1="146" y1="98" x2="249" y2="126" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrow-w2)"/>
-            <text x="12" y="20" fill="#FFFFFF" font-size="9" font-weight="700">Slip &amp; Gully Arc • Watch Ramp Face • Soft Hands</text>
-          </svg>
-        `,
-        net_singles: `
-          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl bg-emerald-800 border border-cookhill-navy/20">
-            <rect x="0" y="0" width="320" height="190" fill="#1E6B3A"/>
-            <rect x="60" y="72" width="200" height="46" rx="3" fill="#D6C7A9" stroke="#B8A682" stroke-width="1.5"/>
-            <line x1="85" y1="72" x2="85" y2="118" stroke="#FFF" stroke-width="2"/>
-            <line x1="235" y1="72" x2="235" y2="118" stroke="#FFF" stroke-width="2"/>
-            <rect x="76" y="88" width="3" height="14" fill="#0C2340"/>
-            <rect x="241" y="88" width="3" height="14" fill="#0C2340"/>
-            <circle cx="122" cy="54" r="6" fill="#0C2340" stroke="#89CFF0" stroke-width="1.5"/>
-            <text x="122" y="42" text-anchor="middle" fill="#FFF" font-size="7.5" font-weight="700">SHORT COVER</text>
-            <circle cx="122" cy="136" r="6" fill="#0C2340" stroke="#89CFF0" stroke-width="1.5"/>
-            <text x="122" y="153" text-anchor="middle" fill="#FFF" font-size="7.5" font-weight="700">MID-WICKET</text>
-            <circle cx="92" cy="95" r="8" fill="#0C2340" stroke="#FFF" stroke-width="1.5"/>
-            <text x="92" y="98" text-anchor="middle" fill="#FFF" font-size="7" font-weight="800">BAT</text>
-            <defs>
-              <marker id="arrow-w4" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <polygon points="0 0, 6 3, 0 6" fill="#FFFFFF"/>
-              </marker>
-            </defs>
-            <line x1="98" y1="88" x2="118" y2="62" stroke="#FFF" stroke-width="2" marker-end="url(#arrow-w4)"/>
-            <line x1="98" y1="102" x2="118" y2="128" stroke="#FFF" stroke-width="2" marker-end="url(#arrow-w4)"/>
-            <line x1="102" y1="95" x2="230" y2="95" stroke="#89CFF0" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-w4)"/>
-            <text x="12" y="20" fill="#FFFFFF" font-size="9" font-weight="700">Net Lane • Soft-Hands Drop &amp; Run • Full 22-Yd Shuttle</text>
-          </svg>
-        `,
-        death_box: `
-          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl bg-emerald-800 border border-cookhill-navy/20">
-            <rect x="0" y="0" width="320" height="190" fill="#1E6B3A"/>
-            <rect x="55" y="65" width="210" height="60" rx="3" fill="#D6C7A9" stroke="#B8A682" stroke-width="1.5"/>
-            <line x1="85" y1="65" x2="85" y2="125" stroke="#FFF" stroke-width="2"/>
-            <line x1="235" y1="65" x2="235" y2="125" stroke="#FFF" stroke-width="2"/>
-            <rect x="76" y="88" width="3" height="14" fill="#0C2340"/>
-            <rect x="241" y="88" width="3" height="14" fill="#0C2340"/>
-            <rect x="85" y="68" width="24" height="22" fill="#89CFF0" fill-opacity="0.85" stroke="#0C2340" stroke-width="1.5"/>
-            <text x="97" y="56" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-weight="800">YORKER BOX (+2)</text>
-            <rect x="118" y="72" width="34" height="46" fill="#0C2340" fill-opacity="0.55" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="3 2"/>
-            <text x="135" y="140" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-weight="800">HIT ME SLOT (-2)</text>
-            <defs>
-              <marker id="arrow-w5" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
-                <polygon points="0 0, 7 3.5, 0 7" fill="#FFFFFF"/>
-              </marker>
-            </defs>
-            <circle cx="278" cy="78" r="9" fill="#0C2340" stroke="#89CFF0" stroke-width="2"/>
-            <text x="278" y="81" text-anchor="middle" fill="#FFF" font-size="7" font-weight="800">BWL</text>
-            <line x1="266" y1="78" x2="108" y2="78" stroke="#FFF" stroke-width="2" marker-end="url(#arrow-w5)"/>
-            <text x="12" y="20" fill="#FFFFFF" font-size="9" font-weight="700">Death Execution • Nail Wide Yorker • Avoid Length Slot</text>
-          </svg>
-        `,
-        power_net: `
-          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl bg-emerald-800 border border-cookhill-navy/20">
-            <rect x="0" y="0" width="320" height="190" fill="#1E6B3A"/>
-            <path d="M 35 170 Q 160 15 285 170" fill="none" stroke="#89CFF0" stroke-width="2.5" stroke-dasharray="6 4"/>
-            <text x="160" y="32" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="800">BOUNDARY GATES (LONG-OFF / COW CORNER)</text>
-            <rect x="148" y="135" width="24" height="42" rx="2" fill="#D6C7A9"/>
-            <circle cx="160" cy="144" r="7" fill="#0C2340" stroke="#FFF" stroke-width="1.5"/>
-            <text x="160" y="147" text-anchor="middle" fill="#FFF" font-size="6.5" font-weight="800">BAT</text>
-            <circle cx="102" cy="58" r="6" fill="#0C2340" stroke="#89CFF0" stroke-width="1.5"/>
-            <circle cx="125" cy="48" r="6" fill="#0C2340" stroke="#89CFF0" stroke-width="1.5"/>
-            <circle cx="195" cy="48" r="6" fill="#0C2340" stroke="#89CFF0" stroke-width="1.5"/>
-            <circle cx="218" cy="58" r="6" fill="#0C2340" stroke="#89CFF0" stroke-width="1.5"/>
-            <defs>
-              <marker id="arrow-w6" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-                <polygon points="0 0, 6 3, 0 6" fill="#FFFFFF"/>
-              </marker>
-            </defs>
-            <line x1="154" y1="138" x2="115" y2="58" stroke="#FFF" stroke-width="2" marker-end="url(#arrow-w6)"/>
-            <line x1="166" y1="138" x2="205" y2="58" stroke="#FFF" stroke-width="2" marker-end="url(#arrow-w6)"/>
-            <text x="12" y="18" fill="#FFFFFF" font-size="9" font-weight="700">Range Hitting • Clear Boundary Gates • Rotate Strike</text>
-          </svg>
-        `
-      };
-
-      // =========================================================================
-      // 3. BUILT-IN FALLBACK DRILLS (MATCHES drills.json SCHEMA)
+      // 2. FALLBACK DRILL LIBRARY (USED ONLY IF drills.json CANNOT BE FETCHED)
       // =========================================================================
       const FALLBACK_DRILLS = [
         {
@@ -1126,7 +1150,87 @@
       ];
 
       // =========================================================================
-      // 4. OUTCOME KEY MAPPING & HELPERS
+      // 3. TOP-DOWN SVG PITCH DIAGRAMS (COOKHILL NAVY & BABY BLUE ACCENTS)
+      // =========================================================================
+      const SVG_DIAGRAMS = {
+        diamond: `
+          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl border border-slate-200 bg-[#0C2340]">
+            <rect x="8" y="8" width="304" height="174" rx="10" fill="none" stroke="#89CFF0" stroke-opacity="0.3" stroke-width="1.5"/>
+            <polygon points="160,26 262,95 160,164 58,95" fill="none" stroke="#89CFF0" stroke-width="2" stroke-dasharray="6 4"/>
+            <line x1="168" y1="32" x2="252" y2="88" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="252" y1="102" x2="168" y2="158" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="152" y1="158" x2="68" y2="102" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="68" y1="88" x2="152" y2="32" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="160" cy="26" r="10" fill="#89CFF0"/><text x="160" y="30" text-anchor="middle" fill="#0C2340" font-size="11" font-weight="bold">A</text>
+            <circle cx="262" cy="95" r="10" fill="#89CFF0"/><text x="262" y="99" text-anchor="middle" fill="#0C2340" font-size="11" font-weight="bold">B</text>
+            <circle cx="160" cy="164" r="10" fill="#89CFF0"/><text x="160" y="168" text-anchor="middle" fill="#0C2340" font-size="11" font-weight="bold">C</text>
+            <circle cx="58" cy="95" r="10" fill="#89CFF0"/><text x="58" y="99" text-anchor="middle" fill="#0C2340" font-size="11" font-weight="bold">D</text>
+            <text x="160" y="99" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">10–12m DIAMOND • FOLLOW THROW</text>
+          </svg>`,
+        gates: `
+          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl border border-slate-200 bg-[#0C2340]">
+            <rect x="8" y="8" width="304" height="174" rx="10" fill="none" stroke="#89CFF0" stroke-opacity="0.3" stroke-width="1.5"/>
+            <rect x="155" y="18" width="10" height="12" rx="2" fill="#FFFFFF"/>
+            <text x="160" y="42" text-anchor="middle" fill="#89CFF0" font-size="9" font-weight="bold">TARGET STUMP</text>
+            <circle cx="80" cy="82" r="5" fill="#89CFF0"/><circle cx="104" cy="82" r="5" fill="#89CFF0"/>
+            <circle cx="148" cy="100" r="5" fill="#89CFF0"/><circle cx="172" cy="100" r="5" fill="#89CFF0"/>
+            <circle cx="216" cy="82" r="5" fill="#89CFF0"/><circle cx="240" cy="82" r="5" fill="#89CFF0"/>
+            <circle cx="160" cy="164" r="10" fill="#FFFFFF"/><text x="160" y="168" text-anchor="middle" fill="#0C2340" font-size="10" font-weight="bold">F</text>
+            <line x1="160" y1="152" x2="160" y2="104" stroke="#89CFF0" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="160" y1="96" x2="160" y2="48" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="255" y="166" text-anchor="middle" fill="#89CFF0" font-size="9" font-weight="bold">3 GATES • ATTACK &amp; SHY</text>
+          </svg>`,
+        katchet: `
+          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl border border-slate-200 bg-[#0C2340]">
+            <rect x="8" y="8" width="304" height="174" rx="10" fill="none" stroke="#89CFF0" stroke-opacity="0.3" stroke-width="1.5"/>
+            <circle cx="62" cy="95" r="11" fill="#FFFFFF"/><text x="62" y="99" text-anchor="middle" fill="#0C2340" font-size="10" font-weight="bold">FD</text>
+            <polygon points="122,78 142,84 142,106 122,112" fill="#89CFF0"/>
+            <text x="132" y="126" text-anchor="middle" fill="#89CFF0" font-size="9" font-weight="bold">KATCHET</text>
+            <line x1="74" y1="95" x2="120" y2="95" stroke="#FFFFFF" stroke-width="2"/>
+            <line x1="144" y1="92" x2="225" y2="48" stroke="#89CFF0" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <line x1="144" y1="95" x2="235" y2="95" stroke="#89CFF0" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <line x1="144" y1="98" x2="225" y2="142" stroke="#89CFF0" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <circle cx="235" cy="45" r="9" fill="#89CFF0"/><text x="235" y="48" text-anchor="middle" fill="#0C2340" font-size="9" font-weight="bold">1</text>
+            <circle cx="245" cy="95" r="9" fill="#89CFF0"/><text x="245" y="98" text-anchor="middle" fill="#0C2340" font-size="9" font-weight="bold">2</text>
+            <circle cx="235" cy="145" r="9" fill="#89CFF0"/><text x="235" y="148" text-anchor="middle" fill="#0C2340" font-size="9" font-weight="bold">3</text>
+          </svg>`,
+        net_singles: `
+          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl border border-slate-200 bg-[#0C2340]">
+            <rect x="24" y="38" width="272" height="114" rx="6" fill="#16355C" stroke="#89CFF0" stroke-width="2"/>
+            <rect x="52" y="76" width="216" height="38" fill="#E6F4FC" opacity="0.95"/>
+            <line x1="68" y1="74" x2="68" y2="116" stroke="#0C2340" stroke-width="2"/>
+            <line x1="252" y1="74" x2="252" y2="116" stroke="#0C2340" stroke-width="2"/>
+            <circle cx="62" cy="95" r="8" fill="#0C2340"/><text x="62" y="98" text-anchor="middle" fill="#89CFF0" font-size="8" font-weight="bold">B1</text>
+            <circle cx="245" cy="66" r="8" fill="#89CFF0"/><text x="245" y="69" text-anchor="middle" fill="#0C2340" font-size="8" font-weight="bold">B2</text>
+            <circle cx="115" cy="68" r="5" fill="#89CFF0"/>
+            <circle cx="115" cy="122" r="5" fill="#89CFF0"/>
+            <line x1="76" y1="95" x2="236" y2="95" stroke="#0C2340" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="160" y="26" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">TAP PAST INNER CONES • CALL &amp; SLIDE</text>
+          </svg>`,
+        death_box: `
+          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl border border-slate-200 bg-[#0C2340]">
+            <rect x="24" y="38" width="272" height="114" rx="6" fill="#16355C" stroke="#89CFF0" stroke-width="2"/>
+            <rect x="52" y="72" width="216" height="46" fill="#E6F4FC" opacity="0.95"/>
+            <rect x="64" y="74" width="18" height="22" fill="#89CFF0" stroke="#0C2340" stroke-width="1.5"/>
+            <text x="95" y="62" text-anchor="middle" fill="#89CFF0" font-size="9" font-weight="bold">YORKER / WIDE BOX</text>
+            <circle cx="268" cy="95" r="9" fill="#89CFF0"/><text x="268" y="98" text-anchor="middle" fill="#0C2340" font-size="8" font-weight="bold">BW</text>
+            <line x1="256" y1="95" x2="84" y2="85" stroke="#0C2340" stroke-width="2.2" stroke-dasharray="5 3"/>
+          </svg>`,
+        power_net: `
+          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl border border-slate-200 bg-[#0C2340]">
+            <rect x="8" y="8" width="304" height="174" rx="10" fill="none" stroke="#89CFF0" stroke-opacity="0.3" stroke-width="1.5"/>
+            <rect x="142" y="128" width="36" height="44" fill="#E6F4FC" opacity="0.95"/>
+            <circle cx="160" cy="154" r="9" fill="#0C2340"/><text x="160" y="157" text-anchor="middle" fill="#89CFF0" font-size="9" font-weight="bold">BT</text>
+            <circle cx="52" cy="42" r="6" fill="#89CFF0"/><circle cx="88" cy="28" r="6" fill="#89CFF0"/>
+            <circle cx="232" cy="28" r="6" fill="#89CFF0"/><circle cx="268" cy="42" r="6" fill="#89CFF0"/>
+            <line x1="154" y1="146" x2="72" y2="38" stroke="#89CFF0" stroke-width="2.2" stroke-dasharray="5 3"/>
+            <line x1="166" y1="146" x2="248" y2="38" stroke="#89CFF0" stroke-width="2.2" stroke-dasharray="5 3"/>
+            <text x="160" y="22" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">CLEAR THE ROPE GATES • V-ZONE</text>
+          </svg>`
+      };
+
+      // =========================================================================
+      // 4. OUTCOME & INTENSITY MAPPING HELPERS
       // =========================================================================
       const OUTCOME_KEY_MAP = {
         "Catching": "catching",
@@ -1146,6 +1250,12 @@
         "power": "Power Hitting"
       };
 
+      const INTENSITY_KEY_MAP = {
+        "Fun / Social": "fun",
+        "Match Sharp": "moderate",
+        "High Intensity": "high"
+      };
+
       function getCatPrefix(category) {
         if (!category) return "FLD";
         const c = category.toLowerCase();
@@ -1158,15 +1268,19 @@
       // 5. APPLICATION STATE
       // =========================================================================
       const state = {
+        role: "splash",
+        pinBuffer: "",
         drills: [...FALLBACK_DRILLS],
-        dataSource: "offline",
+        equipment: JSON.parse(JSON.stringify(FALLBACK_EQUIPMENT)),
+        drillsLive: false,
+        equipmentLive: false,
         activeTab: "builder",
-        mode: "quickstart", // "quickstart" | "full"
-        environment: "Outdoor Training (The HBMG)",
-        quickStartDuration: 30, // 15 | 30 | 45 | 60
-        duration: 60, // 30 | 60 | 90 | 120
-        players: 12, // 6..26 (26 = 25+)
-        intensity: "Moderate", // "Fun" | "Moderate" | "High"
+        mode: "quickstart",
+        environment: "outdoor",
+        quickStartDuration: 30,
+        duration: 60,
+        players: 12,
+        intensity: "Match Sharp",
         selectedOutcomes: ["Catching", "Throwing"],
         shuffleSeed: 0,
         generatedPlan: null,
@@ -1175,32 +1289,57 @@
       };
 
       // =========================================================================
-      // 6. DATA FETCHING (drills.json + OFFLINE FALLBACK)
+      // 6. ASYNCHRONOUS DATA FETCHING (drills.json & equipment.json)
       // =========================================================================
-      async function loadDrillsFromJSON() {
+      async function loadExternalData() {
         const badgeEl = document.getElementById("data-source-badge");
         const dotEl = document.getElementById("status-dot");
+        const cacheBuster = "?v=" + Date.now();
 
-        try {
-          const url = "./drills.json?v=" + Date.now();
-          const response = await fetch(url, { cache: "no-store" });
-          if (!response.ok) throw new Error("drills.json HTTP " + response.status);
-          const data = await response.json();
-          if (Array.isArray(data) && data.length > 0) {
-            state.drills = data;
-            state.dataSource = "live";
-            if (badgeEl) badgeEl.textContent = `drills.json (Live • ${data.length} drills)`;
-            if (dotEl) dotEl.className = "w-2 h-2 rounded-full bg-cookhill-babyBlue border border-cookhill-navy";
-          } else {
-            throw new Error("drills.json empty");
+        const [drillsRes, equipRes] = await Promise.allSettled([
+          fetch("./drills.json" + cacheBuster, { cache: "no-store" }),
+          fetch("./equipment.json" + cacheBuster, { cache: "no-store" })
+        ]);
+
+        if (drillsRes.status === "fulfilled" && drillsRes.value.ok) {
+          try {
+            const drillsData = await drillsRes.value.json();
+            if (Array.isArray(drillsData) && drillsData.length > 0) {
+              state.drills = drillsData;
+              state.drillsLive = true;
+            }
+          } catch (e) {
+            state.drillsLive = false;
           }
-        } catch (err) {
-          state.drills = [...FALLBACK_DRILLS];
-          state.dataSource = "offline";
-          if (badgeEl) badgeEl.textContent = "Built-in Offline Fallback";
-          if (dotEl) dotEl.className = "w-2 h-2 rounded-full bg-cookhill-babyBlue border border-cookhill-navy";
         }
 
+        if (equipRes.status === "fulfilled" && equipRes.value.ok) {
+          try {
+            const equipData = await equipRes.value.json();
+            if (equipData && equipData.outdoor && equipData.indoor && equipData.prematch) {
+              state.equipment = equipData;
+              state.equipmentLive = true;
+            }
+          } catch (e) {
+            state.equipmentLive = false;
+          }
+        }
+
+        if (badgeEl && dotEl) {
+          if (state.drillsLive && state.equipmentLive) {
+            badgeEl.textContent = `Live Sync: drills.json (${state.drills.length}) & equipment.json`;
+            dotEl.className = "w-2 h-2 rounded-full bg-emerald-500 border border-cookhill-navy";
+          } else if (state.drillsLive || state.equipmentLive) {
+            const livePart = state.drillsLive ? "drills.json" : "equipment.json";
+            badgeEl.textContent = `Partial Live Sync (${livePart} • fallback active)`;
+            dotEl.className = "w-2 h-2 rounded-full bg-cookhill-babyBlue border border-cookhill-navy";
+          } else {
+            badgeEl.textContent = "Offline Fallback Data Active";
+            dotEl.className = "w-2 h-2 rounded-full bg-cookhill-babyBlue border border-cookhill-navy";
+          }
+        }
+
+        updateEnvironmentUI();
         updateLibraryCounts();
         renderLibrary();
       }
@@ -1228,9 +1367,130 @@
       }
 
       // =========================================================================
-      // 7. NAVIGATION & CONTROL HANDLERS
+      // 7. SPLASH SCREEN & CAPTAINS PIN KEYPAD LOGIC
+      // =========================================================================
+      function initRoleFromStorage() {
+        let unlocked = false;
+        try {
+          unlocked = localStorage.getItem(STORAGE_UNLOCK_KEY) === "true";
+        } catch (e) {
+          unlocked = false;
+        }
+
+        if (unlocked) {
+          enterCaptainMode(false);
+        } else {
+          showSplashScreen();
+        }
+      }
+
+      function showSplashScreen() {
+        state.role = "splash";
+        document.getElementById("splash-screen").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+
+      function enterPlayerMode() {
+        state.role = "player";
+        document.getElementById("splash-screen").classList.add("hidden");
+        document.body.style.overflow = "";
+
+        document.getElementById("role-header-badge").textContent = "Players";
+        document.getElementById("captain-nav-tabs").classList.add("hidden");
+        document.getElementById("view-builder").classList.add("hidden");
+        document.getElementById("view-library").classList.remove("hidden");
+      }
+
+      function enterCaptainMode(announce) {
+        state.role = "captain";
+        document.getElementById("splash-screen").classList.add("hidden");
+        document.body.style.overflow = "";
+
+        document.getElementById("role-header-badge").textContent = "Captains";
+        document.getElementById("captain-nav-tabs").classList.remove("hidden");
+        switchTab("builder");
+
+        if (announce) {
+          showToast("Captains' Session Builder unlocked");
+        }
+      }
+
+      function switchRole() {
+        try {
+          localStorage.removeItem(STORAGE_UNLOCK_KEY);
+        } catch (e) {}
+        clearPinInput();
+        showSplashScreen();
+      }
+
+      function openPinModal() {
+        clearPinInput();
+        document.getElementById("pin-modal").classList.remove("hidden");
+      }
+
+      function closePinModal() {
+        document.getElementById("pin-modal").classList.add("hidden");
+        clearPinInput();
+      }
+
+      function updatePinDots() {
+        const dots = document.querySelectorAll(".pin-dot");
+        dots.forEach((dot, idx) => {
+          if (idx < state.pinBuffer.length) {
+            dot.className = "pin-dot w-4 h-4 rounded-full border-2 border-cookhill-navy bg-cookhill-babyBlue scale-110 transition-all";
+          } else {
+            dot.className = "pin-dot w-4 h-4 rounded-full border-2 border-cookhill-navy bg-transparent transition-all";
+          }
+        });
+      }
+
+      function clearPinInput() {
+        state.pinBuffer = "";
+        document.getElementById("pin-error-text").classList.add("hidden");
+        updatePinDots();
+      }
+
+      function backspacePinDigit() {
+        if (state.pinBuffer.length > 0) {
+          state.pinBuffer = state.pinBuffer.slice(0, -1);
+          document.getElementById("pin-error-text").classList.add("hidden");
+          updatePinDots();
+        }
+      }
+
+      function pressPinDigit(digit) {
+        if (state.pinBuffer.length >= 4) return;
+        state.pinBuffer += String(digit);
+        document.getElementById("pin-error-text").classList.add("hidden");
+        updatePinDots();
+
+        if (state.pinBuffer.length === 4) {
+          if (state.pinBuffer === CAPTAIN_PIN) {
+            try {
+              localStorage.setItem(STORAGE_UNLOCK_KEY, "true");
+            } catch (e) {}
+            setTimeout(() => {
+              closePinModal();
+              enterCaptainMode(true);
+            }, 140);
+          } else {
+            const card = document.getElementById("pin-card");
+            document.getElementById("pin-error-text").classList.remove("hidden");
+            card.classList.remove("animate-shake");
+            void card.offsetWidth;
+            card.classList.add("animate-shake");
+            setTimeout(() => {
+              clearPinInput();
+            }, 420);
+          }
+        }
+      }
+
+      // =========================================================================
+      // 8. NAVIGATION & CONTROL HANDLERS
       // =========================================================================
       function switchTab(tab) {
+        if (state.role !== "captain") return;
         state.activeTab = tab;
         const builderView = document.getElementById("view-builder");
         const libraryView = document.getElementById("view-library");
@@ -1306,8 +1566,8 @@
         document.getElementById("qs-duration-breakdown").textContent = breakdownMap[state.quickStartDuration] || "";
       }
 
-      function setEnvironment(env) {
-        state.environment = env;
+      function setEnvironment(envKey) {
+        state.environment = envKey;
         updateEnvironmentUI();
         updatePlayersUI();
       }
@@ -1322,15 +1582,20 @@
           }
         });
 
-        const awayBanner = document.getElementById("away-bag-banner");
-        if (state.environment === "Pre-Match (Away Bag)") {
-          awayBanner.classList.remove("hidden");
-        } else {
-          awayBanner.classList.add("hidden");
+        const envPool = state.equipment[state.environment] || FALLBACK_EQUIPMENT[state.environment];
+        const titleEl = document.getElementById("kit-pool-title");
+        const itemsEl = document.getElementById("kit-pool-items");
+        if (titleEl && itemsEl && envPool) {
+          titleEl.textContent = `Kit Source: ${envPool.label}`;
+          const summary = Object.entries(envPool.items || {})
+            .filter(([, qty]) => Number(qty) > 0)
+            .map(([name, qty]) => `${qty} ${name}`)
+            .join(" • ");
+          itemsEl.textContent = `Available: ${summary || "None listed"}`;
         }
 
         const winterBanner = document.getElementById("winter-nets-banner");
-        if (state.environment === "Winter Nets (Indoor)" && state.mode === "full") {
+        if (state.environment === "indoor" && state.mode === "full") {
           winterBanner.classList.remove("hidden");
         } else {
           winterBanner.classList.add("hidden");
@@ -1379,12 +1644,13 @@
 
         const hintEl = document.getElementById("squad-split-hint");
         const eff = getEffectivePlayerCount();
+        const envPool = state.equipment[state.environment] || FALLBACK_EQUIPMENT[state.environment];
         if (eff <= 10) {
           hintEl.innerHTML = `<span class="text-cookhill-babyBlue bg-cookhill-navy rounded-full w-4 h-4 inline-flex items-center justify-center text-[10px]">✓</span><span>Single squad size—runs <strong>1 station</strong> per drill with high reps.</span>`;
         } else if (eff <= 20) {
-          hintEl.innerHTML = `<span class="text-cookhill-babyBlue bg-cookhill-navy rounded-full w-4 h-4 inline-flex items-center justify-center text-[10px]">⚡</span><span>Large squad (${label})—auto-splits into <strong>2 parallel stations</strong> where kit allows to eliminate queues.</span>`;
+          hintEl.innerHTML = `<span class="text-cookhill-babyBlue bg-cookhill-navy rounded-full w-4 h-4 inline-flex items-center justify-center text-[10px]">⚡</span><span>Large squad (${label})—auto-splits into <strong>2 parallel stations</strong> where <strong>${envPool.label}</strong> stock allows.</span>`;
         } else {
-          hintEl.innerHTML = `<span class="text-cookhill-babyBlue bg-cookhill-navy rounded-full w-4 h-4 inline-flex items-center justify-center text-[10px]">🔥</span><span>Full club turnout (${label})—scales up to <strong>2–3 parallel stations</strong> &amp; multiplies shed kit automatically.</span>`;
+          hintEl.innerHTML = `<span class="text-cookhill-babyBlue bg-cookhill-navy rounded-full w-4 h-4 inline-flex items-center justify-center text-[10px]">🔥</span><span>Full club turnout (${label})—scales up to <strong>2–3 parallel stations</strong> capped to <strong>${envPool.label}</strong> stock.</span>`;
         }
       }
 
@@ -1397,9 +1663,9 @@
         document.querySelectorAll(".int-btn").forEach((btn) => {
           const val = btn.getAttribute("data-intensity");
           if (val === state.intensity) {
-            btn.className = "int-btn py-2.5 px-2 rounded-lg text-sm font-extrabold transition-all bg-cookhill-navy text-cookhill-white shadow-sm";
+            btn.className = "int-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all bg-cookhill-navy text-cookhill-white shadow-sm";
           } else {
-            btn.className = "int-btn py-2.5 px-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-cookhill-navy";
+            btn.className = "int-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-cookhill-navy";
           }
         });
       }
@@ -1447,42 +1713,58 @@
       }
 
       // =========================================================================
-      // 8. PARALLEL STATION & KIT MULTIPLICATION ENGINE
+      // 9. KIT-DRIVEN ELIGIBILITY & PARALLEL STATION ENGINE (equipment.json)
       // =========================================================================
-      function computeStationPlan(drill, totalPlayers, environment) {
-        const isPreMatch = environment === "Pre-Match (Away Bag)";
-        const inventory = isPreMatch ? AWAY_BAG_INVENTORY : SHED_INVENTORY;
+      function isDrillEligibleForKit(drill, envKey) {
+        const envPool = state.equipment[envKey] || FALLBACK_EQUIPMENT[envKey];
+        const availableItems = (envPool && envPool.items) || {};
+        const kitEntries = Object.entries(drill.kit || {});
+
+        for (const [itemName, requiredQty] of kitEntries) {
+          const req = Number(requiredQty) || 0;
+          if (req <= 0) continue;
+          const avail = Number(availableItems[itemName]) || 0;
+          if (avail < req) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function computeStationPlan(drill, totalPlayers, envKey) {
+        const envPool = state.equipment[envKey] || FALLBACK_EQUIPMENT[envKey];
+        const availableItems = (envPool && envPool.items) || {};
         const idealCap = drill.idealPlayers || drill.maxPlayers || 10;
 
-        let desiredStations = Math.ceil(totalPlayers / idealCap);
-        desiredStations = Math.max(1, Math.min(desiredStations, 3));
+        const desiredPlayerStations = Math.max(1, Math.ceil(totalPlayers / idealCap));
 
-        const conesPerStation = drill.kit["Cones"] || 0;
-        const ballsPerStation = drill.kit["Cricket Balls"] || 0;
-        const stumpsPerStation = drill.kit["Sets of Stumps"] || 0;
-        const katchetPerStation = drill.kit["Katchet Ramps"] || 0;
+        let maxKitStations = 4;
+        let limitingItem = null;
+        let limitingAvail = 0;
 
-        let maxKitStations = desiredStations;
-        if (conesPerStation > 0) {
-          maxKitStations = Math.min(maxKitStations, Math.floor(inventory.cones / conesPerStation));
-        }
-        if (ballsPerStation > 0) {
-          maxKitStations = Math.min(maxKitStations, Math.floor(inventory.balls / ballsPerStation));
-        }
-        if (stumpsPerStation > 0) {
-          maxKitStations = Math.min(maxKitStations, Math.floor(inventory.stumps / stumpsPerStation));
-        }
-        if (katchetPerStation > 0) {
-          maxKitStations = Math.min(maxKitStations, Math.floor(inventory.katchet / katchetPerStation));
-        }
+        Object.entries(drill.kit || {}).forEach(([itemName, requiredQty]) => {
+          const req = Number(requiredQty) || 0;
+          if (req > 0) {
+            const avail = Number(availableItems[itemName]) || 0;
+            const possible = Math.floor(avail / req);
+            if (possible < maxKitStations) {
+              maxKitStations = possible;
+              limitingItem = itemName;
+              limitingAvail = avail;
+            }
+          }
+        });
 
-        const stations = Math.max(1, maxKitStations);
+        const safeKitStations = Math.max(1, maxKitStations);
+        const stations = Math.min(desiredPlayerStations, safeKitStations, 4);
+        const wasCappedByKit = desiredPlayerStations > stations && safeKitStations < desiredPlayerStations;
+
         const perStationApprox = Math.round(totalPlayers / stations);
         const playerText = totalPlayers >= 26 ? `~${perStationApprox}+` : `~${perStationApprox}`;
 
         const scaledKit = {};
-        Object.keys(drill.kit).forEach((itemName) => {
-          scaledKit[itemName] = (drill.kit[itemName] || 0) * stations;
+        Object.keys(drill.kit || {}).forEach((itemName) => {
+          scaledKit[itemName] = (Number(drill.kit[itemName]) || 0) * stations;
         });
 
         const splitBadgeText =
@@ -1492,23 +1774,22 @@
             ? `Single Full-Squad Group (25+ players)`
             : `Single Group (${totalPlayers} players)`;
 
+        const capReasonText = wasCappedByKit && limitingItem
+          ? `Capped at ${stations} station${stations > 1 ? "s" : ""} by ${envPool.label}: ${limitingAvail} ${limitingItem} available`
+          : "";
+
         return {
           stations,
           perStationApprox,
           splitBadgeText,
-          scaledKit
+          scaledKit,
+          wasCappedByKit,
+          capReasonText
         };
       }
 
       function getEligibleDrills() {
-        const isPreMatch = state.environment === "Pre-Match (Away Bag)";
-        let pool = state.drills.filter((d) => {
-          if (isPreMatch) {
-            return d.awayBagCompatible === true;
-          }
-          return true;
-        });
-
+        let pool = state.drills.filter((d) => isDrillEligibleForKit(d, state.environment));
         if (pool.length === 0) {
           pool = [...state.drills];
         }
@@ -1520,13 +1801,13 @@
         const targetKey = OUTCOME_KEY_MAP[targetOutcomeLabel];
         const selectedKeys = state.selectedOutcomes.map((label) => OUTCOME_KEY_MAP[label]);
 
-        if (targetKey && drill.outcomes.includes(targetKey)) {
+        if (targetKey && (drill.outcomes || []).includes(targetKey)) {
           score += 55;
         }
-        const overlapCount = drill.outcomes.filter((k) => selectedKeys.includes(k)).length;
+        const overlapCount = (drill.outcomes || []).filter((k) => selectedKeys.includes(k)).length;
         score += overlapCount * 15;
 
-        const intensityKey = state.intensity.toLowerCase();
+        const intensityKey = INTENSITY_KEY_MAP[state.intensity] || "moderate";
         if (drill.intensity && drill.intensity.includes(intensityKey)) {
           score += 20;
         }
@@ -1549,7 +1830,7 @@
       }
 
       // =========================================================================
-      // 9. TIMELINE BUILDER (WINTER NETS 5M+5M BUFFERS & 2M WATER BREAKS)
+      // 10. TIMELINE BUILDER (WINTER NETS 5M+5M BUFFERS & 2M WATER BREAKS)
       // =========================================================================
       function generateSession() {
         const eligible = getEligibleDrills();
@@ -1557,7 +1838,7 @@
         const effPlayers = getEffectivePlayerCount();
 
         const hasWinterNetsBuffers =
-          state.mode === "full" && state.environment === "Winter Nets (Indoor)";
+          state.mode === "full" && state.environment === "indoor";
         const setupBufferMins = hasWinterNetsBuffers ? 5 : 0;
         const packAwayBufferMins = hasWinterNetsBuffers ? 5 : 0;
 
@@ -1724,11 +2005,15 @@
         });
 
         const hasMultiStation = drillBlocksOnly.some((b) => b.stationPlan.stations > 1);
+        const envPool = state.equipment[state.environment] || FALLBACK_EQUIPMENT[state.environment];
 
         state.generatedPlan = {
           mode: state.mode,
           totalSlotMinutes,
-          environment: state.environment,
+          environmentKey: state.environment,
+          environmentDisplay: ENVIRONMENT_DISPLAY_NAMES[state.environment] || state.environment,
+          kitSourceLabel: envPool.label,
+          availableItems: envPool.items || {},
           playersLabel: formatPlayerLabel(state.players),
           intensity: state.intensity,
           outcomes: [...state.selectedOutcomes],
@@ -1749,11 +2034,9 @@
       }
 
       // =========================================================================
-      // 10. WHATSAPP MESSAGE BUILDER & OUTPUT RENDERER
+      // 11. WHATSAPP MESSAGE BUILDER & OUTPUT RENDERER
       // =========================================================================
       function buildWhatsAppText(plan) {
-        const kitSource = plan.environment === "Pre-Match (Away Bag)" ? "Away Match Bag" : "Shed";
-
         const kitLines = Object.entries(plan.masterKit)
           .map(([item, qty]) => `• ${qty} × ${item}`)
           .join("\n");
@@ -1777,10 +2060,10 @@
 
         const lines = [
           `*COOKHILL CC — TRAINING SETUP*`,
-          `*Format:* ${modeHeader} | ${plan.environment}`,
+          `*Format:* ${modeHeader} | ${plan.environmentDisplay}`,
           `*Squad Size:* ${plan.playersLabel} players | *Intensity:* ${plan.intensity}`,
           ``,
-          `*Kit to Grab (${kitSource}):*`,
+          `*Kit to Grab (${plan.kitSourceLabel}):*`,
           kitLines,
           ``,
           `*Schedule:*`,
@@ -1819,29 +2102,24 @@
         }
 
         document.getElementById("output-headline").textContent =
-          `${plan.totalSlotMinutes} Mins • ${plan.playersLabel} Players • ${plan.environment}`;
+          `${plan.totalSlotMinutes} Mins • ${plan.playersLabel} Players • ${plan.environmentDisplay}`;
         document.getElementById("output-subline").textContent =
           `Focus: ${plan.outcomes.join(", ")} • Intensity: ${plan.intensity}`;
 
-        const kitSourceTitle = document.getElementById("kit-source-title");
-        const kitTripBadge = document.getElementById("kit-trip-badge");
-        if (plan.environment === "Pre-Match (Away Bag)") {
-          kitSourceTitle.textContent = "Master Grab-List (From Away Bag)";
-          kitTripBadge.textContent = "🎒 Away Bag";
-          kitTripBadge.className = "text-[11px] font-extrabold px-2.5 py-0.5 rounded-md bg-cookhill-babyBlue text-cookhill-navy";
-        } else {
-          kitSourceTitle.textContent = "Master Grab-List (From Shed)";
-          kitTripBadge.textContent = "Single Shed Trip";
-          kitTripBadge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-cookhill-babyBlueSoft text-cookhill-navy";
-        }
+        document.getElementById("kit-source-title").textContent =
+          `Master Grab-List (${plan.kitSourceLabel})`;
 
         const kitEntries = Object.entries(plan.masterKit);
-        document.getElementById("master-kit-list").innerHTML = kitEntries.map(([item, qty]) => `
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cookhill-bg border border-slate-200 text-xs font-extrabold text-cookhill-navy">
-            <span class="font-brand-heading w-5 h-5 rounded-md bg-cookhill-navy text-cookhill-babyBlue flex items-center justify-center text-[11px]">${qty}</span>
-            <span>${item}</span>
-          </span>
-        `).join("");
+        document.getElementById("master-kit-list").innerHTML = kitEntries.map(([item, qty]) => {
+          const avail = plan.availableItems[item];
+          const availSuffix = typeof avail === "number" ? `<span class="text-[10px] font-bold text-slate-400">/${avail}</span>` : "";
+          return `
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cookhill-bg border border-slate-200 text-xs font-extrabold text-cookhill-navy">
+              <span class="font-brand-heading px-1.5 h-5 rounded-md bg-cookhill-navy text-cookhill-babyBlue flex items-center justify-center text-[11px]">${qty}</span>
+              <span>${item}${availSuffix}</span>
+            </span>
+          `;
+        }).join("");
 
         const stationNote = document.getElementById("kit-station-note");
         if (plan.hasMultiStation) {
@@ -1851,7 +2129,7 @@
         }
 
         const timelineContainer = document.getElementById("timeline-blocks");
-        const intensityKey = plan.intensity.toLowerCase();
+        const intensityKey = INTENSITY_KEY_MAP[plan.intensity] || "moderate";
 
         timelineContainer.innerHTML = plan.timelineItems.map((item) => {
           if (item.type === "buffer") {
@@ -1890,6 +2168,15 @@
           const blockKitStr = Object.entries(sp.scaledKit)
             .map(([k, v]) => `${v} ${k}`)
             .join(" • ");
+
+          const capNoticeHtml = sp.wasCappedByKit
+            ? `
+              <div class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-bold flex items-center gap-1.5">
+                <span>⚠️</span>
+                <span>${sp.capReasonText}</span>
+              </div>
+            `
+            : "";
 
           return `
             <article
@@ -1930,6 +2217,8 @@
                 </div>
               </div>
 
+              ${capNoticeHtml}
+
               <!-- Intensity-Matched Rule Highlight -->
               <div class="p-3 rounded-xl bg-cookhill-bg border border-slate-200/80 text-xs text-slate-700">
                 <span class="font-brand-heading font-extrabold text-cookhill-navy uppercase text-[10px] tracking-wider block mb-0.5">
@@ -1956,57 +2245,21 @@
         outputSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
 
-      function copyWhatsAppMessage() {
-        if (!state.generatedPlan) {
-          generateSession();
-        }
-        const message = buildWhatsAppText(state.generatedPlan);
-        copyTextToClipboard(message);
-      }
-
-      function copyTextToClipboard(text) {
-        const helper = document.getElementById("clipboard-helper");
-        helper.value = text;
-        helper.classList.remove("sr-only");
-        helper.select();
-        helper.setSelectionRange(0, 99999);
-
-        let success = false;
-        try {
-          success = document.execCommand("copy");
-        } catch (e) {
-          success = false;
-        }
-        helper.classList.add("sr-only");
-
-        if (success) {
-          showToast("WhatsApp setup message copied!");
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text)
-            .then(() => showToast("WhatsApp setup message copied!"))
-            .catch(() => showToast("Unable to copy automatically"));
-        } else {
-          showToast("Unable to copy automatically");
-        }
-      }
-
       // =========================================================================
-      // 11. DRILL LIBRARY & DETAIL MODAL
+      // 12. DRILL LIBRARY & DETAIL MODAL
       // =========================================================================
-      function filterLibrary(filterKey) {
-        state.libraryFilter = filterKey;
-
+      function filterLibrary(cat) {
+        state.libraryFilter = cat;
         document.querySelectorAll(".lib-filter-btn").forEach((btn) => {
           const val = btn.getAttribute("data-libfilter");
-          if (val === filterKey) {
-            btn.className = "lib-filter-btn font-brand-heading px-3 py-1.5 rounded-lg text-xs font-extrabold bg-cookhill-navy text-cookhill-white shadow-2xs";
+          if (val === cat) {
+            btn.className = "lib-filter-btn font-brand-heading px-3 py-1.5 rounded-lg text-xs font-extrabold bg-cookhill-navy text-cookhill-white shadow-sm";
           } else if (val === "AWAY") {
             btn.className = "lib-filter-btn font-brand-heading px-3 py-1.5 rounded-lg text-xs font-bold bg-cookhill-babyBlueSoft text-cookhill-navy border border-cookhill-babyBlue hover:bg-cookhill-babyBlue/50";
           } else {
             btn.className = "lib-filter-btn font-brand-heading px-3 py-1.5 rounded-lg text-xs font-bold bg-cookhill-bg text-cookhill-navy hover:bg-cookhill-babyBlueSoft";
           }
         });
-
         renderLibrary();
       }
 
@@ -2017,29 +2270,32 @@
 
       function renderLibrary() {
         const container = document.getElementById("library-list");
-        const filtered = state.drills.filter((d) => {
-          if (state.libraryFilter === "AWAY" && !d.awayBagCompatible) return false;
-          if (
-            state.libraryFilter !== "ALL" &&
-            state.libraryFilter !== "AWAY" &&
-            getCatPrefix(d.category) !== state.libraryFilter
-          ) {
-            return false;
-          }
+        if (!container) return;
 
-          if (state.librarySearchQuery) {
-            const hay = `${d.code} ${d.name} ${d.category} ${(d.outcomes || []).join(" ")} ${d.cues}`.toLowerCase();
-            if (!hay.includes(state.librarySearchQuery)) return false;
-          }
+        let filtered = state.drills;
+        if (state.libraryFilter === "AWAY") {
+          filtered = filtered.filter((d) => isDrillEligibleForKit(d, "prematch"));
+        } else if (state.libraryFilter !== "ALL") {
+          filtered = filtered.filter((d) => getCatPrefix(d.category) === state.libraryFilter);
+        }
 
-          return true;
-        });
+        if (state.librarySearchQuery) {
+          const q = state.librarySearchQuery;
+          filtered = filtered.filter((d) => {
+            const nameMatch = (d.name || "").toLowerCase().includes(q);
+            const codeMatch = (d.code || "").toLowerCase().includes(q);
+            const cueMatch = (d.cues || "").toLowerCase().includes(q);
+            const outcomeMatch = (d.outcomes || []).some((o) =>
+              (REVERSE_OUTCOME_MAP[o] || o).toLowerCase().includes(q)
+            );
+            return nameMatch || codeMatch || cueMatch || outcomeMatch;
+          });
+        }
 
         if (filtered.length === 0) {
           container.innerHTML = `
-            <div class="col-span-full bg-cookhill-white rounded-2xl p-6 text-center border border-slate-200">
-              <p class="font-brand-heading text-sm font-extrabold text-cookhill-navy">No matching drills found</p>
-              <p class="text-xs text-slate-500 mt-1">Try clearing your search or switching category filters.</p>
+            <div class="col-span-full bg-cookhill-white rounded-2xl p-6 text-center border border-slate-200 text-xs text-slate-600 font-bold">
+              No drills match that filter or search. Try clearing the search box or switching category.
             </div>
           `;
           return;
@@ -2050,6 +2306,8 @@
             .map((key) => REVERSE_OUTCOME_MAP[key] || key)
             .map((label) => `<span class="px-2 py-0.5 rounded bg-cookhill-bg text-cookhill-navy text-[10px] font-bold">${label}</span>`)
             .join("");
+
+          const awayReady = isDrillEligibleForKit(d, "prematch");
 
           return `
             <article
@@ -2067,7 +2325,7 @@
                     </span>
                   </div>
                   ${
-                    d.awayBagCompatible
+                    awayReady
                       ? `<span class="px-2 py-0.5 rounded-md bg-cookhill-babyBlueSoft text-cookhill-navy border border-cookhill-babyBlue text-[10px] font-extrabold">🎒 Away Bag</span>`
                       : `<span class="px-2 py-0.5 rounded-md bg-cookhill-bg text-slate-500 text-[10px] font-bold">Shed Kit</span>`
                   }
@@ -2088,12 +2346,13 @@
         }).join("");
       }
 
-      function openDrillModal(code, stations = 1) {
+      function openDrillModal(code, stations) {
+        const stationCount = Number(stations) || 1;
         const drill = state.drills.find((d) => d.code === code);
         if (!drill) return;
 
         document.getElementById("modal-drill-code").textContent =
-          stations > 1 ? `${stations}× ${drill.code}` : drill.code;
+          stationCount > 1 ? `${stationCount}× ${drill.code}` : drill.code;
         document.getElementById("modal-drill-title").textContent = drill.name;
 
         const svgFallback = SVG_DIAGRAMS[drill.diagramType] || SVG_DIAGRAMS.diamond;
@@ -2126,9 +2385,9 @@
           `
           : "";
 
-        const kitPills = Object.entries(drill.kit)
+        const kitPills = Object.entries(drill.kit || {})
           .map(([item, qty]) => {
-            const totalQty = qty * stations;
+            const totalQty = (Number(qty) || 0) * stationCount;
             return `<span class="px-2.5 py-1 rounded-lg bg-cookhill-babyBlueSoft border border-cookhill-babyBlue text-cookhill-navy text-xs font-extrabold">${totalQty} × ${item}</span>`;
           })
           .join("");
@@ -2142,22 +2401,25 @@
           `)
           .join("");
 
-        const intensityKey = state.intensity.toLowerCase();
+        const intensityKey = INTENSITY_KEY_MAP[state.intensity] || "moderate";
         const activeRule = (drill.rules && drill.rules[intensityKey]) || "";
+        const awayReady = isDrillEligibleForKit(drill, "prematch");
 
         document.getElementById("modal-drill-body").innerHTML = `
           <!-- Metadata Badges -->
           <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
             <span class="px-2.5 py-1 rounded-lg bg-cookhill-bg text-cookhill-navy">👥 ${drill.minPlayers}–${drill.maxPlayers} Players / Station</span>
             <span class="px-2.5 py-1 rounded-lg bg-cookhill-bg text-cookhill-navy">📐 ${drill.space}</span>
-            <span class="px-2.5 py-1 rounded-lg ${drill.awayBagCompatible ? "bg-cookhill-babyBlueSoft text-cookhill-navy border border-cookhill-babyBlue" : "bg-cookhill-bg text-cookhill-navy"}">
-              ${drill.awayBagCompatible ? "🎒 Away Bag Compatible" : "🧰 Shed Kit Required"}
+            <span class="px-2.5 py-1 rounded-lg ${awayReady ? "bg-cookhill-babyBlueSoft text-cookhill-navy border border-cookhill-babyBlue" : "bg-cookhill-bg text-cookhill-navy"}">
+              ${awayReady ? "🎒 Away Bag Compatible" : "🧰 Shed / Nets Kit"}
             </span>
           </div>
 
-          <!-- Pitch Diagram -->
+          <!-- Top-Down Diagram -->
           <div>
-            <span class="font-brand-heading block text-[11px] font-extrabold uppercase tracking-wider text-cookhill-navy/60 mb-1.5">Pitch Layout &amp; Flow</span>
+            <span class="font-brand-heading block text-[11px] font-extrabold uppercase tracking-wider text-cookhill-navy/70 mb-1.5">
+              Top-Down Pitch Diagram
+            </span>
             ${diagramHtml}
           </div>
 
@@ -2165,31 +2427,41 @@
 
           <!-- Equipment Needed -->
           <div>
-            <span class="font-brand-heading block text-[11px] font-extrabold uppercase tracking-wider text-cookhill-navy/60 mb-1.5">
-              Equipment Needed ${stations > 1 ? `(${stations} Parallel Stations)` : ""}
+            <span class="font-brand-heading block text-[11px] font-extrabold uppercase tracking-wider text-cookhill-navy/70 mb-1.5">
+              Equipment Required ${stationCount > 1 ? `(For ${stationCount} Parallel Stations)` : ""}
             </span>
-            <div class="flex flex-wrap gap-1.5">${kitPills}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${kitPills}
+            </div>
           </div>
 
           <!-- 3-Step Setup -->
           <div>
-            <span class="font-brand-heading block text-[11px] font-extrabold uppercase tracking-wider text-cookhill-navy/60 mb-2">3-Step Setup &amp; Execution</span>
-            <ol class="space-y-2">${stepsHtml}</ol>
+            <span class="font-brand-heading block text-[11px] font-extrabold uppercase tracking-wider text-cookhill-navy/70 mb-2">
+              Setup &amp; Flow
+            </span>
+            <ol class="space-y-2">
+              ${stepsHtml}
+            </ol>
           </div>
 
           <!-- Coaching Cues -->
-          <div class="p-3.5 rounded-xl bg-cookhill-babyBlueSoft border border-cookhill-babyBlue text-xs text-cookhill-navy">
-            <span class="font-brand-heading font-extrabold text-cookhill-navy uppercase text-[10px] tracking-wider block mb-0.5">Coaching Cues</span>
-            <p class="leading-relaxed font-bold">"${drill.cues}"</p>
+          <div class="p-3.5 rounded-2xl bg-cookhill-babyBlueSoft border border-cookhill-babyBlue">
+            <span class="font-brand-heading block text-[11px] font-extrabold uppercase tracking-wider text-cookhill-navy mb-1">
+              🎯 Key Coaching Cues
+            </span>
+            <p class="text-xs text-cookhill-navy leading-relaxed font-bold">${drill.cues}</p>
           </div>
 
-          <!-- Intensity Rule -->
+          <!-- Intensity Rule Callout -->
           ${
             activeRule
               ? `
-                <div class="p-3.5 rounded-xl bg-cookhill-bg border border-slate-200 text-xs text-slate-800">
-                  <span class="font-brand-heading font-extrabold text-cookhill-navy uppercase text-[10px] tracking-wider block mb-0.5">${state.intensity} Intensity Variation</span>
-                  <p class="leading-relaxed">${activeRule}</p>
+                <div class="p-3.5 rounded-2xl bg-cookhill-bg border border-slate-200">
+                  <span class="font-brand-heading block text-[11px] font-extrabold uppercase tracking-wider text-cookhill-navy mb-1">
+                    ⚡ ${state.intensity} Rule Variation
+                  </span>
+                  <p class="text-xs text-slate-700 leading-relaxed">${activeRule}</p>
                 </div>
               `
               : ""
@@ -2206,22 +2478,59 @@
       }
 
       // =========================================================================
-      // 12. TOAST NOTIFICATION & GLOBAL BINDINGS
+      // 13. CLIPBOARD EXPORT & TOAST FEEDBACK
       // =========================================================================
+      function copyWhatsAppMessage() {
+        if (!state.generatedPlan) return;
+        const text = buildWhatsAppText(state.generatedPlan);
+
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        let copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(textarea);
+
+        if (copied) {
+          showToast("Copied to clipboard — ready to paste into WhatsApp!");
+        } else {
+          showToast("Unable to auto-copy — select the preview text above.");
+        }
+      }
+
       let toastTimer = null;
-      function showToast(msg) {
+      function showToast(message) {
         const toast = document.getElementById("toast");
-        document.getElementById("toast-message").textContent = msg;
-        toast.classList.remove("opacity-0", "translate-y-3");
+        document.getElementById("toast-text").textContent = message;
+        toast.classList.remove("opacity-0", "translate-y-2");
         toast.classList.add("opacity-100", "translate-y-0");
 
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
-          toast.classList.add("opacity-0", "translate-y-3");
           toast.classList.remove("opacity-100", "translate-y-0");
-        }, 2500);
+          toast.classList.add("opacity-0", "translate-y-2");
+        }, 2800);
       }
 
+      // =========================================================================
+      // 14. EXPOSE GLOBAL HANDLERS & INITIALIZE APP
+      // =========================================================================
+      window.enterPlayerMode = enterPlayerMode;
+      window.openPinModal = openPinModal;
+      window.closePinModal = closePinModal;
+      window.pressPinDigit = pressPinDigit;
+      window.clearPinInput = clearPinInput;
+      window.backspacePinDigit = backspacePinDigit;
+      window.switchRole = switchRole;
       window.switchTab = switchTab;
       window.setMode = setMode;
       window.setQuickStartDuration = setQuickStartDuration;
@@ -2240,7 +2549,10 @@
       window.closeDrillModal = closeDrillModal;
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeDrillModal();
+        if (e.key === "Escape") {
+          closeDrillModal();
+          closePinModal();
+        }
       });
 
       // Initialize UI on load
@@ -2252,7 +2564,8 @@
       updateIntensityUI();
       renderOutcomeChips();
       renderLibrary();
-      loadDrillsFromJSON();
+      initRoleFromStorage();
+      loadExternalData();
     })();
   </script>
 </body>
