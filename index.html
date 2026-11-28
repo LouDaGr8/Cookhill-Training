@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cookhill CC — Senior Session Builder</title>
+
+  <!-- Mobile Web App / Add to Home Screen Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Cookhill Training" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0f294a" />
+
+  <!-- Inline SVG Club Crest Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f294a'/%3E%3Crect x='6' y='6' width='88' height='88' rx='18' fill='%231E6B3A' stroke='%23d4af37' stroke-width='6'/%3E%3Ctext x='50' y='52' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='800' font-size='28'%3ECCC%3C/text%3E%3Ctext x='50' y='74' text-anchor='middle' fill='%23FCD34D' font-family='sans-serif' font-weight='700' font-size='14'%3E1st/2nd%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f294a'/%3E%3Crect x='6' y='6' width='88' height='88' rx='18' fill='%231E6B3A' stroke='%23d4af37' stroke-width='6'/%3E%3Ctext x='50' y='52' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='800' font-size='28'%3ECCC%3C/text%3E%3Ctext x='50' y='74' text-anchor='middle' fill='%23FCD34D' font-family='sans-serif' font-weight='700' font-size='14'%3E1st/2nd%3C/text%3E%3C/svg%3E" />
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cookhill: {
+              navy: '#0f294a',
+              navyDark: '#091a30',
+              crimson: '#991B1B',
+              green: '#1E6B3A',
+              greenLight: '#278449',
+              gold: '#d4af37',
+              goldDark: '#b59224',
+              slate: '#F4F6F9',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom range slider styling for crisp mobile touch experience */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #E2E8F0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 28px;
+      width: 28px;
+      border-radius: 50%;
+      background: #0f294a;
+      border: 3px solid #d4af37;
+      margin-top: -9px;
+      box-shadow: 0 2px 6px rgba(15, 41, 74, 0.35);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:active {
+      transform: scale(1.12);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #E2E8F0;
+    }
+    input[type="range"]::-moz-range-thumb {
+      height: 28px;
+      width: 28px;
+      border-radius: 50%;
+      background: #0f294a;
+      border: 3px solid #d4af37;
+      box-shadow: 0 2px 6px rgba(15, 41, 74, 0.35);
+    }
+  </style>
+</head>
+<body class="bg-cookhill-slate text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Club Header -->
+  <header class="bg-cookhill-navy text-white sticky top-0 z-30 shadow-md border-b border-cookhill-gold/30">
+    <div class="max-w-2xl mx-auto px-4 pt-3.5 pb-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <!-- Club Crest Emblem -->
+          <div class="w-10 h-10 rounded-xl bg-cookhill-green border-2 border-cookhill-gold flex items-center justify-center shadow-inner shrink-0">
+            <span class="font-extrabold text-xs tracking-tighter text-white leading-none text-center">CCC<br><span class="text-[9px] text-amber-300">1st/2nd</span></span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="inline-block px-2 py-0.5 text-[10px] font-extrabold tracking-wider uppercase bg-cookhill-gold text-cookhill-navyDark rounded-md">
+                COOKHILL CC
+              </span>
+              <span class="text-[11px] text-slate-300 font-semibold">
+                Senior Squads
+              </span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight mt-0.5">
+              Senior Session Builder
+            </h1>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="grid grid-cols-2 gap-2 mt-3.5 bg-slate-950/40 p-1 rounded-xl" role="tablist">
+        <button
+          id="tab-builder"
+          type="button"
+          onclick="window.switchTab('builder')"
+          class="py-2 px-3 rounded-lg text-sm font-bold transition-all bg-white text-cookhill-navy shadow-sm"
+        >
+          Session Builder
+        </button>
+        <button
+          id="tab-library"
+          type="button"
+          onclick="window.switchTab('library')"
+          class="py-2 px-3 rounded-lg text-sm font-bold transition-all text-slate-200 hover:text-white"
+        >
+          Drill Library (6)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 py-5 pb-12">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: SESSION BUILDER                                   -->
+    <!-- ========================================================= -->
+    <section id="view-builder" class="space-y-4">
+
+      <!-- Card 1: Session Mode & Controls -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-5">
+
+        <!-- 1. Mode Toggle: Quick Start vs. Full Session -->
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+            1. Session Mode
+          </label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              id="mode-quickstart"
+              onclick="window.setMode('quickstart')"
+              class="p-3.5 rounded-xl border-2 text-left transition-all flex flex-col justify-between bg-cookhill-navy/5 border-cookhill-navy shadow-sm"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="text-xs font-extrabold uppercase text-cookhill-goldDark">⚡ Player-Led</span>
+                <span class="w-2 h-2 rounded-full bg-cookhill-gold"></span>
+              </div>
+              <span class="text-base font-extrabold text-cookhill-navy mt-1 leading-snug">Quick Start</span>
+              <span class="text-[11px] text-slate-600 mt-0.5">Warm-up + Opening Drills</span>
+            </button>
+
+            <button
+              type="button"
+              id="mode-full"
+              onclick="window.setMode('full')"
+              class="p-3.5 rounded-xl border-2 text-left transition-all flex flex-col justify-between bg-white border-slate-200 hover:border-slate-300"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="text-xs font-extrabold uppercase text-cookhill-green">📋 Structured</span>
+              </div>
+              <span class="text-base font-extrabold text-slate-800 mt-1 leading-snug">Full Session</span>
+              <span class="text-[11px] text-slate-500 mt-0.5">30–120 min multi-block</span>
+            </button>
+          </div>
+
+          <!-- Explanatory Quick Start Banner -->
+          <div
+            id="quickstart-banner"
+            class="mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs flex items-start gap-2.5 shadow-inner"
+          >
+            <span class="text-base leading-none shrink-0 mt-0.5">⚡</span>
+            <p class="leading-relaxed text-amber-950">
+              <strong class="font-extrabold text-cookhill-navy">Quick Start Mode:</strong> Built for player-led warm-up and initial drills when captains are running late—or when moving straight into open batting &amp; bowling nets afterwards.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Dynamic Duration Selector (Replaces Session Length when Quick Start is active) -->
+        <div class="pt-1 border-t border-slate-100">
+          <!-- A. Player-Led Duration (Quick Start Only — Distinct Amber/Gold Styling) -->
+          <div id="quickstart-duration-section" class="p-3.5 rounded-xl bg-gradient-to-br from-amber-50 to-yellow-50/70 border-2 border-cookhill-gold">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <label class="text-xs font-extrabold uppercase tracking-wider text-cookhill-navy flex items-center gap-1.5">
+                <span>⚡ 2. Player-Led Duration</span>
+              </label>
+              <span class="px-2 py-0.5 rounded-md bg-cookhill-gold text-cookhill-navyDark text-[10px] font-extrabold uppercase tracking-wider">
+                15m Increments
+              </span>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <button
+                type="button"
+                data-qs-duration="15"
+                onclick="window.setQuickStartDuration(15)"
+                class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-white text-slate-700 border-amber-200 hover:border-cookhill-gold"
+              >
+                <span class="block text-sm font-extrabold">15m</span>
+                <span class="block text-[10px] font-semibold opacity-80">Warm-up</span>
+              </button>
+              <button
+                type="button"
+                data-qs-duration="30"
+                onclick="window.setQuickStartDuration(30)"
+                class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-navy text-white border-cookhill-navy shadow-sm"
+              >
+                <span class="block text-sm font-extrabold">30m</span>
+                <span class="block text-[10px] font-semibold opacity-85">+1 Drill</span>
+              </button>
+              <button
+                type="button"
+                data-qs-duration="45"
+                onclick="window.setQuickStartDuration(45)"
+                class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-white text-slate-700 border-amber-200 hover:border-cookhill-gold"
+              >
+                <span class="block text-sm font-extrabold">45m</span>
+                <span class="block text-[10px] font-semibold opacity-80">+2 Drills</span>
+              </button>
+              <button
+                type="button"
+                data-qs-duration="60"
+                onclick="window.setQuickStartDuration(60)"
+                class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-white text-slate-700 border-amber-200 hover:border-cookhill-gold"
+              >
+                <span class="block text-sm font-extrabold">60m</span>
+                <span class="block text-[10px] font-semibold opacity-80">+3 Drills</span>
+              </button>
+            </div>
+            <p id="qs-duration-breakdown" class="text-[11px] font-bold text-amber-900 mt-2">
+              Includes: 10m Warm-up + 2m Water Break + 18m Drill 1
+            </p>
+          </div>
+
+          <!-- B. Full Session Length (Full Session Only) -->
+          <div id="duration-section" class="hidden">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+              2. Session Length
+            </label>
+            <div class="grid grid-cols-4 gap-2">
+              <button
+                type="button"
+                data-duration="30"
+                onclick="window.setDuration(30)"
+                class="dur-btn py-3 rounded-xl border-2 text-sm font-extrabold transition-all bg-white text-slate-700 border-slate-200"
+              >
+                30m
+              </button>
+              <button
+                type="button"
+                data-duration="60"
+                onclick="window.setDuration(60)"
+                class="dur-btn py-3 rounded-xl border-2 text-sm font-extrabold transition-all bg-cookhill-navy text-white border-cookhill-navy shadow-sm"
+              >
+                60m
+              </button>
+              <button
+                type="button"
+                data-duration="90"
+                onclick="window.setDuration(90)"
+                class="dur-btn py-3 rounded-xl border-2 text-sm font-extrabold transition-all bg-white text-slate-700 border-slate-200"
+              >
+                90m
+              </button>
+              <button
+                type="button"
+                data-duration="120"
+                onclick="window.setDuration(120)"
+                class="dur-btn py-3 rounded-xl border-2 text-sm font-extrabold transition-all bg-white text-slate-700 border-slate-200"
+              >
+                120m
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Session Type / Environment Selector -->
+        <div class="pt-1 border-t border-slate-100">
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+            3. Session Type &amp; Kit Environment
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button
+              type="button"
+              data-env="Outdoor Training"
+              onclick="window.setEnvironment('Outdoor Training')"
+              class="env-btn py-3 px-3 rounded-xl border-2 text-sm font-bold text-center transition-all bg-cookhill-green text-white border-cookhill-green shadow-sm"
+            >
+              Outdoor Training
+            </button>
+            <button
+              type="button"
+              data-env="Winter Nets"
+              onclick="window.setEnvironment('Winter Nets')"
+              class="env-btn py-3 px-3 rounded-xl border-2 text-sm font-bold text-center transition-all bg-white text-slate-700 border-slate-200 hover:border-slate-300"
+            >
+              Winter Nets
+            </button>
+            <button
+              type="button"
+              data-env="Pre-Match"
+              onclick="window.setEnvironment('Pre-Match')"
+              class="env-btn py-3 px-3 rounded-xl border-2 text-sm font-bold text-center transition-all bg-white text-slate-700 border-slate-200 hover:border-slate-300"
+            >
+              Pre-Match (Away Bag)
+            </button>
+          </div>
+
+          <!-- Away Bag Constraint Banner -->
+          <div
+            id="away-bag-banner"
+            class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs flex items-start gap-2.5"
+          >
+            <span class="text-base leading-none shrink-0 mt-0.5">🎒</span>
+            <div>
+              <p class="font-bold text-amber-900">Restricted to Away Match Bag Kit</p>
+              <p class="text-amber-800 mt-0.5">
+                Max available: <strong>12 Cones, 4 Cricket Balls, 1 Katchet Ramp, 1 Set of Stumps</strong>. Shed-only drills and station multipliers are capped to fit the bag.
+              </p>
+            </div>
+          </div>
+
+          <!-- Winter Nets Buffer Notice (shown when Full Session + Winter Nets is selected) -->
+          <div
+            id="winter-nets-banner"
+            class="hidden mt-3 p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950 text-xs flex items-start gap-2.5"
+          >
+            <span class="text-base leading-none shrink-0 mt-0.5">🏟️</span>
+            <div>
+              <p class="font-bold text-indigo-900">Winter Nets Hall Buffer Active (10 mins reserved)</p>
+              <p class="text-indigo-800 mt-0.5">
+                Allocates <strong>5 mins at start (00:00–00:05)</strong> for Hall &amp; Net Setup and <strong>5 mins at end</strong> for Pack Away &amp; Clear Hall.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Squad Numbers (6 to 25+) + Parallel Station Preview -->
+        <div class="pt-1 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2">
+            <label for="player-slider" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              4. Squad Numbers (6–25+)
+            </label>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="window.adjustPlayers(-1)"
+                aria-label="Decrease players"
+                class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 font-extrabold text-cookhill-navy text-lg flex items-center justify-center transition"
+              >
+                −
+              </button>
+              <span id="player-count-badge" class="px-3 py-1.5 rounded-xl bg-cookhill-navy text-white font-extrabold text-sm min-w-[104px] text-center">
+                12 Players
+              </span>
+              <button
+                type="button"
+                onclick="window.adjustPlayers(1)"
+                aria-label="Increase players"
+                class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 font-extrabold text-cookhill-navy text-lg flex items-center justify-center transition"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <input
+            id="player-slider"
+            type="range"
+            min="6"
+            max="25"
+            value="12"
+            oninput="window.setPlayers(this.value)"
+            class="w-full my-2"
+          />
+
+          <!-- Quick-Tap Squad Size Presets -->
+          <div class="grid grid-cols-5 gap-1.5 mt-1.5">
+            <button type="button" onclick="window.setPlayers(8)" data-preset="8" class="preset-btn py-1.5 rounded-lg text-xs font-extrabold border transition bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
+              8
+            </button>
+            <button type="button" onclick="window.setPlayers(12)" data-preset="12" class="preset-btn py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-navy text-white border-cookhill-navy">
+              12
+            </button>
+            <button type="button" onclick="window.setPlayers(16)" data-preset="16" class="preset-btn py-1.5 rounded-lg text-xs font-extrabold border transition bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
+              16
+            </button>
+            <button type="button" onclick="window.setPlayers(20)" data-preset="20" class="preset-btn py-1.5 rounded-lg text-xs font-extrabold border transition bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
+              20
+            </button>
+            <button type="button" onclick="window.setPlayers(25)" data-preset="25" class="preset-btn py-1.5 rounded-lg text-xs font-extrabold border transition bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
+              25+
+            </button>
+          </div>
+
+          <!-- Dynamic Group Split Hint -->
+          <p id="squad-split-hint" class="text-[11px] font-semibold text-cookhill-green mt-2 flex items-center gap-1.5">
+            <span>✓</span>
+            <span>Single squad size—runs 1 station per drill with high reps.</span>
+          </p>
+        </div>
+
+        <!-- 5. Intensity Level -->
+        <div class="pt-1 border-t border-slate-100">
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+            5. Intensity &amp; Tempo
+          </label>
+          <div class="grid grid-cols-3 gap-2 bg-slate-100 p-1.5 rounded-xl">
+            <button
+              type="button"
+              data-intensity="Fun"
+              onclick="window.setIntensity('Fun')"
+              class="int-btn py-2.5 px-2 rounded-lg text-sm font-bold transition-all text-slate-600"
+            >
+              🎉 Fun
+            </button>
+            <button
+              type="button"
+              data-intensity="Moderate"
+              onclick="window.setIntensity('Moderate')"
+              class="int-btn py-2.5 px-2 rounded-lg text-sm font-bold transition-all bg-white text-cookhill-navy shadow-sm"
+            >
+              🎯 Moderate
+            </button>
+            <button
+              type="button"
+              data-intensity="High"
+              onclick="window.setIntensity('High')"
+              class="int-btn py-2.5 px-2 rounded-lg text-sm font-bold transition-all text-slate-600"
+            >
+              🔥 High
+            </button>
+          </div>
+        </div>
+
+        <!-- 6. Multi-Select Outcomes -->
+        <div class="pt-1 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              6. Session Outcomes (Pick 1–3)
+            </label>
+            <span id="outcome-counter" class="text-xs font-bold text-cookhill-green">
+              2 selected
+            </span>
+          </div>
+          <div id="outcome-chips" class="flex flex-wrap gap-2">
+            <!-- Chips injected by JS -->
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2">
+            Selected outcomes are balanced automatically across your session blocks, with 2-minute water &amp; station reset breaks between drills.
+          </p>
+        </div>
+
+        <!-- 7. Primary Build CTA -->
+        <div class="pt-2">
+          <button
+            type="button"
+            onclick="window.generateSession()"
+            class="w-full py-4 px-5 rounded-xl bg-cookhill-green hover:bg-cookhill-greenLight active:scale-[0.99] text-white font-extrabold text-base shadow-md transition-all flex items-center justify-center gap-2"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>Build Session Plan</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- GENERATED SESSION OUTPUT AREA                             -->
+      <!-- ========================================================= -->
+      <div id="session-output" class="hidden space-y-4">
+
+        <!-- Header Summary Card -->
+        <div class="bg-cookhill-navy text-white rounded-2xl p-4 shadow-md border border-cookhill-gold/40">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="output-mode-badge" class="inline-block px-2 py-0.5 rounded bg-cookhill-gold text-cookhill-navyDark text-[10px] font-extrabold uppercase tracking-wider">
+                  Quick Start • 30 Mins
+                </span>
+                <span id="output-buffer-badge" class="hidden inline-block px-2 py-0.5 rounded bg-cookhill-crimson text-white text-[10px] font-bold">
+                  10m Hall Setup/Pack-Away Included
+                </span>
+              </div>
+              <h2 id="output-headline" class="text-lg font-extrabold mt-1.5 leading-snug">
+                30 Mins • 12 Players • Outdoor Training
+              </h2>
+              <p id="output-subline" class="text-xs text-slate-300 mt-0.5">
+                Focus: Catching, Throwing • Intensity: Moderate
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="window.shuffleSession()"
+              title="Shuffle / Re-roll Drills"
+              class="shrink-0 py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 active:bg-white/25 text-xs font-bold text-white border border-white/20 flex items-center gap-1.5 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Shuffle</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Master Kit Grab-List Card -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-cookhill-gold/70">
+          <div class="flex items-center justify-between mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-amber-100 text-cookhill-goldDark flex items-center justify-center font-extrabold text-sm">
+                🧰
+              </span>
+              <h3 id="kit-source-title" class="font-extrabold text-sm text-cookhill-navy">
+                Master Grab-List (From Shed)
+              </h3>
+            </div>
+            <span id="kit-trip-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
+              Single Trip
+            </span>
+          </div>
+          <div id="master-kit-list" class="flex flex-wrap gap-2">
+            <!-- Kit pills injected by JS -->
+          </div>
+          <p id="kit-station-note" class="hidden text-[11px] text-slate-500 mt-2.5 pt-2 border-t border-slate-100">
+            * Equipment totals automatically scaled for parallel stations so groups don't stand in long queues.
+          </p>
+        </div>
+
+        <!-- Timed Session Timeline -->
+        <div id="timeline-blocks" class="space-y-3">
+          <!-- Timeline cards & transition pills injected by JS -->
+        </div>
+
+        <!-- Bottom Captains' Sense-Check & Copy to WhatsApp Card -->
+        <div class="bg-cookhill-navy text-white rounded-2xl p-4 sm:p-5 shadow-md border-2 border-cookhill-gold space-y-3">
+          <div class="flex items-start gap-2.5">
+            <span class="text-lg leading-none shrink-0 mt-0.5">👀</span>
+            <div>
+              <h3 class="text-sm font-extrabold text-white">Captains' Sense-Check</h3>
+              <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">
+                Review the timeline, parallel station splits, and kit totals above before copying the setup message into the squad WhatsApp group.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="window.copyWhatsAppMessage()"
+            class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow transition-all flex items-center justify-center gap-2"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span>Copy WhatsApp Setup Message</span>
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: DRILL LIBRARY                                     -->
+    <!-- ========================================================= -->
+    <section id="view-library" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-extrabold text-cookhill-navy">Cookhill CC Senior Drill Playbook</h2>
+            <p class="text-xs text-slate-500">Tap any drill card to view the pitch diagram, 3-step setup, cues &amp; 15s demo clip.</p>
+          </div>
+        </div>
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-1.5" id="library-filters">
+          <button type="button" onclick="window.filterLibrary('ALL')" data-libfilter="ALL" id="lib-all-btn" class="lib-filter-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-cookhill-navy text-white">
+            All (6)
+          </button>
+          <button type="button" onclick="window.filterLibrary('FLD')" data-libfilter="FLD" class="lib-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Fielding (FLD)
+          </button>
+          <button type="button" onclick="window.filterLibrary('BAT')" data-libfilter="BAT" class="lib-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Batting (BAT)
+          </button>
+          <button type="button" onclick="window.filterLibrary('BWL')" data-libfilter="BWL" class="lib-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Bowling (BWL)
+          </button>
+          <button type="button" onclick="window.filterLibrary('AWAY')" data-libfilter="AWAY" class="lib-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">
+            🎒 Away Bag Ready
+          </button>
+        </div>
+      </div>
+
+      <div id="library-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Drill cards injected here -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer with Data Source Status Badge -->
+  <footer class="max-w-2xl w-full mx-auto px-4 pb-8 pt-2 text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs text-[11px] font-semibold text-slate-600">
+      <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+      <span id="data-source-badge">Built-in Offline Fallback</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- DRILL DETAIL MODAL                                        -->
+  <!-- ========================================================= -->
+  <div
+    id="drill-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-drill-title"
+    class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+    onclick="if (event.target === this) window.closeDrillModal();"
+  >
+    <div class="bg-white w-full max-w-xl max-h-[90vh] rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+      <!-- Modal Sticky Header -->
+      <div class="bg-cookhill-navy text-white px-4 py-3.5 flex items-center justify-between gap-3 shrink-0 border-b border-cookhill-gold/40">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="modal-drill-code" class="px-2.5 py-0.5 rounded-md bg-cookhill-gold text-cookhill-navyDark text-xs font-extrabold shrink-0">
+            FLD-01
+          </span>
+          <h3 id="modal-drill-title" class="text-sm sm:text-base font-extrabold truncate">
+            Drill Name
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="window.closeDrillModal()"
+          aria-label="Close drill details"
+          class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white font-extrabold flex items-center justify-center shrink-0 transition"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div id="modal-drill-body" class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <!-- Populated dynamically by openDrillModal() -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Never uses alert()) -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 bg-cookhill-navy text-white px-4 py-3 rounded-xl shadow-xl border border-cookhill-gold flex items-center gap-2.5 text-sm font-bold whitespace-nowrap"
+  >
+    <span class="w-5 h-5 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center text-xs font-extrabold">✓</span>
+    <span id="toast-message">Copied to Clipboard!</span>
+  </div>
+
+  <!-- Hidden textarea fallback for clipboard copy inside sandboxed iframes -->
+  <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // =========================================================================
+      // 1. KIT INVENTORY CAPS (SHED VS. AWAY MATCH BAG)
+      // =========================================================================
+      const SHED_INVENTORY = {
+        cones: 36,
+        balls: 36,
+        stumps: 4,
+        katchet: 2
+      };
+
+      const AWAY_BAG_INVENTORY = {
+        cones: 12,
+        balls: 4,
+        stumps: 1,
+        katchet: 1
+      };
+
+      const OUTCOME_OPTIONS = [
+        "Catching",
+        "Ground Fielding",
+        "Throwing",
+        "Strike Rotation",
+        "Death Bowling",
+        "Power Hitting"
+      ];
+
+      // =========================================================================
+      // 2. BUILT-IN SVG DIAGRAM TEMPLATES (USED AS FALLBACK WHEN NO PNG PROVIDED)
+      // =========================================================================
+      const SVG_DIAGRAMS = {
+        diamond: `
+          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl bg-emerald-800 border border-emerald-900">
+            <rect x="0" y="0" width="320" height="190" fill="#1E6B3A"/>
+            <rect x="0" y="38" width="320" height="38" fill="#237A43"/>
+            <rect x="0" y="114" width="320" height="38" fill="#237A43"/>
+            <g transform="translate(152, 168)">
+              <rect x="0" y="0" width="3" height="12" fill="#FBBF24" rx="1"/>
+              <rect x="6" y="0" width="3" height="12" fill="#FBBF24" rx="1"/>
+              <rect x="12" y="0" width="3" height="12" fill="#FBBF24" rx="1"/>
+              <rect x="0" y="-2" width="15" height="2" fill="#F59E0B"/>
+            </g>
+            <defs>
+              <marker id="arrow-white" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#FFFFFF"/>
+              </marker>
+              <marker id="arrow-gold" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+                <polygon points="0 0, 6 3, 0 6" fill="#FBBF24"/>
+              </marker>
+            </defs>
+            <line x1="168" y1="145" x2="232" y2="102" stroke="#FFFFFF" stroke-width="2.5" marker-end="url(#arrow-white)"/>
+            <line x1="232" y1="88" x2="168" y2="42" stroke="#FFFFFF" stroke-width="2.5" marker-end="url(#arrow-white)"/>
+            <line x1="152" y1="42" x2="88" y2="88" stroke="#FFFFFF" stroke-width="2.5" marker-end="url(#arrow-white)"/>
+            <line x1="88" y1="102" x2="152" y2="145" stroke="#FFFFFF" stroke-width="2.5" marker-end="url(#arrow-white)"/>
+            <path d="M 174 152 Q 225 142 242 108" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-gold)"/>
+            <circle cx="160" cy="152" r="8" fill="#F97316" stroke="#FFF" stroke-width="2"/>
+            <text x="160" y="155" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800">A</text>
+            <circle cx="242" cy="95" r="8" fill="#F97316" stroke="#FFF" stroke-width="2"/>
+            <text x="242" y="98" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800">B</text>
+            <circle cx="160" cy="36" r="8" fill="#F97316" stroke="#FFF" stroke-width="2"/>
+            <text x="160" y="39" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800">C</text>
+            <circle cx="78" cy="95" r="8" fill="#F97316" stroke="#FFF" stroke-width="2"/>
+            <text x="78" y="98" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800">D</text>
+            <text x="12" y="20" fill="#ECFDF5" font-size="9" font-weight="700">10–12m Diamond • Solid = Throw • Dashed = Sprint Follow</text>
+          </svg>
+        `,
+        gates: `
+          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl bg-emerald-800 border border-emerald-900">
+            <rect x="0" y="0" width="320" height="190" fill="#1E6B3A"/>
+            <rect x="0" y="45" width="320" height="45" fill="#237A43"/>
+            <rect x="0" y="135" width="320" height="45" fill="#237A43"/>
+            <defs>
+              <marker id="arrow-w3" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#FFFFFF"/>
+              </marker>
+              <marker id="arrow-g3" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#FBBF24"/>
+              </marker>
+            </defs>
+            <rect x="44" y="83" width="5" height="24" rx="1.5" fill="#FBBF24" stroke="#FFF" stroke-width="1"/>
+            <text x="46" y="120" text-anchor="middle" fill="#FEF3C7" font-size="8" font-weight="800">STUMPS</text>
+            <circle cx="115" cy="52" r="5" fill="#F97316" stroke="#FFF" stroke-width="1.5"/>
+            <circle cx="115" cy="76" r="5" fill="#F97316" stroke="#FFF" stroke-width="1.5"/>
+            <circle cx="165" cy="83" r="5" fill="#F97316" stroke="#FFF" stroke-width="1.5"/>
+            <circle cx="165" cy="107" r="5" fill="#F97316" stroke="#FFF" stroke-width="1.5"/>
+            <circle cx="215" cy="114" r="5" fill="#F97316" stroke="#FFF" stroke-width="1.5"/>
+            <circle cx="215" cy="138" r="5" fill="#F97316" stroke="#FFF" stroke-width="1.5"/>
+            <circle cx="276" cy="95" r="10" fill="#FFF" stroke="#0f294a" stroke-width="2"/>
+            <text x="276" y="98" text-anchor="middle" fill="#0f294a" font-size="8" font-weight="800">FLD</text>
+            <line x1="262" y1="95" x2="172" y2="95" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#arrow-g3)"/>
+            <line x1="158" y1="95" x2="56" y2="95" stroke="#FFFFFF" stroke-width="2.5" marker-end="url(#arrow-w3)"/>
+            <text x="12" y="20" fill="#ECFDF5" font-size="9" font-weight="700">3 Staggered Gates (10m/14m/18m) • Attack &amp; Shy at Stumps</text>
+          </svg>
+        `,
+        katchet: `
+          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl bg-emerald-800 border border-emerald-900">
+            <rect x="0" y="0" width="320" height="190" fill="#1E6B3A"/>
+            <rect x="0" y="45" width="320" height="45" fill="#237A43"/>
+            <rect x="0" y="135" width="320" height="45" fill="#237A43"/>
+            <defs>
+              <marker id="arrow-w2" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#FFFFFF"/>
+              </marker>
+            </defs>
+            <circle cx="54" cy="95" r="10" fill="#0f294a" stroke="#FBBF24" stroke-width="2"/>
+            <text x="54" y="98" text-anchor="middle" fill="#FFF" font-size="8" font-weight="800">FDR</text>
+            <rect x="128" y="80" width="16" height="30" rx="3" fill="#d4af37" stroke="#FFF" stroke-width="1.5"/>
+            <text x="136" y="122" text-anchor="middle" fill="#FEF3C7" font-size="7.5" font-weight="700">KATCHET</text>
+            <rect x="210" y="34" width="14" height="4" fill="#FBBF24"/>
+            <circle cx="217" cy="52" r="8" fill="#991B1B" stroke="#FFF" stroke-width="1.5"/>
+            <text x="217" y="55" text-anchor="middle" fill="#FFF" font-size="7" font-weight="800">WK</text>
+            <circle cx="236" cy="76" r="8" fill="#FFF" stroke="#0f294a" stroke-width="2"/>
+            <text x="236" y="79" text-anchor="middle" fill="#0f294a" font-size="7" font-weight="800">1S</text>
+            <circle cx="250" cy="102" r="8" fill="#FFF" stroke="#0f294a" stroke-width="2"/>
+            <text x="250" y="105" text-anchor="middle" fill="#0f294a" font-size="7" font-weight="800">2S</text>
+            <circle cx="262" cy="130" r="8" fill="#FFF" stroke="#0f294a" stroke-width="2"/>
+            <text x="262" y="133" text-anchor="middle" fill="#0f294a" font-size="7" font-weight="800">GUL</text>
+            <line x1="66" y1="95" x2="124" y2="95" stroke="#FBBF24" stroke-width="2" marker-end="url(#arrow-w2)"/>
+            <line x1="146" y1="92" x2="225" y2="78" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrow-w2)"/>
+            <line x1="146" y1="98" x2="249" y2="126" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#arrow-w2)"/>
+            <text x="12" y="20" fill="#ECFDF5" font-size="9" font-weight="700">Slip &amp; Gully Arc • Watch Ramp Face • Soft Hands</text>
+          </svg>
+        `,
+        net_singles: `
+          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl bg-emerald-800 border border-emerald-900">
+            <rect x="0" y="0" width="320" height="190" fill="#1E6B3A"/>
+            <rect x="60" y="72" width="200" height="46" rx="3" fill="#D6C7A9" stroke="#B8A682" stroke-width="1.5"/>
+            <line x1="85" y1="72" x2="85" y2="118" stroke="#FFF" stroke-width="2"/>
+            <line x1="235" y1="72" x2="235" y2="118" stroke="#FFF" stroke-width="2"/>
+            <rect x="76" y="88" width="3" height="14" fill="#FBBF24"/>
+            <rect x="241" y="88" width="3" height="14" fill="#FBBF24"/>
+            <circle cx="122" cy="54" r="6" fill="#F97316" stroke="#FFF" stroke-width="1.5"/>
+            <text x="122" y="42" text-anchor="middle" fill="#FFF" font-size="7.5" font-weight="700">SHORT COVER</text>
+            <circle cx="122" cy="136" r="6" fill="#F97316" stroke="#FFF" stroke-width="1.5"/>
+            <text x="122" y="153" text-anchor="middle" fill="#FFF" font-size="7.5" font-weight="700">MID-WICKET</text>
+            <circle cx="92" cy="95" r="8" fill="#0f294a" stroke="#FFF" stroke-width="1.5"/>
+            <text x="92" y="98" text-anchor="middle" fill="#FFF" font-size="7" font-weight="800">BAT</text>
+            <defs>
+              <marker id="arrow-w4" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+                <polygon points="0 0, 6 3, 0 6" fill="#FFFFFF"/>
+              </marker>
+            </defs>
+            <line x1="98" y1="88" x2="118" y2="62" stroke="#FFF" stroke-width="2" marker-end="url(#arrow-w4)"/>
+            <line x1="98" y1="102" x2="118" y2="128" stroke="#FFF" stroke-width="2" marker-end="url(#arrow-w4)"/>
+            <line x1="102" y1="95" x2="230" y2="95" stroke="#FBBF24" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-w4)"/>
+            <text x="12" y="20" fill="#ECFDF5" font-size="9" font-weight="700">Net Lane • Soft-Hands Drop &amp; Run • Full 22-Yd Shuttle</text>
+          </svg>
+        `,
+        death_box: `
+          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl bg-emerald-800 border border-emerald-900">
+            <rect x="0" y="0" width="320" height="190" fill="#1E6B3A"/>
+            <rect x="55" y="65" width="210" height="60" rx="3" fill="#D6C7A9" stroke="#B8A682" stroke-width="1.5"/>
+            <line x1="85" y1="65" x2="85" y2="125" stroke="#FFF" stroke-width="2"/>
+            <line x1="235" y1="65" x2="235" y2="125" stroke="#FFF" stroke-width="2"/>
+            <rect x="76" y="88" width="3" height="14" fill="#FBBF24"/>
+            <rect x="241" y="88" width="3" height="14" fill="#FBBF24"/>
+            <rect x="85" y="68" width="24" height="22" fill="#16A34A" fill-opacity="0.75" stroke="#FFF" stroke-width="1.5"/>
+            <text x="97" y="56" text-anchor="middle" fill="#86EFAC" font-size="7.5" font-weight="800">YORKER BOX (+2)</text>
+            <rect x="118" y="72" width="34" height="46" fill="#DC2626" fill-opacity="0.55" stroke="#FCA5A5" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="135" y="140" text-anchor="middle" fill="#FECACA" font-size="7.5" font-weight="800">HIT ME SLOT (-2)</text>
+            <defs>
+              <marker id="arrow-w5" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                <polygon points="0 0, 7 3.5, 0 7" fill="#FFFFFF"/>
+              </marker>
+            </defs>
+            <circle cx="278" cy="78" r="9" fill="#0f294a" stroke="#FBBF24" stroke-width="2"/>
+            <text x="278" y="81" text-anchor="middle" fill="#FFF" font-size="7" font-weight="800">BWL</text>
+            <line x1="266" y1="78" x2="108" y2="78" stroke="#FFF" stroke-width="2" marker-end="url(#arrow-w5)"/>
+            <text x="12" y="20" fill="#ECFDF5" font-size="9" font-weight="700">Death Execution • Nail Wide Yorker • Avoid Length Slot</text>
+          </svg>
+        `,
+        power_net: `
+          <svg viewBox="0 0 320 190" class="w-full h-auto rounded-xl bg-emerald-800 border border-emerald-900">
+            <rect x="0" y="0" width="320" height="190" fill="#1E6B3A"/>
+            <path d="M 35 170 Q 160 15 285 170" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <text x="160" y="32" text-anchor="middle" fill="#FDE68A" font-size="8" font-weight="800">BOUNDARY GATES (LONG-OFF / COW CORNER)</text>
+            <rect x="148" y="135" width="24" height="42" rx="2" fill="#D6C7A9"/>
+            <circle cx="160" cy="144" r="7" fill="#0f294a" stroke="#FFF" stroke-width="1.5"/>
+            <text x="160" y="147" text-anchor="middle" fill="#FFF" font-size="6.5" font-weight="800">BAT</text>
+            <circle cx="102" cy="58" r="6" fill="#F97316" stroke="#FFF" stroke-width="1.5"/>
+            <circle cx="125" cy="48" r="6" fill="#F97316" stroke="#FFF" stroke-width="1.5"/>
+            <circle cx="195" cy="48" r="6" fill="#F97316" stroke="#FFF" stroke-width="1.5"/>
+            <circle cx="218" cy="58" r="6" fill="#F97316" stroke="#FFF" stroke-width="1.5"/>
+            <defs>
+              <marker id="arrow-w6" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+                <polygon points="0 0, 6 3, 0 6" fill="#FFFFFF"/>
+              </marker>
+            </defs>
+            <line x1="154" y1="138" x2="115" y2="58" stroke="#FFF" stroke-width="2" marker-end="url(#arrow-w6)"/>
+            <line x1="166" y1="138" x2="205" y2="58" stroke="#FFF" stroke-width="2" marker-end="url(#arrow-w6)"/>
+            <text x="12" y="18" fill="#ECFDF5" font-size="9" font-weight="700">Range Hitting • Clear Boundary Gates • Rotate Strike</text>
+          </svg>
+        `
+      };
+
+      // =========================================================================
+      // 3. BUILT-IN FALLBACK DRILL ARRAY (MATCHES drills.json SCHEMA)
+      // =========================================================================
+      const FALLBACK_DRILLS = [
+        {
+          code: "FLD-01",
+          name: "The Diamond Relay",
+          category: "Fielding",
+          role: "warmup",
+          minPlayers: 6,
+          idealPlayers: 10,
+          maxPlayers: 14,
+          awayBagCompatible: true,
+          space: "15m × 15m square",
+          duration: 15,
+          outcomes: ["catching", "throwing"],
+          intensity: ["fun", "moderate", "high"],
+          diagramType: "diamond",
+          diagramImage: "",
+          videoUrl: "",
+          kit: {
+            "Cones": 4,
+            "Cricket Balls": 2,
+            "Sets of Stumps": 1
+          },
+          setup: [
+            "Place 4 cones in a diamond, 10–12m apart. Split players behind each cone (at least 2 at Cone A).",
+            "Cone A throws flat and chest-high to Cone B → B to C → C to D → D back to A.",
+            "Follow your throw: sprint to the back of the queue you threw to. Next player in line steps in to back up every throw."
+          ],
+          cues: "Low athletic base, hands out early, watch the ball into the palms, and never admire your throw—sprint and back up.",
+          rules: {
+            fun: "Run a 60-second relay race to see how many clean circuits the group completes without a drop.",
+            moderate: "Focus on clean footwork, receiving side-on, and flat throws hitting chest height.",
+            high: "Introduce a second ball simultaneously from Cone C. Any drop resets the circuit count to zero."
+          }
+        },
+        {
+          code: "FLD-02",
+          name: "3-Gate Ground Attack",
+          category: "Fielding",
+          role: "main",
+          minPlayers: 6,
+          idealPlayers: 10,
+          maxPlayers: 14,
+          awayBagCompatible: true,
+          space: "20m × 15m strip",
+          duration: 20,
+          outcomes: ["ground", "throwing"],
+          intensity: ["moderate", "high"],
+          diagramType: "gates",
+          diagramImage: "",
+          videoUrl: "",
+          kit: {
+            "Cones": 6,
+            "Cricket Balls": 3,
+            "Sets of Stumps": 1
+          },
+          setup: [
+            "Set a single target stump at the top and 3 pairs of cones (2m wide gates) staggered at 10m, 14m, and 18m.",
+            "Feeder rolls or hits balls at varying paces through any of the 3 gates while fielder attacks from the baseline.",
+            "Fielder executes a one-handed or two-handed pick-up on the move and fires at the single stump."
+          ],
+          cues: "Decelerate into a low balanced stride just before the ball, stay side-on through release, and follow through toward the target.",
+          rules: {
+            fun: "Award 2 points for a direct hit and 1 point for hitting the keeper glove cleanly—first player to 10 wins.",
+            moderate: "Alternate between controlled two-handed pick-ups and aggressive one-handed pick-ups on the run.",
+            high: "Rapid-fire 6 balls per fielder with zero recovery pause; every missed stop adds a 10m shuttle."
+          }
+        },
+        {
+          code: "FLD-03",
+          name: "Katchet Slip & Gully Ladder",
+          category: "Fielding",
+          role: "main",
+          minPlayers: 4,
+          idealPlayers: 8,
+          maxPlayers: 12,
+          awayBagCompatible: true,
+          space: "10m × 10m zone",
+          duration: 20,
+          outcomes: ["catching"],
+          intensity: ["fun", "moderate", "high"],
+          diagramType: "katchet",
+          diagramImage: "",
+          videoUrl: "",
+          kit: {
+            "Katchet Ramps": 1,
+            "Cones": 4,
+            "Cricket Balls": 3
+          },
+          setup: [
+            "Place the Katchet ramp 4–5m in front of a line of 3–4 staggered catchers (1st slip through gully).",
+            "Feeder throws firm overarm deliveries onto the ramp to create unpredictable edges and deflections.",
+            "Catchers rotate one spot to the right after every 3 balls; feeder rotates every 2 overs."
+          ],
+          cues: "Stay relaxed on the balls of your feet, head still, soft hands giving with the ball rather than stabbing at it.",
+          rules: {
+            fun: "Play 'Survivor': a clean catch earns a point; a drop moves you down to gully until you take a screamer.",
+            moderate: "Use a mix of standard leather balls and tennis balls to groove low knee-high and ankle-high takes.",
+            high: "Two feeders alternating rapid throws from 3.5m distance to test pure reaction speed under fatigue."
+          }
+        },
+        {
+          code: "BAT-01",
+          name: "The 'Drop & Run' Singles Net",
+          category: "Batting",
+          role: "main",
+          minPlayers: 6,
+          idealPlayers: 8,
+          maxPlayers: 12,
+          awayBagCompatible: false,
+          space: "1 Net Lane + 15m run zone",
+          duration: 25,
+          outcomes: ["rotation"],
+          intensity: ["moderate", "high"],
+          diagramType: "net_singles",
+          diagramImage: "",
+          videoUrl: "",
+          kit: {
+            "Cones": 4,
+            "Cricket Balls": 6,
+            "Sets of Stumps": 2
+          },
+          setup: [
+            "Place 2 cones inside the net 4m in front of the batter to represent short cover and mid-wicket.",
+            "Pair up batters (striker + non-striker). Batter must defend or nudge into gaps and call loud 'YES / NO / WAIT'.",
+            "Both batters run a full 22-yard shuttle with bat slide on every ball tapped clear of the inner cones."
+          ],
+          cues: "Play with soft hands, drop the ball into space under your eyes, commit early with a loud call, and slide the bat across the crease.",
+          rules: {
+            fun: "Pairs compete for maximum completed singles in an 18-ball innings; dot balls deduct 1 run.",
+            moderate: "Focus on working straight balls off the hips and opening the face late to third man.",
+            high: "Add a live close fielder at the cones—if they pick up cleanly before both batters cross, the batter is out."
+          }
+        },
+        {
+          code: "BWL-01",
+          name: "Yorker & Wide-Line Target Box",
+          category: "Bowling",
+          role: "main",
+          minPlayers: 4,
+          idealPlayers: 8,
+          maxPlayers: 12,
+          awayBagCompatible: false,
+          space: "1 Net Lane",
+          duration: 25,
+          outcomes: ["death"],
+          intensity: ["moderate", "high"],
+          diagramType: "death_box",
+          diagramImage: "",
+          videoUrl: "",
+          kit: {
+            "Cones": 4,
+            "Target Mats": 1,
+            "Cricket Balls": 6,
+            "Sets of Stumps": 1
+          },
+          setup: [
+            "Lay a target mat or 2 flat cones on the popping crease at the base of off-stump and 1m outside off (wide yorker channel).",
+            "Bowlers work in pairs bowling 3-ball death overs while batters look to score off every delivery.",
+            "Track hit-rate on the target zone across 4 overs per bowler."
+          ],
+          cues: "Commit 100% to the seam/slower-ball grip at the top of the mark, keep head tall through the crease, and aim through the base of the target.",
+          rules: {
+            fun: "2 points for hitting the target zone, 3 points for bowling the batter; highest score after 12 balls wins.",
+            moderate: "Bowl 4 wide yorkers followed by 2 straight blockhole yorkers to groove release consistency.",
+            high: "Simulate final over defending 10 runs—a full toss or wide costs 4 penalty runs immediately."
+          }
+        },
+        {
+          code: "BAT-02",
+          name: "Range Hitting & Clearing the Rope",
+          category: "Batting",
+          role: "scenario",
+          minPlayers: 6,
+          idealPlayers: 10,
+          maxPlayers: 16,
+          awayBagCompatible: false,
+          space: "1 Net Lane / Open Square",
+          duration: 25,
+          outcomes: ["power", "rotation"],
+          intensity: ["fun", "high"],
+          diagramType: "power_net",
+          diagramImage: "",
+          videoUrl: "",
+          kit: {
+            "Cones": 4,
+            "Cricket Balls": 6,
+            "Sets of Stumps": 1
+          },
+          setup: [
+            "Set two 3m wide 'boundary gates' at deep mid-wicket and long-off (or mark target zones on the net side/back curtains).",
+            "Bowlers or throwdown feeders deliver a mix of length and slot balls for 12-ball powerplay blocks.",
+            "Batters must alternate between boundary swings and quick singles to keep the strike ticking."
+          ],
+          cues: "Hold a stable, balanced base, clear the front hip, swing through the line of the ball, and keep head level rather than falling away.",
+          rules: {
+            fun: "Team knockout: batters pair up for 2-over bursts; highest combined team total wins.",
+            moderate: "Underarm/sidearm throwdowns first to groove swing path before facing live seam and spin.",
+            high: "Every dot ball eliminates a life (3 lives per batter); forces smart boundary options under pressure."
+          }
+        }
+      ];
+
+      // =========================================================================
+      // 4. OUTCOME KEY MAPPING & HELPERS
+      // =========================================================================
+      const OUTCOME_KEY_MAP = {
+        "Catching": "catching",
+        "Ground Fielding": "ground",
+        "Throwing": "throwing",
+        "Strike Rotation": "rotation",
+        "Death Bowling": "death",
+        "Power Hitting": "power"
+      };
+
+      const REVERSE_OUTCOME_MAP = {
+        "catching": "Catching",
+        "ground": "Ground Fielding",
+        "throwing": "Throwing",
+        "rotation": "Strike Rotation",
+        "death": "Death Bowling",
+        "power": "Power Hitting"
+      };
+
+      function getCatPrefix(category) {
+        if (!category) return "FLD";
+        const c = category.toLowerCase();
+        if (c.startsWith("bat")) return "BAT";
+        if (c.startsWith("bwl") || c.startsWith("bowl")) return "BWL";
+        return "FLD";
+      }
+
+      // =========================================================================
+      // 5. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        drills: [...FALLBACK_DRILLS],
+        dataSource: "offline",
+        activeTab: "builder",
+        mode: "quickstart", // "quickstart" | "full"
+        environment: "Outdoor Training", // "Outdoor Training" | "Winter Nets" | "Pre-Match"
+        quickStartDuration: 30, // 15 | 30 | 45 | 60
+        duration: 60, // 30 | 60 | 90 | 120
+        players: 12, // 6..25 (25 = 25+)
+        intensity: "Moderate", // "Fun" | "Moderate" | "High"
+        selectedOutcomes: ["Catching", "Throwing"],
+        shuffleSeed: 0,
+        generatedPlan: null,
+        libraryFilter: "ALL"
+      };
+
+      // =========================================================================
+      // 6. DATA FETCHING (drills.json + OFFLINE FALLBACK)
+      // =========================================================================
+      async function loadDrillsFromJSON() {
+        const badgeEl = document.getElementById("data-source-badge");
+        const dotEl = document.getElementById("status-dot");
+
+        try {
+          const url = "./drills.json?v=" + Date.now();
+          const response = await fetch(url, { cache: "no-store" });
+          if (!response.ok) throw new Error("drills.json HTTP " + response.status);
+          const data = await response.json();
+          if (Array.isArray(data) && data.length > 0) {
+            state.drills = data;
+            state.dataSource = "live";
+            if (badgeEl) badgeEl.textContent = `drills.json (Live • ${data.length} drills)`;
+            if (dotEl) dotEl.className = "w-2 h-2 rounded-full bg-emerald-500";
+          } else {
+            throw new Error("drills.json empty");
+          }
+        } catch (err) {
+          state.drills = [...FALLBACK_DRILLS];
+          state.dataSource = "offline";
+          if (badgeEl) badgeEl.textContent = "Built-in Offline Fallback";
+          if (dotEl) dotEl.className = "w-2 h-2 rounded-full bg-amber-500";
+        }
+
+        updateLibraryCounts();
+        renderLibrary();
+      }
+
+      function updateLibraryCounts() {
+        const count = state.drills.length;
+        const tabLib = document.getElementById("tab-library");
+        const allBtn = document.getElementById("lib-all-btn");
+        if (tabLib) tabLib.textContent = `Drill Library (${count})`;
+        if (allBtn) allBtn.textContent = `All (${count})`;
+      }
+
+      function formatPlayerLabel(val) {
+        return Number(val) >= 25 ? "25+" : String(val);
+      }
+
+      function getEffectivePlayerCount() {
+        return Number(state.players) >= 25 ? 25 : Number(state.players);
+      }
+
+      function formatClockMinutes(totalMins) {
+        const hrs = Math.floor(totalMins / 60);
+        const mins = totalMins % 60;
+        return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}`;
+      }
+
+      // =========================================================================
+      // 7. NAVIGATION & CONTROL HANDLERS
+      // =========================================================================
+      function switchTab(tab) {
+        state.activeTab = tab;
+        const builderView = document.getElementById("view-builder");
+        const libraryView = document.getElementById("view-library");
+        const tabBuilder = document.getElementById("tab-builder");
+        const tabLibrary = document.getElementById("tab-library");
+
+        if (tab === "builder") {
+          builderView.classList.remove("hidden");
+          libraryView.classList.add("hidden");
+          tabBuilder.className = "py-2 px-3 rounded-lg text-sm font-bold transition-all bg-white text-cookhill-navy shadow-sm";
+          tabLibrary.className = "py-2 px-3 rounded-lg text-sm font-bold transition-all text-slate-200 hover:text-white";
+        } else {
+          builderView.classList.add("hidden");
+          libraryView.classList.remove("hidden");
+          tabLibrary.className = "py-2 px-3 rounded-lg text-sm font-bold transition-all bg-white text-cookhill-navy shadow-sm";
+          tabBuilder.className = "py-2 px-3 rounded-lg text-sm font-bold transition-all text-slate-200 hover:text-white";
+        }
+      }
+
+      function setMode(mode) {
+        state.mode = mode;
+        updateModeUI();
+        updateEnvironmentUI();
+      }
+
+      function updateModeUI() {
+        const qsBtn = document.getElementById("mode-quickstart");
+        const fullBtn = document.getElementById("mode-full");
+        const qsBanner = document.getElementById("quickstart-banner");
+        const qsDurSection = document.getElementById("quickstart-duration-section");
+        const durSection = document.getElementById("duration-section");
+
+        if (state.mode === "quickstart") {
+          qsBtn.className = "p-3.5 rounded-xl border-2 text-left transition-all flex flex-col justify-between bg-cookhill-navy/5 border-cookhill-navy shadow-sm";
+          fullBtn.className = "p-3.5 rounded-xl border-2 text-left transition-all flex flex-col justify-between bg-white border-slate-200 hover:border-slate-300";
+          qsBanner.classList.remove("hidden");
+          qsDurSection.classList.remove("hidden");
+          durSection.classList.add("hidden");
+        } else {
+          fullBtn.className = "p-3.5 rounded-xl border-2 text-left transition-all flex flex-col justify-between bg-cookhill-navy/5 border-cookhill-navy shadow-sm";
+          qsBtn.className = "p-3.5 rounded-xl border-2 text-left transition-all flex flex-col justify-between bg-white border-slate-200 hover:border-slate-300";
+          qsBanner.classList.add("hidden");
+          qsDurSection.classList.add("hidden");
+          durSection.classList.remove("hidden");
+        }
+      }
+
+      function setQuickStartDuration(mins) {
+        state.quickStartDuration = Number(mins);
+        updateQuickStartDurationUI();
+      }
+
+      function updateQuickStartDurationUI() {
+        document.querySelectorAll(".qs-dur-btn").forEach((btn) => {
+          const val = Number(btn.getAttribute("data-qs-duration"));
+          if (val === state.quickStartDuration) {
+            btn.className = "qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-navy text-white border-cookhill-navy shadow-sm";
+          } else {
+            btn.className = "qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-white text-slate-700 border-amber-200 hover:border-cookhill-gold";
+          }
+        });
+
+        const breakdownMap = {
+          15: "Includes: 15m Player-Led Warm-up only",
+          30: "Includes: 10m Warm-up + 2m Water Break + 18m Drill 1",
+          45: "Includes: 10m Warm-up + 2m Water + 16m Drill 1 + 2m Water + 15m Drill 2",
+          60: "Includes: 10m Warm-up + 2m Water + 15m Drill 1 + 2m Water + 15m Drill 2 + 2m Water + 16m Drill 3"
+        };
+        document.getElementById("qs-duration-breakdown").textContent = breakdownMap[state.quickStartDuration] || "";
+      }
+
+      function setEnvironment(env) {
+        state.environment = env;
+        updateEnvironmentUI();
+        updatePlayersUI();
+      }
+
+      function updateEnvironmentUI() {
+        document.querySelectorAll(".env-btn").forEach((btn) => {
+          const isSelected = btn.getAttribute("data-env") === state.environment;
+          if (isSelected) {
+            btn.className = "env-btn py-3 px-3 rounded-xl border-2 text-sm font-bold text-center transition-all bg-cookhill-green text-white border-cookhill-green shadow-sm";
+          } else {
+            btn.className = "env-btn py-3 px-3 rounded-xl border-2 text-sm font-bold text-center transition-all bg-white text-slate-700 border-slate-200 hover:border-slate-300";
+          }
+        });
+
+        const awayBanner = document.getElementById("away-bag-banner");
+        if (state.environment === "Pre-Match") {
+          awayBanner.classList.remove("hidden");
+        } else {
+          awayBanner.classList.add("hidden");
+        }
+
+        const winterBanner = document.getElementById("winter-nets-banner");
+        if (state.environment === "Winter Nets" && state.mode === "full") {
+          winterBanner.classList.remove("hidden");
+        } else {
+          winterBanner.classList.add("hidden");
+        }
+      }
+
+      function setDuration(mins) {
+        state.duration = Number(mins);
+        updateDurationUI();
+      }
+
+      function updateDurationUI() {
+        document.querySelectorAll(".dur-btn").forEach((btn) => {
+          const val = Number(btn.getAttribute("data-duration"));
+          if (val === state.duration) {
+            btn.className = "dur-btn py-3 rounded-xl border-2 text-sm font-extrabold transition-all bg-cookhill-navy text-white border-cookhill-navy shadow-sm";
+          } else {
+            btn.className = "dur-btn py-3 rounded-xl border-2 text-sm font-extrabold transition-all bg-white text-slate-700 border-slate-200 hover:border-slate-300";
+          }
+        });
+      }
+
+      function setPlayers(val) {
+        const clamped = Math.max(6, Math.min(25, Number(val)));
+        state.players = clamped;
+        document.getElementById("player-slider").value = clamped;
+        updatePlayersUI();
+      }
+
+      function adjustPlayers(delta) {
+        setPlayers(state.players + delta);
+      }
+
+      function updatePlayersUI() {
+        const label = formatPlayerLabel(state.players);
+        document.getElementById("player-count-badge").textContent = `${label} Players`;
+
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          const presetVal = Number(btn.getAttribute("data-preset"));
+          if (presetVal === state.players) {
+            btn.className = "preset-btn py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-navy text-white border-cookhill-navy shadow-sm";
+          } else {
+            btn.className = "preset-btn py-1.5 rounded-lg text-xs font-extrabold border transition bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+          }
+        });
+
+        const hintEl = document.getElementById("squad-split-hint");
+        const eff = getEffectivePlayerCount();
+        if (eff <= 12) {
+          hintEl.innerHTML = `<span>✓</span><span>Single squad size—runs <strong>1 station</strong> per drill with high reps.</span>`;
+        } else if (eff <= 20) {
+          hintEl.innerHTML = `<span>⚡</span><span>Large squad (${label})—auto-splits into <strong>2 parallel stations</strong> where kit allows to eliminate queues.</span>`;
+        } else {
+          hintEl.innerHTML = `<span>🔥</span><span>Full club turnout (${label})—scales up to <strong>2–3 parallel stations</strong> &amp; multiplies shed kit automatically.</span>`;
+        }
+      }
+
+      function setIntensity(level) {
+        state.intensity = level;
+        updateIntensityUI();
+      }
+
+      function updateIntensityUI() {
+        document.querySelectorAll(".int-btn").forEach((btn) => {
+          const val = btn.getAttribute("data-intensity");
+          if (val === state.intensity) {
+            btn.className = "int-btn py-2.5 px-2 rounded-lg text-sm font-extrabold transition-all bg-white text-cookhill-navy shadow-sm";
+          } else {
+            btn.className = "int-btn py-2.5 px-2 rounded-lg text-sm font-bold transition-all text-slate-600 hover:text-slate-900";
+          }
+        });
+      }
+
+      function renderOutcomeChips() {
+        const container = document.getElementById("outcome-chips");
+        container.innerHTML = OUTCOME_OPTIONS.map((outcome) => {
+          const active = state.selectedOutcomes.includes(outcome);
+          return `
+            <button
+              type="button"
+              onclick="window.toggleOutcome('${outcome}')"
+              class="py-2 px-3.5 rounded-full text-xs font-extrabold border-2 transition-all flex items-center gap-1.5 ${
+                active
+                  ? "bg-cookhill-navy text-white border-cookhill-navy shadow-sm"
+                  : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
+              }"
+            >
+              <span>${active ? "✓" : "+"}</span>
+              <span>${outcome}</span>
+            </button>
+          `;
+        }).join("");
+
+        const count = state.selectedOutcomes.length;
+        document.getElementById("outcome-counter").textContent = `${count} selected`;
+      }
+
+      function toggleOutcome(outcome) {
+        const idx = state.selectedOutcomes.indexOf(outcome);
+        if (idx > -1) {
+          if (state.selectedOutcomes.length === 1) {
+            showToast("Keep at least 1 outcome selected");
+            return;
+          }
+          state.selectedOutcomes.splice(idx, 1);
+        } else {
+          if (state.selectedOutcomes.length >= 3) {
+            showToast("Maximum 3 outcomes—deselect one first");
+            return;
+          }
+          state.selectedOutcomes.push(outcome);
+        }
+        renderOutcomeChips();
+      }
+
+      // =========================================================================
+      // 8. PARALLEL STATION & KIT MULTIPLICATION ENGINE
+      // =========================================================================
+      function computeStationPlan(drill, totalPlayers, environment) {
+        const inventory = environment === "Pre-Match" ? AWAY_BAG_INVENTORY : SHED_INVENTORY;
+        const maxCap = drill.maxPlayers || drill.idealPlayers || 12;
+
+        let desiredStations = Math.ceil(totalPlayers / maxCap);
+        desiredStations = Math.max(1, Math.min(desiredStations, 3));
+
+        const conesPerStation = drill.kit["Cones"] || 0;
+        const ballsPerStation = drill.kit["Cricket Balls"] || 0;
+        const stumpsPerStation = drill.kit["Sets of Stumps"] || 0;
+        const katchetPerStation = drill.kit["Katchet Ramps"] || 0;
+
+        let maxKitStations = desiredStations;
+        if (conesPerStation > 0) {
+          maxKitStations = Math.min(maxKitStations, Math.floor(inventory.cones / conesPerStation));
+        }
+        if (ballsPerStation > 0) {
+          maxKitStations = Math.min(maxKitStations, Math.floor(inventory.balls / ballsPerStation));
+        }
+        if (stumpsPerStation > 0) {
+          maxKitStations = Math.min(maxKitStations, Math.floor(inventory.stumps / stumpsPerStation));
+        }
+        if (katchetPerStation > 0) {
+          maxKitStations = Math.min(maxKitStations, Math.floor(inventory.katchet / katchetPerStation));
+        }
+
+        const stations = Math.max(1, maxKitStations);
+        const perStationApprox = Math.round(totalPlayers / stations);
+        const playerText = totalPlayers >= 25 ? `~${perStationApprox}+` : `~${perStationApprox}`;
+
+        const scaledKit = {};
+        Object.keys(drill.kit).forEach((itemName) => {
+          scaledKit[itemName] = (drill.kit[itemName] || 0) * stations;
+        });
+
+        const splitBadgeText =
+          stations > 1
+            ? `Run ${stations} Parallel Stations (${playerText} players each)`
+            : totalPlayers >= 25
+            ? `Single Full-Squad Group (25+ players)`
+            : `Single Group (${totalPlayers} players)`;
+
+        return {
+          stations,
+          perStationApprox,
+          splitBadgeText,
+          scaledKit
+        };
+      }
+
+      function getEligibleDrills() {
+        let pool = state.drills.filter((d) => {
+          if (state.environment === "Pre-Match") {
+            return d.awayBagCompatible === true;
+          }
+          return true;
+        });
+
+        if (pool.length === 0) {
+          pool = [...state.drills];
+        }
+        return pool;
+      }
+
+      function scoreDrill(drill, targetOutcomeLabel, usedCodes, seedOffset) {
+        let score = 0;
+        const targetKey = OUTCOME_KEY_MAP[targetOutcomeLabel];
+        const selectedKeys = state.selectedOutcomes.map((label) => OUTCOME_KEY_MAP[label]);
+
+        if (targetKey && drill.outcomes.includes(targetKey)) {
+          score += 55;
+        }
+        const overlapCount = drill.outcomes.filter((k) => selectedKeys.includes(k)).length;
+        score += overlapCount * 15;
+
+        const intensityKey = state.intensity.toLowerCase();
+        if (drill.intensity && drill.intensity.includes(intensityKey)) {
+          score += 20;
+        }
+
+        const effPlayers = getEffectivePlayerCount();
+        const stationPlan = computeStationPlan(drill, effPlayers, state.environment);
+        if (effPlayers <= (drill.maxPlayers || 14) * stationPlan.stations) {
+          score += 15;
+        }
+
+        if (usedCodes.includes(drill.code)) {
+          score -= 40;
+        }
+
+        const charVal = drill.code.charCodeAt(drill.code.length - 1) || 1;
+        const hash = (charVal * 17 + seedOffset * 31) % 13;
+        score += hash;
+
+        return score;
+      }
+
+      // =========================================================================
+      // 9. TIMELINE BUILDER (WINTER NETS 5M+5M BUFFERS & 2M WATER BREAKS)
+      // =========================================================================
+      function generateSession() {
+        const eligible = getEligibleDrills();
+        const usedCodes = [];
+        const effPlayers = getEffectivePlayerCount();
+
+        const hasWinterNetsBuffers = state.mode === "full" && state.environment === "Winter Nets";
+        const setupBufferMins = hasWinterNetsBuffers ? 5 : 0;
+        const packAwayBufferMins = hasWinterNetsBuffers ? 5 : 0;
+
+        let blockSpecs = [];
+        let totalSlotMinutes = 30;
+
+        if (state.mode === "quickstart") {
+          totalSlotMinutes = state.quickStartDuration;
+          if (state.quickStartDuration === 15) {
+            blockSpecs = [
+              { label: "Warm-up", forceWarmup: true, fixedMins: 15 }
+            ];
+          } else if (state.quickStartDuration === 30) {
+            blockSpecs = [
+              { label: "Warm-up", forceWarmup: true, fixedMins: 10 },
+              { label: "Drill 1 (Main)", forceWarmup: false, fixedMins: 18 }
+            ];
+          } else if (state.quickStartDuration === 45) {
+            blockSpecs = [
+              { label: "Warm-up", forceWarmup: true, fixedMins: 10 },
+              { label: "Drill 1", forceWarmup: false, fixedMins: 16 },
+              { label: "Drill 2", forceWarmup: false, fixedMins: 15 }
+            ];
+          } else {
+            // 60m Quick Start: 10m + 2m + 15m + 2m + 15m + 2m + 16m = 60m
+            blockSpecs = [
+              { label: "Warm-up", forceWarmup: true, fixedMins: 10 },
+              { label: "Drill 1", forceWarmup: false, fixedMins: 15 },
+              { label: "Drill 2", forceWarmup: false, fixedMins: 15 },
+              { label: "Drill 3", forceWarmup: false, fixedMins: 16 }
+            ];
+          }
+        } else {
+          totalSlotMinutes = state.duration;
+          if (state.duration === 30) {
+            blockSpecs = [
+              { label: "Warm-up", forceWarmup: true, weight: 0.38 },
+              { label: "Main Drill", forceWarmup: false, weight: 0.62 }
+            ];
+          } else if (state.duration === 60) {
+            blockSpecs = [
+              { label: "Warm-up", forceWarmup: true, weight: 0.22 },
+              { label: "Skill Block 1", forceWarmup: false, weight: 0.39 },
+              { label: "Skill Block 2", forceWarmup: false, weight: 0.39 }
+            ];
+          } else if (state.duration === 90) {
+            blockSpecs = [
+              { label: "Warm-up", forceWarmup: true, weight: 0.18 },
+              { label: "Skill Block 1", forceWarmup: false, weight: 0.28 },
+              { label: "Skill Block 2", forceWarmup: false, weight: 0.27 },
+              { label: "Game Scenario", forceWarmup: false, weight: 0.27 }
+            ];
+          } else {
+            blockSpecs = [
+              { label: "Warm-up", forceWarmup: true, weight: 0.14 },
+              { label: "Rotation Block 1", forceWarmup: false, weight: 0.21 },
+              { label: "Rotation Block 2", forceWarmup: false, weight: 0.21 },
+              { label: "Rotation Block 3", forceWarmup: false, weight: 0.22 },
+              { label: "Middle / Scenario", forceWarmup: false, weight: 0.22 }
+            ];
+          }
+        }
+
+        const numDrills = blockSpecs.length;
+        const numWaterBreaks = Math.max(0, numDrills - 1);
+        const totalBreakMinutes = numWaterBreaks * 2;
+        const activeDrillMinutes = totalSlotMinutes - setupBufferMins - packAwayBufferMins - totalBreakMinutes;
+
+        let assignedDurations = [];
+        if (state.mode === "quickstart") {
+          assignedDurations = blockSpecs.map((b) => b.fixedMins);
+        } else {
+          assignedDurations = blockSpecs.map((b) => Math.max(8, Math.round(activeDrillMinutes * b.weight)));
+          const sumAssigned = assignedDurations.reduce((acc, v) => acc + v, 0);
+          const diff = activeDrillMinutes - sumAssigned;
+          assignedDurations[assignedDurations.length - 1] += diff;
+        }
+
+        const timelineItems = [];
+        let cursor = 0;
+
+        if (setupBufferMins > 0) {
+          timelineItems.push({
+            type: "buffer",
+            title: "Hall & Net Setup",
+            subtitle: "Unpack kit, roll out mats & pull nets into position",
+            mins: setupBufferMins,
+            startClock: formatClockMinutes(cursor),
+            endClock: formatClockMinutes(cursor + setupBufferMins)
+          });
+          cursor += setupBufferMins;
+        }
+
+        let mainBlockCounter = 0;
+        blockSpecs.forEach((spec, idx) => {
+          let candidates = [];
+          if (spec.forceWarmup) {
+            candidates = eligible.filter((d) => d.role === "warmup");
+            if (candidates.length === 0) candidates = eligible;
+          } else {
+            candidates = eligible.filter((d) => d.role !== "warmup");
+            if (candidates.length === 0) candidates = eligible;
+          }
+
+          const targetOutcome = spec.forceWarmup
+            ? state.selectedOutcomes[0]
+            : state.selectedOutcomes[mainBlockCounter % state.selectedOutcomes.length];
+
+          if (!spec.forceWarmup) mainBlockCounter++;
+
+          const ranked = [...candidates].sort((a, b) => {
+            const sa = scoreDrill(a, targetOutcome, usedCodes, state.shuffleSeed + idx);
+            const sb = scoreDrill(b, targetOutcome, usedCodes, state.shuffleSeed + idx);
+            return sb - sa;
+          });
+
+          const chosen = ranked[0];
+          usedCodes.push(chosen.code);
+
+          const stationPlan = computeStationPlan(chosen, effPlayers, state.environment);
+          const blockMins = assignedDurations[idx];
+
+          timelineItems.push({
+            type: "drill",
+            label: spec.label,
+            targetOutcome,
+            mins: blockMins,
+            startClock: formatClockMinutes(cursor),
+            endClock: formatClockMinutes(cursor + blockMins),
+            drill: chosen,
+            stationPlan
+          });
+          cursor += blockMins;
+
+          if (idx < blockSpecs.length - 1) {
+            timelineItems.push({
+              type: "break",
+              title: "Water & Station Reset",
+              mins: 2,
+              startClock: formatClockMinutes(cursor),
+              endClock: formatClockMinutes(cursor + 2)
+            });
+            cursor += 2;
+          }
+        });
+
+        if (packAwayBufferMins > 0) {
+          timelineItems.push({
+            type: "buffer",
+            title: "Pack Away & Clear Hall",
+            subtitle: "Collect balls, stack cones & retract nets on time",
+            mins: packAwayBufferMins,
+            startClock: formatClockMinutes(cursor),
+            endClock: formatClockMinutes(cursor + packAwayBufferMins)
+          });
+          cursor += packAwayBufferMins;
+        }
+
+        const masterKit = {};
+        const drillBlocksOnly = timelineItems.filter((item) => item.type === "drill");
+        drillBlocksOnly.forEach((block) => {
+          Object.entries(block.stationPlan.scaledKit).forEach(([item, qty]) => {
+            masterKit[item] = Math.max(masterKit[item] || 0, qty);
+          });
+        });
+
+        const hasMultiStation = drillBlocksOnly.some((b) => b.stationPlan.stations > 1);
+
+        state.generatedPlan = {
+          mode: state.mode,
+          totalSlotMinutes,
+          environment: state.environment,
+          playersLabel: formatPlayerLabel(state.players),
+          intensity: state.intensity,
+          outcomes: [...state.selectedOutcomes],
+          hasWinterNetsBuffers,
+          timelineItems,
+          drillBlocksOnly,
+          masterKit,
+          hasMultiStation
+        };
+
+        renderSessionOutput();
+      }
+
+      function shuffleSession() {
+        state.shuffleSeed += 1;
+        generateSession();
+        showToast("Session drills shuffled!");
+      }
+
+      // =========================================================================
+      // 10. RENDER SESSION OUTPUT & TIMELINE
+      // =========================================================================
+      function renderSessionOutput() {
+        const plan = state.generatedPlan;
+        if (!plan) return;
+
+        const outputSection = document.getElementById("session-output");
+        outputSection.classList.remove("hidden");
+
+        const modeText =
+          plan.mode === "quickstart"
+            ? `⚡ Quick Start • ${plan.totalSlotMinutes} Mins`
+            : `Full Session • ${plan.totalSlotMinutes} Mins`;
+        document.getElementById("output-mode-badge").textContent = modeText;
+
+        const bufferBadge = document.getElementById("output-buffer-badge");
+        if (plan.hasWinterNetsBuffers) {
+          bufferBadge.classList.remove("hidden");
+        } else {
+          bufferBadge.classList.add("hidden");
+        }
+
+        document.getElementById("output-headline").textContent =
+          `${plan.totalSlotMinutes} Mins • ${plan.playersLabel} Players • ${plan.environment}`;
+        document.getElementById("output-subline").textContent =
+          `Focus: ${plan.outcomes.join(", ")} • Intensity: ${plan.intensity}`;
+
+        const kitSourceTitle = document.getElementById("kit-source-title");
+        const kitTripBadge = document.getElementById("kit-trip-badge");
+        if (plan.environment === "Pre-Match") {
+          kitSourceTitle.textContent = "Master Grab-List (From Away Bag)";
+          kitTripBadge.textContent = "🎒 Away Bag";
+          kitTripBadge.className = "text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900";
+        } else {
+          kitSourceTitle.textContent = "Master Grab-List (From Shed)";
+          kitTripBadge.textContent = "Single Shed Trip";
+          kitTripBadge.className = "text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600";
+        }
+
+        const kitEntries = Object.entries(plan.masterKit);
+        document.getElementById("master-kit-list").innerHTML = kitEntries.map(([item, qty]) => `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cookhill-slate border border-slate-200 text-xs font-extrabold text-cookhill-navy">
+            <span class="w-5 h-5 rounded-md bg-cookhill-navy text-white flex items-center justify-center text-[11px]">${qty}</span>
+            <span>${item}</span>
+          </span>
+        `).join("");
+
+        const stationNote = document.getElementById("kit-station-note");
+        if (plan.hasMultiStation) {
+          stationNote.classList.remove("hidden");
+        } else {
+          stationNote.classList.add("hidden");
+        }
+
+        const timelineContainer = document.getElementById("timeline-blocks");
+        const intensityKey = plan.intensity.toLowerCase();
+
+        timelineContainer.innerHTML = plan.timelineItems.map((item) => {
+          if (item.type === "buffer") {
+            return `
+              <div class="bg-indigo-50/90 border border-indigo-200 rounded-xl px-4 py-2.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="text-sm shrink-0">⏱️</span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-extrabold text-indigo-950 truncate">${item.title} (${item.mins}m)</p>
+                    <p class="text-[11px] text-indigo-800 truncate">${item.subtitle}</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-extrabold text-indigo-900 bg-white px-2.5 py-1 rounded-lg border border-indigo-200 shrink-0">
+                  ${item.startClock}–${item.endClock}
+                </span>
+              </div>
+            `;
+          }
+
+          if (item.type === "break") {
+            return `
+              <div class="flex items-center justify-center py-0.5">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-100/90 border border-sky-200 text-sky-900 text-[11px] font-bold">
+                  <span>💧</span>
+                  <span>${item.mins} min Water &amp; Station Reset</span>
+                  <span class="text-sky-700 font-extrabold">(${item.startClock}–${item.endClock})</span>
+                </div>
+              </div>
+            `;
+          }
+
+          const d = item.drill;
+          const sp = item.stationPlan;
+          const ruleText = (d.rules && d.rules[intensityKey]) || d.cues;
+          const stationCodeLabel = sp.stations > 1 ? `${sp.stations}× ${d.code}` : d.code;
+          const blockKitStr = Object.entries(sp.scaledKit)
+            .map(([k, v]) => `${v} ${k}`)
+            .join(" • ");
+
+          return `
+            <article
+              onclick="window.openDrillModal('${d.code}', ${sp.stations})"
+              class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 hover:border-cookhill-navy/50 active:scale-[0.995] transition-all cursor-pointer space-y-3"
+            >
+              <!-- Top Time & Code Row -->
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-cookhill-navy text-white text-xs font-extrabold">
+                    ${item.startClock}–${item.endClock} (${item.mins}m)
+                  </span>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-cookhill-green">
+                    ${item.label}
+                  </span>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-950 border border-amber-300 text-xs font-extrabold">
+                  ${stationCodeLabel}
+                </span>
+              </div>
+
+              <!-- Title & Group Split Badge -->
+              <div>
+                <h4 class="text-base font-extrabold text-slate-900 leading-snug">
+                  ${d.name}
+                </h4>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-extrabold ${
+                    sp.stations > 1
+                      ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
+                      : "bg-slate-100 text-slate-700"
+                  }">
+                    👥 ${sp.splitBadgeText}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-semibold">
+                    ${d.space}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Intensity-Matched Rule Highlight -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700">
+                <span class="font-extrabold text-cookhill-navy uppercase text-[10px] tracking-wider block mb-0.5">
+                  ${plan.intensity} Tempo Rule:
+                </span>
+                <p class="leading-relaxed">${ruleText}</p>
+              </div>
+
+              <!-- Footer Kit & Tap Hint -->
+              <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px]">
+                <span class="text-slate-500 font-semibold truncate">
+                  Kit: ${blockKitStr}
+                </span>
+                <span class="text-cookhill-navy font-extrabold shrink-0 flex items-center gap-1">
+                  <span>View Setup</span>
+                  <span>→</span>
+                </span>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        outputSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      // =========================================================================
+      // 11. WHATSAPP COPY FORMATTER (NEUTRAL INFORMATIONAL FORMAT)
+      // =========================================================================
+      function copyWhatsAppMessage() {
+        if (!state.generatedPlan) {
+          generateSession();
+        }
+        const plan = state.generatedPlan;
+        const kitSource = plan.environment === "Pre-Match" ? "Away Match Bag" : "Shed";
+
+        const kitLines = Object.entries(plan.masterKit)
+          .map(([item, qty]) => `• ${qty} × ${item}`)
+          .join("\n");
+
+        const scheduleLines = plan.timelineItems.map((item) => {
+          if (item.type === "buffer") {
+            return `• ${item.startClock}–${item.endClock} (${item.mins}m): ${item.title}`;
+          }
+          if (item.type === "break") {
+            return `• ${item.startClock}–${item.endClock} (${item.mins}m): Water & Station Reset`;
+          }
+          const prefix = item.stationPlan.stations > 1 ? `${item.stationPlan.stations}× ` : "";
+          const stationInfo = item.stationPlan.stations > 1 ? ` [${item.stationPlan.stations} parallel stations]` : "";
+          return `• ${item.startClock}–${item.endClock} (${item.mins}m): *${prefix}${item.drill.code} — ${item.drill.name}*${stationInfo}`;
+        }).join("\n");
+
+        const modeHeader =
+          plan.mode === "quickstart"
+            ? `Quick Start (${plan.totalSlotMinutes} mins player-led)`
+            : `Full Session (${plan.totalSlotMinutes} mins)`;
+
+        const lines = [
+          `*COOKHILL CC — TRAINING SETUP*`,
+          `*Format:* ${modeHeader} | ${plan.environment}`,
+          `*Squad Size:* ${plan.playersLabel} players | *Intensity:* ${plan.intensity}`,
+          ``,
+          `*Kit to Grab (${kitSource}):*`,
+          kitLines,
+          ``,
+          `*Schedule:*`,
+          scheduleLines
+        ];
+
+        if (plan.mode === "quickstart") {
+          lines.push(``);
+          lines.push(`The rest of the session will be sorted by the captains when they arrive.`);
+        }
+
+        const message = lines.join("\n");
+        copyTextToClipboard(message);
+      }
+
+      function copyTextToClipboard(text) {
+        const helper = document.getElementById("clipboard-helper");
+        helper.value = text;
+        helper.classList.remove("sr-only");
+        helper.select();
+        helper.setSelectionRange(0, 99999);
+
+        let success = false;
+        try {
+          success = document.execCommand("copy");
+        } catch (e) {
+          success = false;
+        }
+        helper.classList.add("sr-only");
+
+        if (success) {
+          showToast("WhatsApp session plan copied!");
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast("WhatsApp session plan copied!"))
+            .catch(() => showToast("Unable to copy automatically"));
+        } else {
+          showToast("Unable to copy automatically");
+        }
+      }
+
+      // =========================================================================
+      // 12. DRILL LIBRARY & DETAIL MODAL
+      // =========================================================================
+      function filterLibrary(filterKey) {
+        state.libraryFilter = filterKey;
+
+        document.querySelectorAll(".lib-filter-btn").forEach((btn) => {
+          const val = btn.getAttribute("data-libfilter");
+          if (val === filterKey) {
+            btn.className = "lib-filter-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-cookhill-navy text-white shadow-2xs";
+          } else if (val === "AWAY") {
+            btn.className = "lib-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100";
+          } else {
+            btn.className = "lib-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200";
+          }
+        });
+
+        renderLibrary();
+      }
+
+      function renderLibrary() {
+        const container = document.getElementById("library-list");
+        const filtered = state.drills.filter((d) => {
+          if (state.libraryFilter === "ALL") return true;
+          if (state.libraryFilter === "AWAY") return d.awayBagCompatible === true;
+          return getCatPrefix(d.category) === state.libraryFilter;
+        });
+
+        container.innerHTML = filtered.map((d) => {
+          const outcomeBadges = (d.outcomes || [])
+            .map((key) => REVERSE_OUTCOME_MAP[key] || key)
+            .map((label) => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">${label}</span>`)
+            .join("");
+
+          return `
+            <article
+              onclick="window.openDrillModal('${d.code}', 1)"
+              class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 hover:border-cookhill-navy/50 active:scale-[0.995] transition-all cursor-pointer flex flex-col justify-between space-y-2.5"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md bg-cookhill-navy text-white text-xs font-extrabold">
+                      ${d.code}
+                    </span>
+                    <span class="text-xs font-bold text-cookhill-green uppercase">
+                      ${d.category} • ${d.duration || 15}m
+                    </span>
+                  </div>
+                  ${
+                    d.awayBagCompatible
+                      ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-extrabold">🎒 Away Bag</span>`
+                      : `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 text-[10px] font-bold">Shed Kit</span>`
+                  }
+                </div>
+
+                <h3 class="text-base font-extrabold text-slate-900 mt-1.5">${d.name}</h3>
+                <p class="text-xs text-slate-600 line-clamp-2 mt-1">${d.cues}</p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <div class="flex flex-wrap gap-1">
+                  ${outcomeBadges}
+                </div>
+                <span class="text-xs font-extrabold text-cookhill-navy shrink-0">Open →</span>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function openDrillModal(code, stations = 1) {
+        const drill = state.drills.find((d) => d.code === code);
+        if (!drill) return;
+
+        document.getElementById("modal-drill-code").textContent =
+          stations > 1 ? `${stations}× ${drill.code}` : drill.code;
+        document.getElementById("modal-drill-title").textContent = drill.name;
+
+        const svgFallback = SVG_DIAGRAMS[drill.diagramType] || SVG_DIAGRAMS.diamond;
+
+        // Render external PNG diagram if provided, with automatic fallback to inline SVG diagram
+        const diagramHtml = drill.diagramImage && drill.diagramImage.trim() !== ""
+          ? `
+            <div class="relative">
+              <img
+                src="${drill.diagramImage}"
+                alt="${drill.name} Diagram"
+                class="w-full h-auto rounded-xl border border-slate-200 object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <div style="display:none;">${svgFallback}</div>
+            </div>
+          `
+          : svgFallback;
+
+        const videoButtonHtml = drill.videoUrl && drill.videoUrl.trim() !== ""
+          ? `
+            <a
+              href="${drill.videoUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-3 px-4 rounded-xl bg-cookhill-crimson hover:bg-red-700 text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-2 transition"
+            >
+              <span>▶</span>
+              <span>Watch 15s Demo Clip</span>
+            </a>
+          `
+          : "";
+
+        const kitPills = Object.entries(drill.kit)
+          .map(([item, qty]) => {
+            const totalQty = qty * stations;
+            return `<span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-950 text-xs font-extrabold">${totalQty} × ${item}</span>`;
+          })
+          .join("");
+
+        const stepsHtml = (drill.setup || [])
+          .map((step, i) => `
+            <li class="flex items-start gap-2.5 text-xs text-slate-700 leading-relaxed">
+              <span class="w-5 h-5 rounded-full bg-cookhill-navy text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+              <span>${step}</span>
+            </li>
+          `)
+          .join("");
+
+        const intensityKey = state.intensity.toLowerCase();
+        const activeRule = (drill.rules && drill.rules[intensityKey]) || "";
+
+        document.getElementById("modal-drill-body").innerHTML = `
+          <!-- Metadata Badges -->
+          <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">👥 ${drill.minPlayers}–${drill.maxPlayers} Players / Station</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">📐 ${drill.space}</span>
+            <span class="px-2.5 py-1 rounded-lg ${drill.awayBagCompatible ? "bg-amber-100 text-amber-900" : "bg-slate-100 text-slate-700"}">
+              ${drill.awayBagCompatible ? "🎒 Away Bag Compatible" : "🧰 Shed Kit Required"}
+            </span>
+          </div>
+
+          <!-- Pitch Diagram -->
+          <div>
+            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Pitch Layout &amp; Flow</span>
+            ${diagramHtml}
+          </div>
+
+          ${videoButtonHtml}
+
+          <!-- Equipment Needed -->
+          <div>
+            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">
+              Equipment Needed ${stations > 1 ? `(${stations} Parallel Stations)` : ""}
+            </span>
+            <div class="flex flex-wrap gap-1.5">${kitPills}</div>
+          </div>
+
+          <!-- 3-Step Setup -->
+          <div>
+            <span class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">3-Step Setup &amp; Execution</span>
+            <ol class="space-y-2">${stepsHtml}</ol>
+          </div>
+
+          <!-- Coaching Cues -->
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950">
+            <span class="font-extrabold text-cookhill-green uppercase text-[10px] tracking-wider block mb-0.5">Coaching Cues</span>
+            <p class="leading-relaxed font-medium">"${drill.cues}"</p>
+          </div>
+
+          <!-- Intensity Rule -->
+          ${
+            activeRule
+              ? `
+                <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-800">
+                  <span class="font-extrabold text-cookhill-navy uppercase text-[10px] tracking-wider block mb-0.5">${state.intensity} Intensity Variation</span>
+                  <p class="leading-relaxed">${activeRule}</p>
+                </div>
+              `
+              : ""
+          }
+        `;
+
+        document.getElementById("drill-modal").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeDrillModal() {
+        document.getElementById("drill-modal").classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+
+      // =========================================================================
+      // 13. TOAST NOTIFICATION & GLOBAL BINDINGS
+      // =========================================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        document.getElementById("toast-message").textContent = msg;
+        toast.classList.remove("opacity-0", "translate-y-3");
+        toast.classList.add("opacity-100", "translate-y-0");
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add("opacity-0", "translate-y-3");
+          toast.classList.remove("opacity-100", "translate-y-0");
+        }, 2500);
+      }
+
+      // Expose handlers globally for inline HTML attributes
+      window.switchTab = switchTab;
+      window.setMode = setMode;
+      window.setQuickStartDuration = setQuickStartDuration;
+      window.setEnvironment = setEnvironment;
+      window.setDuration = setDuration;
+      window.setPlayers = setPlayers;
+      window.adjustPlayers = adjustPlayers;
+      window.setIntensity = setIntensity;
+      window.toggleOutcome = toggleOutcome;
+      window.generateSession = generateSession;
+      window.shuffleSession = shuffleSession;
+      window.copyWhatsAppMessage = copyWhatsAppMessage;
+      window.filterLibrary = filterLibrary;
+      window.openDrillModal = openDrillModal;
+      window.closeDrillModal = closeDrillModal;
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeDrillModal();
+      });
+
+      // Initialize UI on load
+      updateModeUI();
+      updateQuickStartDurationUI();
+      updateEnvironmentUI();
+      updateDurationUI();
+      updatePlayersUI();
+      updateIntensityUI();
+      renderOutcomeChips();
+      renderLibrary();
+      loadDrillsFromJSON();
+    })();
+  </script>
+</body>
+</html>
