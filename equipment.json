@@ -1,0 +1,32 @@
+{
+  "outdoor": {
+    "label": "The HBMG Shed & Nets",
+    "items": {
+      "Cones": 40,
+      "Cricket Balls": 24,
+      "Sets of Stumps": 4,
+      "Katchet Ramps": 2,
+      "Target Mats": 2
+    }
+  },
+  "indoor": {
+    "label": "Winter Nets Kit Bag",
+    "items": {
+      "Cones": 20,
+      "Cricket Balls": 18,
+      "Sets of Stumps": 2,
+      "Katchet Ramps": 1,
+      "Target Mats": 1
+    }
+  },
+  "prematch": {
+    "label": "Away Match Kit Bag",
+    "items": {
+      "Cones": 12,
+      "Cricket Balls": 6,
+      "Sets of Stumps": 1,
+      "Katchet Ramps": 1,
+      "Target Mats": 0
+    }
+  }
+}
