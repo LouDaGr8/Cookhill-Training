@@ -1,0 +1,201 @@
+[
+  {
+    "code": "FLD-01",
+    "name": "The Diamond Relay",
+    "category": "Fielding",
+    "role": "warmup",
+    "minPlayers": 6,
+    "idealPlayers": 10,
+    "maxPlayers": 14,
+    "awayBagCompatible": true,
+    "space": "15m × 15m square",
+    "duration": 15,
+    "outcomes": ["catching", "throwing"],
+    "intensity": ["fun", "moderate", "high"],
+    "diagramType": "diamond",
+    "diagramImage": "",
+    "videoUrl": "",
+    "kit": {
+      "Cones": 4,
+      "Cricket Balls": 2,
+      "Sets of Stumps": 1
+    },
+    "setup": [
+      "Place 4 cones in a diamond, 10–12m apart. Split players behind each cone (at least 2 at Cone A).",
+      "Cone A throws flat and chest-high to Cone B → B to C → C to D → D back to A.",
+      "Follow your throw: sprint to the back of the queue you threw to. Next player in line steps in to back up every throw."
+    ],
+    "cues": "Low athletic base, hands out early, watch the ball into the palms, and never admire your throw—sprint and back up.",
+    "rules": {
+      "fun": "Run a 60-second relay race to see how many clean circuits the group completes without a drop.",
+      "moderate": "Focus on clean footwork, receiving side-on, and flat throws hitting chest height.",
+      "high": "Introduce a second ball simultaneously from Cone C. Any drop resets the circuit count to zero."
+    }
+  },
+  {
+    "code": "FLD-02",
+    "name": "3-Gate Ground Attack",
+    "category": "Fielding",
+    "role": "main",
+    "minPlayers": 6,
+    "idealPlayers": 10,
+    "maxPlayers": 14,
+    "awayBagCompatible": true,
+    "space": "20m × 15m strip",
+    "duration": 20,
+    "outcomes": ["ground", "throwing"],
+    "intensity": ["moderate", "high"],
+    "diagramType": "gates",
+    "diagramImage": "",
+    "videoUrl": "",
+    "kit": {
+      "Cones": 6,
+      "Cricket Balls": 3,
+      "Sets of Stumps": 1
+    },
+    "setup": [
+      "Set a single target stump at the top and 3 pairs of cones (2m wide gates) staggered at 10m, 14m, and 18m.",
+      "Feeder rolls or hits balls at varying paces through any of the 3 gates while fielder attacks from the baseline.",
+      "Fielder executes a one-handed or two-handed pick-up on the move and fires at the single stump."
+    ],
+    "cues": "Decelerate into a low balanced stride just before the ball, stay side-on through release, and follow through toward the target.",
+    "rules": {
+      "fun": "Award 2 points for a direct hit and 1 point for hitting the keeper glove cleanly—first player to 10 wins.",
+      "moderate": "Alternate between controlled two-handed pick-ups and aggressive one-handed pick-ups on the run.",
+      "high": "Rapid-fire 6 balls per fielder with zero recovery pause; every missed stop adds a 10m shuttle."
+    }
+  },
+  {
+    "code": "FLD-03",
+    "name": "Katchet Slip & Gully Ladder",
+    "category": "Fielding",
+    "role": "main",
+    "minPlayers": 4,
+    "idealPlayers": 8,
+    "maxPlayers": 12,
+    "awayBagCompatible": true,
+    "space": "10m × 10m zone",
+    "duration": 20,
+    "outcomes": ["catching"],
+    "intensity": ["fun", "moderate", "high"],
+    "diagramType": "katchet",
+    "diagramImage": "",
+    "videoUrl": "",
+    "kit": {
+      "Katchet Ramps": 1,
+      "Cones": 4,
+      "Cricket Balls": 3
+    },
+    "setup": [
+      "Place the Katchet ramp 4–5m in front of a line of 3–4 staggered catchers (1st slip through gully).",
+      "Feeder throws firm overarm deliveries onto the ramp to create unpredictable edges and deflections.",
+      "Catchers rotate one spot to the right after every 3 balls; feeder rotates every 2 overs."
+    ],
+    "cues": "Stay relaxed on the balls of your feet, head still, soft hands giving with the ball rather than stabbing at it.",
+    "rules": {
+      "fun": "Play 'Survivor': a clean catch earns a point; a drop moves you down to gully until you take a screamer.",
+      "moderate": "Use a mix of standard leather balls and tennis balls to groove low knee-high and ankle-high takes.",
+      "high": "Two feeders alternating rapid throws from 3.5m distance to test pure reaction speed under fatigue."
+    }
+  },
+  {
+    "code": "BAT-01",
+    "name": "The 'Drop & Run' Singles Net",
+    "category": "Batting",
+    "role": "main",
+    "minPlayers": 6,
+    "idealPlayers": 8,
+    "maxPlayers": 12,
+    "awayBagCompatible": false,
+    "space": "1 Net Lane + 15m run zone",
+    "duration": 25,
+    "outcomes": ["rotation"],
+    "intensity": ["moderate", "high"],
+    "diagramType": "net_singles",
+    "diagramImage": "",
+    "videoUrl": "",
+    "kit": {
+      "Cones": 4,
+      "Cricket Balls": 6,
+      "Sets of Stumps": 2
+    },
+    "setup": [
+      "Place 2 cones inside the net 4m in front of the batter to represent short cover and mid-wicket.",
+      "Pair up batters (striker + non-striker). Batter must defend or nudge into gaps and call loud 'YES / NO / WAIT'.",
+      "Both batters run a full 22-yard shuttle with bat slide on every ball tapped clear of the inner cones."
+    ],
+    "cues": "Play with soft hands, drop the ball into space under your eyes, commit early with a loud call, and slide the bat across the crease.",
+    "rules": {
+      "fun": "Pairs compete for maximum completed singles in an 18-ball innings; dot balls deduct 1 run.",
+      "moderate": "Focus on working straight balls off the hips and opening the face late to third man.",
+      "high": "Add a live close fielder at the cones—if they pick up cleanly before both batters cross, the batter is out."
+    }
+  },
+  {
+    "code": "BWL-01",
+    "name": "Yorker & Wide-Line Target Box",
+    "category": "Bowling",
+    "role": "main",
+    "minPlayers": 4,
+    "idealPlayers": 8,
+    "maxPlayers": 12,
+    "awayBagCompatible": false,
+    "space": "1 Net Lane",
+    "duration": 25,
+    "outcomes": ["death"],
+    "intensity": ["moderate", "high"],
+    "diagramType": "death_box",
+    "diagramImage": "",
+    "videoUrl": "",
+    "kit": {
+      "Cones": 4,
+      "Target Mats": 1,
+      "Cricket Balls": 6,
+      "Sets of Stumps": 1
+    },
+    "setup": [
+      "Lay a target mat or 2 flat cones on the popping crease at the base of off-stump and 1m outside off (wide yorker channel).",
+      "Bowlers work in pairs bowling 3-ball death overs while batters look to score off every delivery.",
+      "Track hit-rate on the target zone across 4 overs per bowler."
+    ],
+    "cues": "Commit 100% to the seam/slower-ball grip at the top of the mark, keep head tall through the crease, and aim through the base of the target.",
+    "rules": {
+      "fun": "2 points for hitting the target zone, 3 points for bowling the batter; highest score after 12 balls wins.",
+      "moderate": "Bowl 4 wide yorkers followed by 2 straight blockhole yorkers to groove release consistency.",
+      "high": "Simulate final over defending 10 runs—a full toss or wide costs 4 penalty runs immediately."
+    }
+  },
+  {
+    "code": "BAT-02",
+    "name": "Range Hitting & Clearing the Rope",
+    "category": "Batting",
+    "role": "scenario",
+    "minPlayers": 6,
+    "idealPlayers": 10,
+    "maxPlayers": 16,
+    "awayBagCompatible": false,
+    "space": "1 Net Lane / Open Square",
+    "duration": 25,
+    "outcomes": ["power", "rotation"],
+    "intensity": ["fun", "high"],
+    "diagramType": "power_net",
+    "diagramImage": "",
+    "videoUrl": "",
+    "kit": {
+      "Cones": 4,
+      "Cricket Balls": 6,
+      "Sets of Stumps": 1
+    },
+    "setup": [
+      "Set two 3m wide 'boundary gates' at deep mid-wicket and long-off (or mark target zones on the net side/back curtains).",
+      "Bowlers or throwdown feeders deliver a mix of length and slot balls for 12-ball powerplay blocks.",
+      "Batters must alternate between boundary swings and quick singles to keep the strike ticking."
+    ],
+    "cues": "Hold a stable, balanced base, clear the front hip, swing through the line of the ball, and keep head level rather than falling away.",
+    "rules": {
+      "fun": "Team knockout: batters pair up for 2-over bursts; highest combined team total wins.",
+      "moderate": "Underarm/sidearm throwdowns first to groove swing path before facing live seam and spin.",
+      "high": "Every dot ball eliminates a life (3 lives per batter); forces smart boundary options under pressure."
+    }
+  }
+]
