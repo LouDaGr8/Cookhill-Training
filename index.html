@@ -88,29 +88,38 @@
       box-shadow: 0 2px 6px rgba(12, 35, 64, 0.35);
     }
 
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       20%, 60% { transform: translateX(-6px); }
       40%, 80% { transform: translateX(6px); }
     }
     .animate-shake {
-      animation: shake 0.32s ease-in-out;
+      animation: shake 0.35s ease-in-out;
     }
   </style>
 </head>
-<body class="bg-cookhill-bg text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-cookhill-bg text-cookhill-navy min-h-screen flex flex-col antialiased selection:bg-cookhill-babyBlue selection:text-cookhill-navy">
 
   <!-- ========================================================= -->
-  <!-- SPLASH SCREEN: PLAYERS VS. CAPTAINS (PIN PROTECTED)       -->
+  <!-- ROLE GATE SPLASH SCREEN (PLAYERS vs CAPTAINS PIN)         -->
   <!-- ========================================================= -->
   <section
     id="splash-screen"
-    class="fixed inset-0 z-40 bg-cookhill-navy text-cookhill-white flex flex-col justify-between overflow-y-auto px-4 py-8"
+    class="fixed inset-0 z-40 bg-cookhill-navy text-cookhill-white flex flex-col justify-between p-5 sm:p-8 overflow-y-auto"
   >
     <div class="max-w-md w-full mx-auto my-auto space-y-6">
       <!-- Brand Crest & Club Title -->
       <div class="text-center space-y-3">
-        <div class="w-20 h-20 mx-auto rounded-2xl bg-cookhill-navyLight border-2 border-cookhill-babyBlue p-3.5 flex items-center justify-center shadow-lg">
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-cookhill-navyLight border-2 border-cookhill-babyBlue/60 p-3 flex items-center justify-center shadow-lg">
           <img
             src="./logo-white.png"
             alt="Cookhill CC Crest"
@@ -129,13 +138,13 @@
         </div>
 
         <div>
-          <span class="inline-block px-3 py-1 rounded-full bg-cookhill-babyBlue text-cookhill-navy font-brand-heading text-xs font-extrabold uppercase tracking-wider">
-            Est. 1946 • The HBMG • One Club
+          <span class="inline-block px-3 py-1 rounded-full bg-cookhill-navyLight border border-cookhill-babyBlue/40 text-cookhill-babyBlue font-brand-heading text-xs font-extrabold uppercase tracking-widest">
+            Est. 1946 • The HBMG
           </span>
-          <h1 class="font-brand-heading text-2xl sm:text-3xl font-extrabold tracking-wide text-cookhill-white mt-2.5 leading-tight">
-            Cookhill Cricket Club
+          <h1 class="font-brand-heading text-3xl sm:text-4xl font-extrabold text-cookhill-white tracking-wide mt-2">
+            COOKHILL CC
           </h1>
-          <p class="text-sm font-bold text-cookhill-babyBlue mt-0.5">
+          <p class="text-sm text-cookhill-babyBlue font-bold mt-1">
             Senior Training Hub • The Roosters
           </p>
         </div>
@@ -381,70 +390,64 @@
           <!-- Quick Start Banner -->
           <div
             id="quickstart-banner"
-            class="mt-3 p-3.5 rounded-xl bg-cookhill-babyBlueSoft border border-cookhill-babyBlue text-cookhill-navy text-xs space-y-1.5"
+            class="mt-3 p-3 rounded-xl bg-cookhill-babyBlueSoft border border-cookhill-babyBlue text-cookhill-navy text-xs flex items-start gap-2.5"
           >
-            <div class="flex items-center gap-2 font-brand-heading font-extrabold text-cookhill-navy text-sm">
-              <span>📣</span>
-              <span>When to use Quick Start</span>
+            <span class="text-base leading-none shrink-0 mt-0.5">⚡</span>
+            <div>
+              <p class="font-extrabold">Captain Delayed? Player-Led Start</p>
+              <p class="text-slate-700 mt-0.5 leading-relaxed">
+                Generates a structured Warm Up plus 1 to 3 drills (with 2-minute water breaks) for the squad to run immediately.
+              </p>
             </div>
-            <ul class="list-disc pl-5 space-y-1 text-slate-700 leading-relaxed">
-              <li><strong>Captains delayed:</strong> Players can lead the warm-up and opening drill(s) before captains arrive.</li>
-              <li><strong>Open nets session:</strong> Run a sharp structured warm-up &amp; drill block before moving straight into batting &amp; bowling nets.</li>
-            </ul>
           </div>
-        </div>
 
-        <!-- 2A. Player-Led Duration (Shown ONLY when Quick Start is active) -->
-        <div id="quickstart-duration-section" class="pt-1 border-t border-slate-100">
-          <div class="flex items-center justify-between mb-2 gap-2">
-            <label class="font-brand-heading block text-xs font-extrabold uppercase tracking-wider text-cookhill-navy">
-              2. Player-Led Duration (15m Increments)
+          <!-- 2A. Quick Start Duration Selector (Shown ONLY when Quick Start is active) -->
+          <div id="quickstart-duration-section" class="mt-3 pt-3 border-t border-slate-100">
+            <label class="font-brand-heading block text-xs font-extrabold uppercase tracking-wider text-cookhill-navy/70 mb-2">
+              2. Quick Start Window
             </label>
-            <span class="font-brand-heading text-[11px] font-extrabold text-cookhill-navy bg-cookhill-babyBlue px-2 py-0.5 rounded-md">
-              Quick Start Window
-            </span>
+            <div class="grid grid-cols-4 gap-2">
+              <button
+                type="button"
+                data-qs-duration="15"
+                onclick="window.setQuickStartDuration(15)"
+                class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-white text-cookhill-navy border-cookhill-babyBlue hover:border-cookhill-navy"
+              >
+                <span class="font-brand-heading block text-sm font-extrabold">15m</span>
+                <span class="block text-[10px] font-bold opacity-75">Warm Up</span>
+              </button>
+              <button
+                type="button"
+                data-qs-duration="30"
+                onclick="window.setQuickStartDuration(30)"
+                class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-navy text-cookhill-white border-cookhill-navy shadow-sm"
+              >
+                <span class="font-brand-heading block text-sm font-extrabold">30m</span>
+                <span class="block text-[10px] font-bold text-cookhill-babyBlue">+1 Drill</span>
+              </button>
+              <button
+                type="button"
+                data-qs-duration="45"
+                onclick="window.setQuickStartDuration(45)"
+                class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-white text-cookhill-navy border-cookhill-babyBlue hover:border-cookhill-navy"
+              >
+                <span class="font-brand-heading block text-sm font-extrabold">45m</span>
+                <span class="block text-[10px] font-bold opacity-75">+2 Drills</span>
+              </button>
+              <button
+                type="button"
+                data-qs-duration="60"
+                onclick="window.setQuickStartDuration(60)"
+                class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-white text-cookhill-navy border-cookhill-babyBlue hover:border-cookhill-navy"
+              >
+                <span class="font-brand-heading block text-sm font-extrabold">60m</span>
+                <span class="block text-[10px] font-bold opacity-75">+3 Drills</span>
+              </button>
+            </div>
+            <p id="qs-duration-breakdown" class="text-[11px] font-bold text-slate-600 mt-2">
+              Includes: 10m Warm Up + 2m Water Break + 18m Drill 1
+            </p>
           </div>
-          <div class="grid grid-cols-4 gap-2">
-            <button
-              type="button"
-              data-qs-duration="15"
-              onclick="window.setQuickStartDuration(15)"
-              class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-white text-cookhill-navy border-cookhill-babyBlue hover:border-cookhill-navy"
-            >
-              <span class="font-brand-heading block text-sm font-extrabold">15m</span>
-              <span class="block text-[10px] font-bold opacity-75">Warm-up</span>
-            </button>
-            <button
-              type="button"
-              data-qs-duration="30"
-              onclick="window.setQuickStartDuration(30)"
-              class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-navy text-cookhill-white border-cookhill-navy shadow-sm"
-            >
-              <span class="font-brand-heading block text-sm font-extrabold">30m</span>
-              <span class="block text-[10px] font-bold text-cookhill-babyBlue">+1 Drill</span>
-            </button>
-            <button
-              type="button"
-              data-qs-duration="45"
-              onclick="window.setQuickStartDuration(45)"
-              class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-white text-cookhill-navy border-cookhill-babyBlue hover:border-cookhill-navy"
-            >
-              <span class="font-brand-heading block text-sm font-extrabold">45m</span>
-              <span class="block text-[10px] font-bold opacity-75">+2 Drills</span>
-            </button>
-            <button
-              type="button"
-              data-qs-duration="60"
-              onclick="window.setQuickStartDuration(60)"
-              class="qs-dur-btn py-2.5 px-1 rounded-xl border-2 text-center transition-all bg-cookhill-white text-cookhill-navy border-cookhill-babyBlue hover:border-cookhill-navy"
-            >
-              <span class="font-brand-heading block text-sm font-extrabold">60m</span>
-              <span class="block text-[10px] font-bold opacity-75">+3 Drills</span>
-            </button>
-          </div>
-          <p id="qs-duration-breakdown" class="text-[11px] text-cookhill-navy font-bold mt-2">
-            Includes: 10m Warm-up + 2m Water Break + 18m Drill 1
-          </p>
         </div>
 
         <!-- 2B. Full Session Length (Shown ONLY when Full Session is active) -->
@@ -549,15 +552,29 @@
           </div>
         </div>
 
-        <!-- 4. Squad Turnout (6 to 25+) -->
+        <!-- 4. Squad Turnout (4 to 25+) -->
         <div class="pt-1 border-t border-slate-100">
-          <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center justify-between mb-2 gap-2">
             <label for="player-slider" class="font-brand-heading text-xs font-extrabold uppercase tracking-wider text-cookhill-navy/70">
-              4. Squad Turnout (6 – 25+)
+              4. Squad Turnout (4 – 25+)
             </label>
-            <span id="player-count-badge" class="font-brand-heading px-3 py-1 rounded-full bg-cookhill-babyBlue text-cookhill-navy text-sm font-extrabold">
-              12 Players
-            </span>
+            <div class="flex items-center gap-1.5 bg-cookhill-babyBlue text-cookhill-navy px-2.5 py-1 rounded-full">
+              <input
+                id="player-number-input"
+                type="number"
+                inputmode="numeric"
+                min="4"
+                max="30"
+                value="11"
+                aria-label="Exact player count"
+                onchange="window.handleDirectPlayerInput(this.value)"
+                onkeydown="if (event.key === 'Enter') { this.blur(); }"
+                class="font-brand-heading w-10 text-center bg-cookhill-white/90 text-cookhill-navy text-sm font-extrabold rounded-md px-1 py-0.5 border border-cookhill-navy/25 focus:outline-none focus:border-cookhill-navy"
+              />
+              <span id="player-count-suffix" class="font-brand-heading text-sm font-extrabold pr-0.5">
+                Players
+              </span>
+            </div>
           </div>
 
           <div class="flex items-center gap-3">
@@ -572,9 +589,9 @@
             <input
               id="player-slider"
               type="range"
-              min="6"
+              min="4"
               max="26"
-              value="12"
+              value="11"
               oninput="window.setPlayers(this.value)"
               class="w-full"
             />
@@ -588,19 +605,18 @@
             </button>
           </div>
 
-          <!-- Quick Squad Size Presets -->
-          <div class="grid grid-cols-5 gap-1.5 mt-2.5">
-            <button type="button" onclick="window.setPlayers(8)" data-preset="8" class="preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue">8</button>
-            <button type="button" onclick="window.setPlayers(12)" data-preset="12" class="preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-navy text-cookhill-white border-cookhill-navy shadow-sm">12</button>
-            <button type="button" onclick="window.setPlayers(16)" data-preset="16" class="preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue">16</button>
-            <button type="button" onclick="window.setPlayers(20)" data-preset="20" class="preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue">20</button>
-            <button type="button" onclick="window.setPlayers(26)" data-preset="26" class="preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue">25+</button>
+          <!-- Quick Squad Size Presets (6, 11, 22, 25+) -->
+          <div class="grid grid-cols-4 gap-2 mt-2.5">
+            <button type="button" onclick="window.setPlayers(6)" data-preset="6" class="preset-btn font-brand-heading py-2 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue">6</button>
+            <button type="button" onclick="window.setPlayers(11)" data-preset="11" class="preset-btn font-brand-heading py-2 rounded-lg text-xs font-extrabold border transition bg-cookhill-navy text-cookhill-white border-cookhill-navy shadow-sm">11</button>
+            <button type="button" onclick="window.setPlayers(22)" data-preset="22" class="preset-btn font-brand-heading py-2 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue">22</button>
+            <button type="button" onclick="window.setPlayers(26)" data-preset="26" class="preset-btn font-brand-heading py-2 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue">25+</button>
           </div>
 
           <!-- Dynamic Station Split Info Callout -->
           <p id="squad-split-hint" class="text-[11px] text-slate-600 mt-2 flex items-center gap-1.5 font-bold">
             <span class="text-cookhill-babyBlue bg-cookhill-navy rounded-full w-4 h-4 inline-flex items-center justify-center text-[10px]">⚡</span>
-            <span>Large squad (12)—auto-splits into <strong>2 parallel stations</strong> where kit allows.</span>
+            <span>Squad of 11—auto-splits into <strong>2 parallel stations</strong> where kit allows.</span>
           </p>
         </div>
 
@@ -639,14 +655,17 @@
 
         <!-- 6. Desired Outcomes -->
         <div class="pt-1 border-t border-slate-100">
-          <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center justify-between mb-1.5">
             <label class="font-brand-heading text-xs font-extrabold uppercase tracking-wider text-cookhill-navy/70">
-              6. Desired Outcomes (Pick 1–3)
+              6. Session Focus Outcomes (Pick 1–3)
             </label>
             <span id="outcome-counter" class="text-xs font-bold text-cookhill-navy/70">
               2 selected
             </span>
           </div>
+          <p class="text-[11px] text-slate-500 font-bold mb-2.5">
+            🔒 Block 1 automatically prioritises a <strong class="text-cookhill-navy">Warm Up</strong> drill; your selections shape the main blocks.
+          </p>
           <div id="outcome-chips" class="flex flex-wrap gap-2">
             <!-- Chips injected by JS -->
           </div>
@@ -936,12 +955,17 @@
       };
 
       const OUTCOME_OPTIONS = [
-        "Catching",
-        "Ground Fielding",
+        "Warm Up",
+        "Agility",
+        "Cardio",
+        "Batting Technique",
+        "Batting Game Scenario",
+        "Bowling Technique",
+        "Bowling Game Scenario",
         "Throwing",
-        "Strike Rotation",
-        "Death Bowling",
-        "Power Hitting"
+        "Catching Close",
+        "Catching Deep",
+        "Ground Fielding"
       ];
 
       // =========================================================================
@@ -959,7 +983,7 @@
           awayBagCompatible: true,
           space: "15m × 15m square",
           duration: 15,
-          outcomes: ["catching", "throwing"],
+          outcomes: ["warmup", "agility", "throwing", "catching_close"],
           intensity: ["fun", "moderate", "high"],
           diagramType: "diamond",
           diagramImage: "",
@@ -992,7 +1016,7 @@
           awayBagCompatible: true,
           space: "20m × 15m strip",
           duration: 20,
-          outcomes: ["ground", "throwing"],
+          outcomes: ["ground_fielding", "throwing", "agility"],
           intensity: ["moderate", "high"],
           diagramType: "gates",
           diagramImage: "",
@@ -1025,7 +1049,7 @@
           awayBagCompatible: true,
           space: "10m × 10m zone",
           duration: 20,
-          outcomes: ["catching"],
+          outcomes: ["catching_close", "agility"],
           intensity: ["fun", "moderate", "high"],
           diagramType: "katchet",
           diagramImage: "",
@@ -1058,7 +1082,7 @@
           awayBagCompatible: false,
           space: "1 Net Lane + 15m run zone",
           duration: 25,
-          outcomes: ["rotation"],
+          outcomes: ["batting_game_scenario", "batting_technique", "cardio"],
           intensity: ["moderate", "high"],
           diagramType: "net_singles",
           diagramImage: "",
@@ -1091,7 +1115,7 @@
           awayBagCompatible: false,
           space: "1 Net Lane",
           duration: 25,
-          outcomes: ["death"],
+          outcomes: ["bowling_technique", "bowling_game_scenario"],
           intensity: ["moderate", "high"],
           diagramType: "death_box",
           diagramImage: "",
@@ -1125,7 +1149,7 @@
           awayBagCompatible: false,
           space: "1 Net Lane / Open Square",
           duration: 25,
-          outcomes: ["power", "rotation"],
+          outcomes: ["batting_game_scenario", "catching_deep"],
           intensity: ["fun", "high"],
           diagramType: "power_net",
           diagramImage: "",
@@ -1233,22 +1257,45 @@
       // 4. OUTCOME & INTENSITY MAPPING HELPERS
       // =========================================================================
       const OUTCOME_KEY_MAP = {
-        "Catching": "catching",
-        "Ground Fielding": "ground",
+        "Warm Up": "warmup",
+        "Agility": "agility",
+        "Cardio": "cardio",
+        "Batting Technique": "batting_technique",
+        "Batting Game Scenario": "batting_game_scenario",
+        "Bowling Technique": "bowling_technique",
+        "Bowling Game Scenario": "bowling_game_scenario",
         "Throwing": "throwing",
-        "Strike Rotation": "rotation",
-        "Death Bowling": "death",
-        "Power Hitting": "power"
+        "Catching Close": "catching_close",
+        "Catching Deep": "catching_deep",
+        "Ground Fielding": "ground_fielding"
       };
 
       const REVERSE_OUTCOME_MAP = {
-        "catching": "Catching",
-        "ground": "Ground Fielding",
+        "warmup": "Warm Up",
+        "agility": "Agility",
+        "cardio": "Cardio",
+        "batting_technique": "Batting Technique",
+        "batting_game_scenario": "Batting Game Scenario",
+        "bowling_technique": "Bowling Technique",
+        "bowling_game_scenario": "Bowling Game Scenario",
         "throwing": "Throwing",
-        "rotation": "Strike Rotation",
-        "death": "Death Bowling",
-        "power": "Power Hitting"
+        "catching_close": "Catching Close",
+        "catching_deep": "Catching Deep",
+        "ground_fielding": "Ground Fielding"
       };
+
+      function normalizeOutcomeKey(raw) {
+        if (!raw) return "";
+        const cleaned = String(raw).trim().toLowerCase().replace(/[\s-]+/g, "_");
+        if (OUTCOME_KEY_MAP[raw]) return OUTCOME_KEY_MAP[raw];
+        return cleaned;
+      }
+
+      function isWarmUpDrill(drill) {
+        if (!drill) return false;
+        if (String(drill.role || "").toLowerCase() === "warmup") return true;
+        return (drill.outcomes || []).some((o) => normalizeOutcomeKey(o) === "warmup");
+      }
 
       const INTENSITY_KEY_MAP = {
         "Fun / Social": "fun",
@@ -1279,9 +1326,9 @@
         environment: "outdoor",
         quickStartDuration: 30,
         duration: 60,
-        players: 12,
+        players: 11,
         intensity: "Match Sharp",
-        selectedOutcomes: ["Catching", "Throwing"],
+        selectedOutcomes: ["Ground Fielding", "Throwing"],
         shuffleSeed: 0,
         generatedPlan: null,
         libraryFilter: "ALL",
@@ -1619,10 +1666,21 @@
       }
 
       function setPlayers(val) {
-        const clamped = Math.max(6, Math.min(26, Number(val)));
+        const parsed = Number(val);
+        const safeVal = Number.isFinite(parsed) ? parsed : 11;
+        const clamped = Math.max(4, Math.min(26, Math.round(safeVal)));
         state.players = clamped;
         document.getElementById("player-slider").value = clamped;
         updatePlayersUI();
+      }
+
+      function handleDirectPlayerInput(rawVal) {
+        const parsed = parseInt(rawVal, 10);
+        if (isNaN(parsed)) {
+          updatePlayersUI();
+          return;
+        }
+        setPlayers(parsed);
       }
 
       function adjustPlayers(delta) {
@@ -1630,15 +1688,24 @@
       }
 
       function updatePlayersUI() {
+        const isPlus = state.players >= 26;
         const label = formatPlayerLabel(state.players);
-        document.getElementById("player-count-badge").textContent = `${label} Players`;
+        const numInput = document.getElementById("player-number-input");
+        const suffixEl = document.getElementById("player-count-suffix");
+
+        if (numInput) {
+          numInput.value = isPlus ? 25 : state.players;
+        }
+        if (suffixEl) {
+          suffixEl.textContent = isPlus ? "+ Players" : "Players";
+        }
 
         document.querySelectorAll(".preset-btn").forEach((btn) => {
           const presetVal = Number(btn.getAttribute("data-preset"));
           if (presetVal === state.players) {
-            btn.className = "preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-navy text-cookhill-white border-cookhill-navy shadow-sm";
+            btn.className = "preset-btn font-brand-heading py-2 rounded-lg text-xs font-extrabold border transition bg-cookhill-navy text-cookhill-white border-cookhill-navy shadow-sm";
           } else {
-            btn.className = "preset-btn font-brand-heading py-1.5 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue";
+            btn.className = "preset-btn font-brand-heading py-2 rounded-lg text-xs font-extrabold border transition bg-cookhill-bg text-cookhill-navy border-slate-200 hover:border-cookhill-babyBlue";
           }
         });
 
@@ -1646,11 +1713,11 @@
         const eff = getEffectivePlayerCount();
         const envPool = state.equipment[state.environment] || FALLBACK_EQUIPMENT[state.environment];
         if (eff <= 10) {
-          hintEl.innerHTML = `<span class="text-cookhill-babyBlue bg-cookhill-navy rounded-full w-4 h-4 inline-flex items-center justify-center text-[10px]">✓</span><span>Single squad size—runs <strong>1 station</strong> per drill with high reps.</span>`;
+          hintEl.innerHTML = `<span class="text-cookhill-babyBlue bg-cookhill-navy rounded-full w-4 h-4 inline-flex items-center justify-center text-[10px]">✓</span><span>Small squad (${label})—runs <strong>1 station</strong> per drill with high reps.</span>`;
         } else if (eff <= 20) {
-          hintEl.innerHTML = `<span class="text-cookhill-babyBlue bg-cookhill-navy rounded-full w-4 h-4 inline-flex items-center justify-center text-[10px]">⚡</span><span>Large squad (${label})—auto-splits into <strong>2 parallel stations</strong> where <strong>${envPool.label}</strong> stock allows.</span>`;
+          hintEl.innerHTML = `<span class="text-cookhill-babyBlue bg-cookhill-navy rounded-full w-4 h-4 inline-flex items-center justify-center text-[10px]">⚡</span><span>Squad of ${label}—auto-splits into <strong>2 parallel stations</strong> where <strong>${envPool.label}</strong> stock allows.</span>`;
         } else {
-          hintEl.innerHTML = `<span class="text-cookhill-babyBlue bg-cookhill-navy rounded-full w-4 h-4 inline-flex items-center justify-center text-[10px]">🔥</span><span>Full club turnout (${label})—scales up to <strong>2–3 parallel stations</strong> capped to <strong>${envPool.label}</strong> stock.</span>`;
+          hintEl.innerHTML = `<span class="text-cookhill-babyBlue bg-cookhill-navy rounded-full w-4 h-4 inline-flex items-center justify-center text-[10px]">🔥</span><span>Large club turnout (${label})—scales up to <strong>2–3 parallel stations</strong> capped to <strong>${envPool.label}</strong> stock.</span>`;
         }
       }
 
@@ -1800,11 +1867,12 @@
         let score = 0;
         const targetKey = OUTCOME_KEY_MAP[targetOutcomeLabel];
         const selectedKeys = state.selectedOutcomes.map((label) => OUTCOME_KEY_MAP[label]);
+        const drillKeys = (drill.outcomes || []).map(normalizeOutcomeKey);
 
-        if (targetKey && (drill.outcomes || []).includes(targetKey)) {
+        if (targetKey && drillKeys.includes(targetKey)) {
           score += 55;
         }
-        const overlapCount = (drill.outcomes || []).filter((k) => selectedKeys.includes(k)).length;
+        const overlapCount = drillKeys.filter((k) => selectedKeys.includes(k)).length;
         score += overlapCount * 15;
 
         const intensityKey = INTENSITY_KEY_MAP[state.intensity] || "moderate";
@@ -1935,15 +2003,18 @@
         blockSpecs.forEach((spec, idx) => {
           let candidates = [];
           if (spec.forceWarmup) {
-            candidates = eligible.filter((d) => d.role === "warmup");
+            // Hard-coded rule: Block 1 always prioritises drills tagged with 'Warm Up'
+            candidates = eligible.filter((d) => isWarmUpDrill(d));
             if (candidates.length === 0) candidates = eligible;
           } else {
-            candidates = eligible.filter((d) => d.role !== "warmup");
+            // Main blocks prefer non-warmup drills, falling back only if none exist
+            candidates = eligible.filter((d) => !isWarmUpDrill(d));
             if (candidates.length === 0) candidates = eligible;
           }
 
+          // For Block 1 (Warm Up), still reward drills that also match a selected focus (e.g., Warm Up + Agility)
           const targetOutcome = spec.forceWarmup
-            ? state.selectedOutcomes[0]
+            ? (state.selectedOutcomes.find((o) => o !== "Warm Up") || "Warm Up")
             : state.selectedOutcomes[mainBlockCounter % state.selectedOutcomes.length];
 
           if (!spec.forceWarmup) mainBlockCounter++;
@@ -2285,9 +2356,10 @@
             const nameMatch = (d.name || "").toLowerCase().includes(q);
             const codeMatch = (d.code || "").toLowerCase().includes(q);
             const cueMatch = (d.cues || "").toLowerCase().includes(q);
-            const outcomeMatch = (d.outcomes || []).some((o) =>
-              (REVERSE_OUTCOME_MAP[o] || o).toLowerCase().includes(q)
-            );
+            const outcomeMatch = (d.outcomes || []).some((o) => {
+              const norm = normalizeOutcomeKey(o);
+              return (REVERSE_OUTCOME_MAP[norm] || o).toLowerCase().includes(q);
+            });
             return nameMatch || codeMatch || cueMatch || outcomeMatch;
           });
         }
@@ -2303,8 +2375,18 @@
 
         container.innerHTML = filtered.map((d) => {
           const outcomeBadges = (d.outcomes || [])
-            .map((key) => REVERSE_OUTCOME_MAP[key] || key)
-            .map((label) => `<span class="px-2 py-0.5 rounded bg-cookhill-bg text-cookhill-navy text-[10px] font-bold">${label}</span>`)
+            .map((raw) => {
+              const norm = normalizeOutcomeKey(raw);
+              return REVERSE_OUTCOME_MAP[norm] || raw;
+            })
+            .map((label) => {
+              const isWarmupTag = label === "Warm Up";
+              return `<span class="px-2 py-0.5 rounded ${
+                isWarmupTag
+                  ? "bg-cookhill-navy text-cookhill-babyBlue"
+                  : "bg-cookhill-bg text-cookhill-navy"
+              } text-[10px] font-bold">${label}</span>`;
+            })
             .join("");
 
           const awayReady = isDrillEligibleForKit(d, "prematch");
@@ -2537,6 +2619,7 @@
       window.setEnvironment = setEnvironment;
       window.setDuration = setDuration;
       window.setPlayers = setPlayers;
+      window.handleDirectPlayerInput = handleDirectPlayerInput;
       window.adjustPlayers = adjustPlayers;
       window.setIntensity = setIntensity;
       window.toggleOutcome = toggleOutcome;
