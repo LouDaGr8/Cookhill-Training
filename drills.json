@@ -10,35 +10,26 @@
 "awayBagCompatible": true,
 "space": "15m × 15m square",
 "duration": 15,
-"outcomes": [
-"warmup",
-"agility",
-"throwing",
-"catching_close"
-],
-"intensity": [
-"fun",
-"moderate",
-"high"
-],
+"outcomes": ["warmup", "agility", "throwing", "catching_close"],
+"intensity": ["fun", "moderate", "high"],
 "diagramType": "diamond",
 "diagramImage": "",
 "videoUrl": "",
 "kit": {
 "Cones": 4,
-"Cricket Balls": 2,
-"Sets of Stumps": 1
+"Training Balls": 2,
+"Sets of Pop-Up Stumps": 1
 },
 "setup": [
-"Place 4 cones in a diamond, 10–12m apart. Split players behind each cone (at least 2 at Cone A).",
-"Cone A throws flat and chest-high to Cone B → B to C → C to D → D back to A.",
-"Follow your throw: sprint to the back of the queue you threw to. Next player in line steps in to back up every throw."
+"Place 4 cones in a diamond shape, 10–12m apart. Split the squad evenly behind each cone (at least 2 players per cone).",
+"Player at Cone A throws flat and chest-high to Cone B → B throws to C → C to D → D back to A.",
+"Follow your throw: immediately jog or sprint to the back of the queue you just threw to, while the next person in line steps in behind the receiver to back up."
 ],
-"cues": "Low athletic base, hands out early, watch the ball into the palms, and never admire your throw—sprint and back up.",
+"cues": "Get down low before the ball arrives, show two big hands at chest height, and never stand still watching your throw—jog/sprint to the next cone.",
 "rules": {
-"fun": "Run a 60-second relay race to see how many clean circuits the group completes without a drop.",
-"moderate": "Focus on clean footwork, receiving side-on, and flat throws hitting chest height.",
-"high": "Introduce a second ball simultaneously from Cone C. Any drop resets the circuit count to zero."
+"fun": "60-second team relay: count how many full laps the ball makes without hitting the floor.",
+"moderate": "Focus on catching with both hands, turning side-on quickly, and throwing flat to the receiver's chest.",
+"high": "Add a second ball starting from Cone C at the same time. Any dropped catch resets the team score to zero."
 }
 },
 {
@@ -52,33 +43,26 @@
 "awayBagCompatible": true,
 "space": "20m × 15m strip",
 "duration": 20,
-"outcomes": [
-"ground_fielding",
-"throwing",
-"agility"
-],
-"intensity": [
-"moderate",
-"high"
-],
+"outcomes": ["ground_fielding", "throwing", "agility"],
+"intensity": ["moderate", "high"],
 "diagramType": "gates",
 "diagramImage": "",
 "videoUrl": "",
 "kit": {
 "Cones": 6,
-"Cricket Balls": 3,
-"Sets of Stumps": 1
+"Training Balls": 3,
+"Sets of Pop-Up Stumps": 1
 },
 "setup": [
-"Set a single target stump at the top and 3 pairs of cones (2m wide gates) staggered at 10m, 14m, and 18m.",
-"Feeder rolls or hits balls at varying paces through any of the 3 gates while fielder attacks from the baseline.",
-"Fielder executes a one-handed or two-handed pick-up on the move and fires at the single stump."
+"Set up one target stump at the top and 3 pairs of cones (2m wide gates) staggered at 10m, 14m, and 18m away.",
+"One feeder rolls or hits balls at steady pace through any of the 3 gates while a fielder charges in from the baseline.",
+"The fielder scoops the ball up cleanly on the move and throws at the target stump, then rotates to become the wicketkeeper behind the stump."
 ],
-"cues": "Decelerate into a low balanced stride just before the ball, stay side-on through release, and follow through toward the target.",
+"cues": "Slow your feet slightly with short steps just before reaching the ball, stay low through the pick-up, and point your front shoulder at the stumps.",
 "rules": {
-"fun": "Award 2 points for a direct hit and 1 point for hitting the keeper glove cleanly—first player to 10 wins.",
-"moderate": "Alternate between controlled two-handed pick-ups and aggressive one-handed pick-ups on the run.",
-"high": "Rapid-fire 6 balls per fielder with zero recovery pause; every missed stop adds a 10m shuttle."
+"fun": "2 points for hitting the stumps directly, 1 point for a clean throw into the keeper's gloves—first player to 10 points wins.",
+"moderate": "Start with safe two-handed pick-ups (long barrier if needed), then progress to one-handed pick-ups on the run.",
+"high": "Rapid-fire 5 balls per player with no rest between throws; each clean stop earns a point."
 }
 },
 {
@@ -92,73 +76,423 @@
 "awayBagCompatible": true,
 "space": "10m × 10m zone",
 "duration": 20,
-"outcomes": [
-"catching_close",
-"agility"
-],
-"intensity": [
-"fun",
-"moderate",
-"high"
-],
+"outcomes": ["catching_close", "agility"],
+"intensity": ["fun", "moderate", "high"],
 "diagramType": "katchet",
 "diagramImage": "",
 "videoUrl": "",
 "kit": {
 "Katchet Ramps": 1,
 "Cones": 4,
-"Cricket Balls": 3
+"Training Balls": 3
 },
 "setup": [
-"Place the Katchet ramp 4–5m in front of a line of 3–4 staggered catchers (1st slip through gully).",
-"Feeder throws firm overarm deliveries onto the ramp to create unpredictable edges and deflections.",
-"Catchers rotate one spot to the right after every 3 balls; feeder rotates every 2 overs."
+"Place the Katchet ramp 4–5m in front of a slightly curved line of 3–4 catchers (1st slip through to gully).",
+"One feeder throws firm overarm deliveries onto the ramp so the ball deflects unpredictably toward the catchers.",
+"After every 4 throws, catchers shuffle one position to the right; swap the feeder every 2 overs so everyone gets a turn."
 ],
-"cues": "Stay relaxed on the balls of your feet, head still, soft hands giving with the ball rather than stabbing at it.",
+"cues": "Stay balanced on the balls of your feet, keep your head completely still as the ball hits the ramp, and let soft hands absorb the ball.",
 "rules": {
-"fun": "Play 'Survivor': a clean catch earns a point; a drop moves you down to gully until you take a screamer.",
-"moderate": "Use a mix of standard leather balls and tennis balls to groove low knee-high and ankle-high takes.",
-"high": "Two feeders alternating rapid throws from 3.5m distance to test pure reaction speed under fatigue."
+"fun": "Play 'King of the Slips': a clean catch moves you up one spot toward 1st slip; a drop sends you to the end of the line.",
+"moderate": "Feeder varies pace gently so newer players build confidence before speeding up.",
+"high": "Two feeders alternate quick throws from 3.5m away to test sharp reactions under fatigue."
 }
 },
 {
-"code": "BAT-01",
-"name": "The 'Drop & Run' Singles Net",
-"category": "Batting",
+"code": "FLD-04",
+"name": "Long Barrier & Relay Throw",
+"category": "Fielding",
 "role": "main",
 "minPlayers": 6,
+"idealPlayers": 10,
+"maxPlayers": 16,
+"awayBagCompatible": true,
+"space": "30m × 15m strip",
+"duration": 20,
+"outcomes": ["ground_fielding", "throwing"],
+"intensity": ["fun", "moderate", "high"],
+"diagramType": "gates",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 6,
+"Training Balls": 3,
+"Sets of Pop-Up Stumps": 1
+},
+"setup": [
+"Place stumps at one end, a relay fielder halfway (15m), and a deep boundary fielder at 30m marked by 2 cones.",
+"Feeder rolls or hits balls firm toward the boundary cones. The deep fielder gets their body behind the ball using a long barrier.",
+"Deep fielder pops up and throws flat to the relay fielder's chest, who turns and hits the keeper over the stumps. Rotate positions every 3 balls."
+],
+"cues": "Get your body behind the line of the ball so nothing gets past to the boundary, then stand up balanced and throw to the relay player's chest.",
+"rules": {
+"fun": "Split into two teams racing to complete 8 clean boundary-to-stumps relays first.",
+"moderate": "Focus on zero fumbles on the pick-up and accurate chest-high relay throws rather than wild hard throws.",
+"high": "Add a 6-second shot clock from the moment the ball leaves the feeder's hand until the keeper breaks the bails."
+}
+},
+{
+"code": "FLD-05",
+"name": "High Ball Under Pressure",
+"category": "Fielding",
+"role": "main",
+"minPlayers": 5,
 "idealPlayers": 8,
 "maxPlayers": 12,
-"awayBagCompatible": false,
-"space": "1 Net Lane + 15m run zone",
-"duration": 25,
-"outcomes": [
-"batting_game_scenario",
-"batting_technique",
-"cardio"
+"awayBagCompatible": true,
+"space": "25m × 20m zone",
+"duration": 20,
+"outcomes": ["catching_deep", "throwing"],
+"intensity": ["fun", "moderate", "high"],
+"diagramType": "diamond",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Fielding Bats": 1,
+"Cones": 4,
+"Training Balls": 4,
+"Sets of Pop-Up Stumps": 1
+},
+"setup": [
+"Mark a 15m × 15m catching box with 4 cones and place stumps 20m away with a wicketkeeper.",
+"Using the fielding bat (or high underarm throws), the feeder launches high skied catches into the box.",
+"The nominated catcher shouts 'MINE!' loudly, takes the catch, and immediately throws over the stumps to the keeper."
 ],
-"intensity": [
-"moderate",
-"high"
+"cues": "Call 'MINE!' early and loud, sprint underneath the ball before it drops, keep eyes steady, and cushion the catch into your body.",
+"rules": {
+"fun": "Players start with 3 lives; a clean catch keeps your lives, a drop costs 1 life—last player standing wins.",
+"moderate": "Start with medium-height throws so all skill levels can judge flight before using the fielding bat for steeper skies.",
+"high": "Call the catcher's name only after the ball reaches its highest point, followed by an immediate throw at the stumps."
+}
+},
+{
+"code": "FLD-06",
+"name": "Baseball Mitt Quick-Hands Circle",
+"category": "Fielding",
+"role": "main",
+"minPlayers": 5,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": true,
+"space": "12m × 12m circle",
+"duration": 15,
+"outcomes": ["catching_close", "agility", "throwing"],
+"intensity": ["fun", "moderate", "high"],
+"diagramType": "diamond",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Baseball Mitts": 1,
+"Cones": 6,
+"Training Balls": 3
+},
+"setup": [
+"Arrange players in a circle 6m across using cones, with one player wearing the baseball mitt as the 'keeper' at the top.",
+"Players zip rapid underarm/flat catches around and across the circle, finishing with a fast throw into the baseball mitt.",
+"Rotate the baseball mitt clockwise every 60 seconds so everyone gets a turn taking fast throws."
 ],
-"diagramType": "net_singles",
+"cues": "Watch the ball right into the hands, stay light on your toes, and transfer the ball smoothly from glove/hands into your throwing hand.",
+"rules": {
+"fun": "Count total consecutive catches as a squad—try to beat your highest streak in 3 minutes.",
+"moderate": "Keep throws crisp at chest height; the player with the baseball mitt calls out who receives the next ball.",
+"high": "Two balls moving in opposite directions around the circle at once."
+}
+},
+{
+"code": "FLD-07",
+"name": "Inner-Ring Circle Pressure",
+"category": "Fielding",
+"role": "main",
+"minPlayers": 6,
+"idealPlayers": 10,
+"maxPlayers": 14,
+"awayBagCompatible": true,
+"space": "20m × 20m zone",
+"duration": 20,
+"outcomes": ["ground_fielding", "throwing", "agility"],
+"intensity": ["moderate", "high"],
+"diagramType": "gates",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 8,
+"Training Balls": 4,
+"Sets of Pop-Up Stumps": 1
+},
+"setup": [
+"Place stumps in the centre and set 4 cones in a 12m arc around them to mark inner-ring fielding positions (point, cover, mid-off, mid-on).",
+"Feeder stands behind the stumps with a fielding bat (or rolls balls) and hits grounders toward any of the 4 fielders.",
+"Fielders must attack the ball, stop a single, and throw back over the stumps. Rotate positions every 6 balls."
+],
+"cues": "Walk in as the feeder strikes the ball, stay low through the pick-up, and release quickly without taking extra steps.",
+"rules": {
+"fun": "Squad aims to save 15 out of 20 balls from crossing the cone line.",
+"moderate": "Emphasise clean stops and controlled throws over the top of the stumps rather than risky shies.",
+"high": "Any ball that gets past a fielder or misses the keeper's catch adds 5 star jumps for the ring."
+}
+},
+{
+"code": "FLD-08",
+"name": "360-Degree Reaction Catching",
+"category": "Fielding",
+"role": "main",
+"minPlayers": 4,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": true,
+"space": "12m × 12m square",
+"duration": 15,
+"outcomes": ["catching_close", "agility"],
+"intensity": ["fun", "moderate", "high"],
+"diagramType": "diamond",
 "diagramImage": "",
 "videoUrl": "",
 "kit": {
 "Cones": 4,
-"Cricket Balls": 6,
-"Sets of Stumps": 2
+"Training Balls": 4
 },
 "setup": [
-"Place 2 cones inside the net 4m in front of the batter to represent short cover and mid-wicket.",
-"Pair up batters (striker + non-striker). Batter must defend or nudge into gaps and call loud 'YES / NO / WAIT'.",
-"Both batters run a full 22-yard shuttle with bat slide on every ball tapped clear of the inner cones."
+"Place 1 catcher in the middle of a 6m cone box with 3 feeders spaced around the outside.",
+"The active catcher starts facing away or doing quick spot-sprints until a feeder shouts 'TURN!' and lobs/throws a catch.",
+"Catcher reacts, takes the catch, tosses it back, and resets for the next feeder. Swap the middle player after 6 catches."
 ],
-"cues": "Play with soft hands, drop the ball into space under your eyes, commit early with a loud call, and slide the bat across the crease.",
+"cues": "Find the ball with your eyes the instant you turn, keep your head level, and bring soft hands to the ball.",
 "rules": {
-"fun": "Pairs compete for maximum completed singles in an 18-ball innings; dot balls deduct 1 run.",
-"moderate": "Focus on working straight balls off the hips and opening the face late to third man.",
-"high": "Add a live close fielder at the cones—if they pick up cleanly before both batters cross, the batter is out."
+"fun": "Score 1 point per clean catch out of 6—see who tops the leaderboard.",
+"moderate": "Feeders give a clear 'TURN!' call just before releasing so the catcher has time to set their feet.",
+"high": "Feeders vary between high lobs, low half-volleys, and sharp chest-high throws with zero pause."
+}
+},
+{
+"code": "FLD-09",
+"name": "Boundary Slide & Relay Save",
+"category": "Fielding",
+"role": "main",
+"minPlayers": 6,
+"idealPlayers": 10,
+"maxPlayers": 14,
+"awayBagCompatible": false,
+"space": "35m × 20m strip",
+"duration": 20,
+"outcomes": ["ground_fielding", "throwing", "cardio"],
+"intensity": ["moderate", "high"],
+"diagramType": "gates",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 8,
+"Fielding Bats": 1,
+"Training Balls": 4,
+"Sets of Flexi Stumps": 1
+},
+"setup": [
+"Lay a line of 6 cones 30m from the feeder to act as the boundary rope, and set flexi stumps with a keeper at the feeder end.",
+"Pairs work together: Fielder A sprints along the rope to cut off a ball hit with the fielding bat, while Fielder B runs across to back up and take the relay.",
+"Fielder A stops the ball before the cones and flicks/throws to Fielder B, who fires flat to the keeper."
+],
+"cues": "Angle your sprint to cut the ball off before the rope, decelerate under control, and communicate loudly with your relay partner.",
+"rules": {
+"fun": "Pairs get 4 attempts: 2 points for saving a four and hitting the keeper on the full, 1 point for saving the boundary.",
+"moderate": "Focus on safe footwork near the boundary cones (sliding or controlled bend) and a crisp two-man relay.",
+"high": "Back-to-back chases with only 10 seconds recovery between balls to build late-innings fielding stamina."
+}
+},
+{
+"code": "FLD-10",
+"name": "Katchet Keeper & Slip Gauntlet",
+"category": "Fielding",
+"role": "main",
+"minPlayers": 4,
+"idealPlayers": 6,
+"maxPlayers": 10,
+"awayBagCompatible": true,
+"space": "10m × 8m zone",
+"duration": 15,
+"outcomes": ["catching_close", "agility"],
+"intensity": ["moderate", "high"],
+"diagramType": "katchet",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Katchet Ramps": 1,
+"Sets of Pop-Up Stumps": 1,
+"Cones": 4,
+"Training Balls": 3
+},
+"setup": [
+"Place pop-up stumps in front of a wicketkeeper (or catcher with baseball mitt), and angle the Katchet ramp 1m outside off-stump.",
+"Position 2 slip catchers to the right of the keeper. The feeder throws onto the ramp so balls either carry through to the keeper or deflect to the slips.",
+"Rotate keeper, 1st slip, 2nd slip, and feeder every 6 balls."
+],
+"cues": "Stay low until the ball passes the ramp, rise smoothly with the bounce, and keep fingers pointing down/up cleanly without snatching.",
+"rules": {
+"fun": "Slip cordon vs. Keeper: track who takes the most clean catches across 24 throws.",
+"moderate": "Feeder throws at comfortable medium pace so keepers and slips can groove footwork and glove/hand positioning.",
+"high": "Add a second feeder throwing straight balls past the stumps mixed with Katchet deflections."
+}
+},
+{
+"code": "FLD-11",
+"name": "Direct-Hit Stump Gauntlet",
+"category": "Fielding",
+"role": "main",
+"minPlayers": 6,
+"idealPlayers": 10,
+"maxPlayers": 14,
+"awayBagCompatible": true,
+"space": "20m × 15m zone",
+"duration": 20,
+"outcomes": ["throwing", "ground_fielding"],
+"intensity": ["fun", "moderate", "high"],
+"diagramType": "gates",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Sets of Pop-Up Stumps": 1,
+"Cones": 6,
+"Training Balls": 4
+},
+"setup": [
+"Place pop-up stumps in the centre and set 3 starting cones at different angles (straight, 45° off-side, and square) 12–15m away.",
+"Feeder rolls a ball out in front of the active fielder, who sprints in, picks up, and aims for a direct hit on the stumps.",
+"One player stands 5m behind the stumps to back up every throw. Rotate angles after each attempt."
+],
+"cues": "Keep your head steady and eyes locked on the base of the stumps, point your front elbow at the target, and follow through toward the wicket.",
+"rules": {
+"fun": "Knockout round: hit the stumps (or within a bat's width) to advance to the next round.",
+"moderate": "Use a controlled two-handed pick-up and balanced throw to build repeatable accuracy.",
+"high": "Attempt off-balance side-arm shies at a single stump from 10m under a 3-second countdown."
+}
+},
+{
+"code": "FLD-12",
+"name": "Triangle One-Touch Throw & Back-Up",
+"category": "Fielding",
+"role": "warmup",
+"minPlayers": 6,
+"idealPlayers": 9,
+"maxPlayers": 12,
+"awayBagCompatible": true,
+"space": "15m × 15m triangle",
+"duration": 15,
+"outcomes": ["warmup", "throwing", "catching_close"],
+"intensity": ["fun", "moderate", "high"],
+"diagramType": "diamond",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 3,
+"Training Balls": 2
+},
+"setup": [
+"Place 3 cones in a large triangle, 12m apart, with 2–3 players lined up behind each cone.",
+"Player A throws flat to Player B, who catches, pivots, and throws immediately to Player C, who throws back to A.",
+"After throwing, sprint to the cone to your right; the second player in each queue steps behind the receiver to back up."
+],
+"cues": "Catch with two hands, transfer the ball quickly near your chest, and always have a back-up player in position behind the receiver.",
+"rules": {
+"fun": "Race against the clock: how many clean triangles can the group complete in 90 seconds?",
+"moderate": "Call the receiver's name before throwing and focus on flat, accurate chest-high throws.",
+"high": "Reverse direction on the captain's whistle without letting the ball touch the ground."
+}
+},
+{
+"code": "FLD-13",
+"name": "Skier & Flat Catch Combo",
+"category": "Fielding",
+"role": "main",
+"minPlayers": 6,
+"idealPlayers": 10,
+"maxPlayers": 14,
+"awayBagCompatible": true,
+"space": "25m × 15m strip",
+"duration": 20,
+"outcomes": ["catching_deep", "catching_close", "agility"],
+"intensity": ["moderate", "high"],
+"diagramType": "gates",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 6,
+"Training Balls": 4,
+"Fielding Bats": 1
+},
+"setup": [
+"Set a start cone, a mid cone at 8m, and a deep cone at 20m. Feeder stands at the front with a ball and fielding bat.",
+"Fielder starts at the 20m cone, sprints in to take a flat catch at the 8m cone, tosses it back, then backpedals/turns to take a high skier over the shoulder.",
+"Rotate to the back of the queue after completing both catches."
+],
+"cues": "Set your feet still for the flat catch, then turn and sprint rather than running backwards blindly when chasing the high ball.",
+"rules": {
+"fun": "Score 1 point for the flat catch and 2 points for the high skier—first player to 9 points wins.",
+"moderate": "Feeder lobs the second ball comfortably so less experienced players can practice turning and tracking the flight.",
+"high": "Increase pace on the flat catch and hit the skier higher and wider to test recovery speed."
+}
+},
+{
+"code": "FLD-14",
+"name": "Over-The-Shoulder Boundary Chase",
+"category": "Fielding",
+"role": "main",
+"minPlayers": 4,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": true,
+"space": "25m × 15m strip",
+"duration": 15,
+"outcomes": ["catching_deep", "agility", "cardio"],
+"intensity": ["moderate", "high"],
+"diagramType": "gates",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 4,
+"Training Balls": 4
+},
+"setup": [
+"Place 2 starting cones 5m apart and 2 target cones 20m behind the fielder.",
+"Fielder starts facing the feeder; feeder lobs a high ball over the fielder's left or right shoulder.",
+"Fielder turns their hips immediately, sprints back, tracks the ball over their shoulder, and takes the catch."
+],
+"cues": "Turn and run hard first, keep your head steady while glancing over your shoulder, and reach out with soft hands at the last moment.",
+"rules": {
+"fun": "Players call 'Left' or 'Right' before their turn to challenge their weaker side.",
+"moderate": "Start with shorter 12m lobs to build confidence tracking the ball while running away from the feeder.",
+"high": "Feeder gives no directional warning and launches the ball high toward the 20m boundary cones."
+}
+},
+{
+"code": "FLD-15",
+"name": "Pressure Run-Out Relay",
+"category": "Fielding",
+"role": "main",
+"minPlayers": 6,
+"idealPlayers": 10,
+"maxPlayers": 16,
+"awayBagCompatible": true,
+"space": "22m × 15m zone",
+"duration": 20,
+"outcomes": ["throwing", "ground_fielding", "catching_close"],
+"intensity": ["fun", "moderate", "high"],
+"diagramType": "net_singles",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Sets of Pop-Up Stumps": 1,
+"Baseball Mitts": 1,
+"Cones": 6,
+"Training Balls": 3
+},
+"setup": [
+"Set up pop-up stumps with a keeper wearing the baseball mitt, and place 3 fielding cones 12–18m away in a semi-circle.",
+"Feeder rolls balls to each cone in turn; fielders attack, pick up, and fire a flat throw into the keeper's baseball mitt to break the bails.",
+"Swap the keeper every 6 throws so everyone practices both throwing under pressure and taking fast throws at the stumps."
+],
+"cues": "Throw to the top of the stumps on the full or one clean bounce—never fire wild high throws over the keeper's head.",
+"rules": {
+"fun": "Team target: execute 10 clean catches-and-stump-breaks in a row as a squad.",
+"moderate": "Focus on balanced footwork before throwing and clean glove work behind the stumps.",
+"high": "Add a batter running between cones 15m apart—fielders must complete the run-out before the runner crosses."
 }
 },
 {
@@ -172,33 +506,356 @@
 "awayBagCompatible": false,
 "space": "1 Net Lane",
 "duration": 25,
-"outcomes": [
-"bowling_technique",
-"bowling_game_scenario"
-],
-"intensity": [
-"moderate",
-"high"
-],
+"outcomes": ["bowling_technique", "bowling_game_scenario"],
+"intensity": ["moderate", "high"],
 "diagramType": "death_box",
 "diagramImage": "",
 "videoUrl": "",
 "kit": {
 "Cones": 4,
-"Target Mats": 1,
-"Cricket Balls": 6,
-"Sets of Stumps": 1
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 1
 },
 "setup": [
-"Lay a target mat or 2 flat cones on the popping crease at the base of off-stump and 1m outside off (wide yorker channel).",
-"Bowlers work in pairs bowling 3-ball death overs while batters look to score off every delivery.",
-"Track hit-rate on the target zone across 4 overs per bowler."
+"Place 2 flat cones on the popping crease at the base of off-stump and 2 cones 1m outside off-stump to mark the wide yorker channel.",
+"Bowlers work in pairs bowling 3-ball bursts while batters try to score off every ball.",
+"Count how many deliveries land inside either target box across 4 overs per bowler."
 ],
-"cues": "Commit 100% to the seam/slower-ball grip at the top of the mark, keep head tall through the crease, and aim through the base of the target.",
+"cues": "Commit 100% to your seam or slower-ball grip at the top of your run-up, stay tall at the crease, and aim right at the base of the cones.",
 "rules": {
-"fun": "2 points for hitting the target zone, 3 points for bowling the batter; highest score after 12 balls wins.",
-"moderate": "Bowl 4 wide yorkers followed by 2 straight blockhole yorkers to groove release consistency.",
-"high": "Simulate final over defending 10 runs—a full toss or wide costs 4 penalty runs immediately."
+"fun": "2 points for landing in the box, 3 points for hitting the stumps; highest score after 12 balls wins.",
+"moderate": "Bowl 4 wide yorkers followed by 2 straight blockhole yorkers to groove repeatable release points.",
+"high": "Simulate defending 10 runs in the final over—any full toss or wide costs 4 penalty runs immediately."
+}
+},
+{
+"code": "BWL-02",
+"name": "Top-of-Off Channel Corridor",
+"category": "Bowling",
+"role": "main",
+"minPlayers": 4,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": false,
+"space": "1 Net Lane",
+"duration": 20,
+"outcomes": ["bowling_technique"],
+"intensity": ["moderate", "high"],
+"diagramType": "death_box",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 4,
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 1
+},
+"setup": [
+"Set 4 cones in a 2m × 0.8m rectangle on a good length (4–6m in front of the batter) covering off-stump and fourth-stump.",
+"Bowlers bowl 6-ball overs aiming to pitch every delivery inside the cone corridor and hit the top of off-stump.",
+"Batters play orthodox defensive or leaving shots so bowlers get instant visual feedback on line and length."
+],
+"cues": "Run up in a straight line toward the target, keep your front arm pulling straight down, and snap your wrist behind the seam.",
+"rules": {
+"fun": "Score 1 point for pitching in the box and 2 points if the ball beats the outside edge or hits the stumps.",
+"moderate": "Bowl 4 balls on a good length, then 2 slightly fuller balls to test the batter's front-foot defence.",
+"high": "Two consecutive balls outside the corridor resets your over score to zero."
+}
+},
+{
+"code": "BWL-03",
+"name": "Spin Flight & Drift Box",
+"category": "Bowling",
+"role": "main",
+"minPlayers": 4,
+"idealPlayers": 6,
+"maxPlayers": 10,
+"awayBagCompatible": false,
+"space": "1 Net Lane",
+"duration": 20,
+"outcomes": ["bowling_technique", "bowling_game_scenario"],
+"intensity": ["moderate", "high"],
+"diagramType": "death_box",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 4,
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 1
+},
+"setup": [
+"Place 4 cones in a 1.5m square on a spin length (3–4.5m from the stumps), slightly outside off-stump for right-handers.",
+"Spinners bowl 6-ball overs focusing on giving the ball air (loop) so it drops into the box and turns past the bat.",
+"Alternate between stock off-breaks/leg-breaks and an arm-ball or slider every 3 deliveries."
+],
+"cues": "Spin the ball hard with your fingers/wrist rather than pushing it flat, get your front shoulder up high, and pivot through the crease.",
+"rules": {
+"fun": "1 point for pitching in the box, 3 points if the batter is beaten in flight or edges/misses.",
+"moderate": "Focus on consistent land-zone control and subtle changes of pace without losing spin.",
+"high": "Batter is allowed to use their feet and loft down the ground—bowler must adjust length to beat the charge."
+}
+},
+{
+"code": "BWL-04",
+"name": "Powerplay Swing & Two-Way Shape",
+"category": "Bowling",
+"role": "main",
+"minPlayers": 4,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": false,
+"space": "1 Net Lane",
+"duration": 20,
+"outcomes": ["bowling_technique", "bowling_game_scenario"],
+"intensity": ["moderate", "high"],
+"diagramType": "death_box",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 4,
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 1
+},
+"setup": [
+"Place 2 cones at a full driving length (3m from stumps) on middle-and-off to encourage bowlers to pitch the ball up for swing.",
+"Bowlers bowl 6-ball powerplay overs aiming to swing the ball into or away from the front pad.",
+"Slip/keeper (or cones) mark the catching zone behind the wicket."
+],
+"cues": "Keep the shiny side clean, hold the seam upright toward first slip or fine leg, and pitch full enough to draw the batter onto the front foot.",
+"rules": {
+"fun": "2 points for hitting the pads/stumps in front of the cones, 2 points for an edge into the slip zone.",
+"moderate": "Bowl 3 outswingers followed by 3 inswingers (or straight seamers) to build control with the new ball.",
+"high": "Batters play aggressive powerplay shots—bowlers must protect a virtual 2-fielder boundary limit."
+}
+},
+{
+"code": "BWL-05",
+"name": "Change-of-Pace & Slower-Ball Control",
+"category": "Bowling",
+"role": "main",
+"minPlayers": 4,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": false,
+"space": "1 Net Lane",
+"duration": 20,
+"outcomes": ["bowling_technique", "bowling_game_scenario"],
+"intensity": ["moderate", "high"],
+"diagramType": "death_box",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 4,
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 1
+},
+"setup": [
+"Place 4 cones in a 2m square on a back-of-a-length zone (6–7m from the batter).",
+"Bowlers bowl 3-ball sequences: Ball 1 stock pace, Ball 2 off-cutter/back-of-the-hand slower ball into the cones, Ball 3 yorker.",
+"Batter tries to read the change of pace without knowing which ball is coming."
+],
+"cues": "Keep your run-up speed and arm speed identical on the slower ball—let your fingers/grip take the pace off rather than slowing your arm.",
+"rules": {
+"fun": "Bowler scores 2 points every time the batter plays early or mistimes a slower delivery.",
+"moderate": "Practice your preferred slower-ball grip into the cone box with no batter first, then add live batters.",
+"high": "Bowl 6-ball middle-over spell where at least 2 slower balls must land in the box without bowling a full toss."
+}
+},
+{
+"code": "BWL-06",
+"name": "Two-Balls-Per-Over Scenario",
+"category": "Bowling",
+"role": "scenario",
+"minPlayers": 4,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": false,
+"space": "1 Net Lane",
+"duration": 25,
+"outcomes": ["bowling_game_scenario", "batting_game_scenario"],
+"intensity": ["moderate", "high"],
+"diagramType": "net_singles",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 4,
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 1
+},
+"setup": [
+"Pair bowlers together: Bowler A bowls 2 balls, then Bowler B immediately bowls 2 balls, alternating for a 12-ball blitz.",
+"Before each 2-ball pair, the bowlers state their exact field setting (e.g., '5-4 off-side ring, deep point and deep mid-wicket').",
+"Batters score runs normally; any shot hit straight to an imaginary protected fielder is a dot ball."
+],
+"cues": "Bowl strictly to the field you just set—if your boundary protection is on the leg side, do not drift wide outside off-stump.",
+"rules": {
+"fun": "Bowler pair vs. Batter pair: bowlers start with 12 runs and defend them across the 12 balls.",
+"moderate": "Captains help newer bowlers set a simple, realistic Saturday-league field before they run in.",
+"high": "Conceding a boundary forces the bowler to bowl an extra free-hit delivery immediately."
+}
+},
+{
+"code": "BWL-07",
+"name": "Middle-Overs Dot-Ball Squeeze",
+"category": "Bowling",
+"role": "scenario",
+"minPlayers": 4,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": false,
+"space": "1 Net Lane",
+"duration": 20,
+"outcomes": ["bowling_game_scenario", "bowling_technique"],
+"intensity": ["moderate", "high"],
+"diagramType": "net_singles",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 4,
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 1
+},
+"setup": [
+"Place 2 cones 4m in front of the batter to create a narrow 'singles gap' between cover and mid-wicket.",
+"Bowlers bowl 6-ball overs aiming to build 4+ dot balls per over by attacking the stumps and cramping the batter for room.",
+"Any ball nudged cleanly through the cones counts as 1 run; a clean block or play-and-miss is a dot ball."
+],
+"cues": "Attack the stumps relentlessly, vary your crease position (wide on the crease vs. close to the stumps), and back up every ball.",
+"rules": {
+"fun": "Bowlers earn 1 point per dot ball and 3 points per wicket—first bowler to 12 points wins.",
+"moderate": "Focus on hitting the top of middle-and-off and eliminating leg-side freebies.",
+"high": "If the batter takes a single on Ball 1, the bowler must bowl the next ball from around the wicket (or switch crease angle)."
+}
+},
+{
+"code": "BWL-08",
+"name": "Left-Hand / Right-Hand Switch Over",
+"category": "Bowling",
+"role": "scenario",
+"minPlayers": 5,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": false,
+"space": "1 Net Lane",
+"duration": 20,
+"outcomes": ["bowling_game_scenario", "bowling_technique"],
+"intensity": ["moderate", "high"],
+"diagramType": "death_box",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 4,
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 1
+},
+"setup": [
+"Pair a right-handed batter with a left-handed batter (or have one batter switch stance every time a single is scored).",
+"Set 2 cones outside right-hand off-stump and 2 cones outside left-hand off-stump.",
+"Bowlers bowl 6-ball overs and must adjust their line immediately whenever the strike rotates."
+],
+"cues": "Take a second at the top of your mark to reset your target line—never bowl a right-hander's line onto a left-hander's pads.",
+"rules": {
+"fun": "1 point for hitting the correct channel cone on the first ball after a batter switch.",
+"moderate": "Practice both over-the-wicket and around-the-wicket angles to find your most comfortable plan to left-handers.",
+"high": "Any ball strayed onto the leg-side hip costs 2 penalty runs."
+}
+},
+{
+"code": "BWL-09",
+"name": "Short-Ball & Bouncer-Limit Control",
+"category": "Bowling",
+"role": "main",
+"minPlayers": 4,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": false,
+"space": "1 Net Lane",
+"duration": 20,
+"outcomes": ["bowling_technique", "bowling_game_scenario"],
+"intensity": ["moderate", "high"],
+"diagramType": "death_box",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 4,
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 1
+},
+"setup": [
+"Place 2 cones halfway down the pitch (9–10m from the batter) to mark the short-ball bang-in zone, and 2 cones on a full yorker length.",
+"Bowlers bowl 6-ball overs using a maximum of 1 chest/shoulder-high bouncer per over, followed immediately by a full delivery.",
+"Batters practice swaying, ducking, or controlled pulls while bowlers test the batter's footwork."
+],
+"cues": "Bend your back and hit the pitch hard at the mid-pitch cones, then pitch the next ball full to catch the batter stuck on the back foot.",
+"rules": {
+"fun": "Score 2 points for forcing a duck/sway and 2 points if the following full ball beats the bat.",
+"moderate": "Use softer training balls for less experienced players so both bowlers and batters practice safely with confidence.",
+"high": "Over-head wides deduct 2 points; reward sharp 1-2 combinations (short ball followed by full yorker)."
+}
+},
+{
+"code": "BWL-10",
+"name": "Super-Over Final 6 Balls",
+"category": "Bowling",
+"role": "scenario",
+"minPlayers": 5,
+"idealPlayers": 8,
+"maxPlayers": 14,
+"awayBagCompatible": false,
+"space": "1 Net Lane",
+"duration": 25,
+"outcomes": ["bowling_game_scenario", "batting_game_scenario"],
+"intensity": ["fun", "high"],
+"diagramType": "net_singles",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 6,
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 1
+},
+"setup": [
+"Set up a high-pressure 1-over shootout: Batting pair needs 11 runs off 6 balls to win.",
+"Bowler gets 6 deliveries with 2 wickets in hand for the batting pair. Non-striker must back up and run hard between crease cones.",
+"Rotate in a fresh bowler and batting pair after every 6-ball Super Over."
+],
+"cues": "Take a deep breath before each ball, stick to your best delivery under pressure, and field your own bowling aggressively.",
+"rules": {
+"fun": "Tournament bracket: winning pairs stay on to defend their crown against the next challengers.",
+"moderate": "Allow bowlers 2 warm-up sighters before starting their 6-ball Super Over.",
+"high": "No warm-up balls—walk straight in cold and execute your 6-ball death plan."
+}
+},
+{
+"code": "BAT-01",
+"name": "The 'Drop & Run' Singles Net",
+"category": "Batting",
+"role": "main",
+"minPlayers": 6,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": false,
+"space": "1 Net Lane + 15m run zone",
+"duration": 25,
+"outcomes": ["batting_game_scenario", "batting_technique", "cardio"],
+"intensity": ["moderate", "high"],
+"diagramType": "net_singles",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 4,
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 2
+},
+"setup": [
+"Place 2 cones inside the net 4m in front of the batter to represent short cover and mid-wicket.",
+"Pair up batters (striker + non-striker). Batter defends or nudges into gaps and calls loud 'YES / NO / WAIT'.",
+"Both batters run a full 22-yard shuttle with a bat slide on every ball tapped clear of the inner cones."
+],
+"cues": "Play with soft hands, drop the ball into space right under your eyes, call early and loudly, and slide your bat across the crease.",
+"rules": {
+"fun": "Pairs compete for maximum completed singles in an 18-ball innings; dot balls deduct 1 run.",
+"moderate": "Focus on working straight balls off the hips and opening the bat face late toward third man.",
+"high": "Add a live close fielder at the cones—if they pick up cleanly before both batters cross, the batter is out."
 }
 },
 {
@@ -212,32 +869,458 @@
 "awayBagCompatible": false,
 "space": "1 Net Lane / Open Square",
 "duration": 25,
-"outcomes": [
-"batting_game_scenario",
-"catching_deep"
-],
-"intensity": [
-"fun",
-"high"
-],
+"outcomes": ["batting_game_scenario", "catching_deep"],
+"intensity": ["fun", "high"],
 "diagramType": "power_net",
 "diagramImage": "",
 "videoUrl": "",
 "kit": {
 "Cones": 4,
-"Cricket Balls": 6,
-"Sets of Stumps": 1
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 1
 },
 "setup": [
-"Set two 3m wide 'boundary gates' at deep mid-wicket and long-off (or mark target zones on the net side/back curtains).",
-"Bowlers or throwdown feeders deliver a mix of length and slot balls for 12-ball powerplay blocks.",
-"Batters must alternate between boundary swings and quick singles to keep the strike ticking."
+"Set two 3m wide 'boundary gates' with cones at deep mid-wicket and long-off (or mark target zones on the net side/back curtains).",
+"Bowlers or throwdown feeders deliver a mix of length and half-volley slot balls for 12-ball powerplay blocks.",
+"Batters alternate between controlled boundary swings and quick singles to keep the strike moving."
 ],
-"cues": "Hold a stable, balanced base, clear the front hip, swing through the line of the ball, and keep head level rather than falling away.",
+"cues": "Hold a strong, balanced base, clear your front hip, swing cleanly through the line of the ball, and keep your head still.",
 "rules": {
 "fun": "Team knockout: batters pair up for 2-over bursts; highest combined team total wins.",
-"moderate": "Underarm/sidearm throwdowns first to groove swing path before facing live seam and spin.",
-"high": "Every dot ball eliminates a life (3 lives per batter); forces smart boundary options under pressure."
+"moderate": "Start with 6 underarm/sidearm throwdowns to groove swing path before facing live bowlers.",
+"high": "Every dot ball eliminates 1 life (3 lives per batter) to force smart scoring options under pressure."
+}
+},
+{
+"code": "BAT-03",
+"name": "BOLA Machine Groove & Footwork",
+"category": "Batting",
+"role": "main",
+"minPlayers": 4,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": false,
+"space": "1 Batting Net",
+"duration": 25,
+"outcomes": ["batting_technique"],
+"intensity": ["moderate", "high"],
+"diagramType": "net_singles",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"BOLA Machine": 1,
+"Batting Nets": 1,
+"Training Balls": 10,
+"Sets of Spring Back Stumps": 1,
+"Cones": 2
+},
+"setup": [
+"Set up the BOLA machine at the bowler's end of the batting net on a steady medium pace (55–65 mph) on off-stump.",
+"Batters face 10-ball blocks focusing purely on crisp front-foot drives and back-foot punches, keeping the ball along the carpet.",
+"One player feeds the BOLA machine while 2 others collect balls safely outside the net cage. Rotate after every 10 balls."
+],
+"cues": "Get your front foot right to the pitch of the ball, keep your top hand in control so drives stay on the ground, and hold your shape.",
+"rules": {
+"fun": "10-ball streak: count how many consecutive balls you hit cleanly along the ground without lifting it in the air.",
+"moderate": "Adjust BOLA speed to suit each batter's comfort level so everyone gets quality rhythm.",
+"high": "Increase BOLA pace or add slight swing/seam variation every 3 balls to test late decision-making."
+}
+},
+{
+"code": "BAT-04",
+"name": "Underarm Drop-Feed V-Drive Drill",
+"category": "Batting",
+"role": "main",
+"minPlayers": 4,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": true,
+"space": "15m × 10m zone or 1 Net",
+"duration": 15,
+"outcomes": ["batting_technique"],
+"intensity": ["fun", "moderate"],
+"diagramType": "power_net",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 6,
+"Training Balls": 6,
+"Sets of Pop-Up Stumps": 1
+},
+"setup": [
+"Place 4 cones in a 'V' shape (straight mid-off to straight mid-on) 12m in front of the batter.",
+"Feeder kneels or stands 4m in front of the batter and lobs gentle underarm half-volleys.",
+"Batter steps forward cleanly and drives along the ground through the cone gates. Swap feeder and batter every 12 balls."
+],
+"cues": "Lead with your head and front shoulder toward the ball, keep your bat face straight, and finish with high elbows.",
+"rules": {
+"fun": "Score 2 points for threading the ball cleanly through the 'V' cones without knocking a cone over.",
+"moderate": "Ideal warm-up batting drill for all abilities—focus on balance and watching the ball onto the middle of the bat.",
+"high": "Feeder tosses balls slightly wider or shorter without warning so the batter must adjust footwork late."
+}
+},
+{
+"code": "BAT-05",
+"name": "Against Spin: Use Your Feet & Sweep",
+"category": "Batting",
+"role": "main",
+"minPlayers": 4,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": false,
+"space": "1 Batting Net",
+"duration": 20,
+"outcomes": ["batting_technique", "batting_game_scenario"],
+"intensity": ["moderate", "high"],
+"diagramType": "net_singles",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Batting Nets": 1,
+"Cones": 4,
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 1
+},
+"setup": [
+"Place 2 cones 2m down the pitch to mark the advancing zone, and 2 cones on the leg-side square line for sweep shots.",
+"Spinners (or slow underarm feeders) bowl 12-ball blocks to each batter.",
+"Batters alternate between advancing down the pitch to drive/work singles and getting low to sweep/lap balls outside off or leg."
+],
+"cues": "Decide early whether to come down the pitch or stay deep, get your head right over your front knee on the sweep, and roll your wrists.",
+"rules": {
+"fun": "2 points for a clean single down the ground, 2 points for a controlled sweep along the floor.",
+"moderate": "Practice advancing and sweeping against gentle spin/throwdowns before facing faster flighted spin.",
+"high": "Any ball hit in the air inside the net counts as caught—forces total control along the ground."
+}
+},
+{
+"code": "BAT-06",
+"name": "360-Degree Gap Manipulation",
+"category": "Batting",
+"role": "main",
+"minPlayers": 4,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": false,
+"space": "1 Batting Net",
+"duration": 20,
+"outcomes": ["batting_technique", "batting_game_scenario"],
+"intensity": ["moderate", "high"],
+"diagramType": "power_net",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Batting Nets": 1,
+"Cones": 6,
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 1
+},
+"setup": [
+"Place 3 pairs of cones inside the net to represent 3 target gaps: Point/Third Man, Straight Mid-Off, and Square Leg/Mid-Wicket.",
+"Before each ball is bowled, the feeder or partner calls out one of the 3 gaps ('POINT!', 'STRAIGHT!', or 'SQUARE!').",
+"The batter must adapt their shot selection to pierce that exact gap regardless of the delivery."
+],
+"cues": "Let the ball come under your eyes so you can open or close the bat face late rather than pre-meditating a big swing.",
+"rules": {
+"fun": "Score 2 points every time you hit through the called cone gate; highest score in 12 balls wins.",
+"moderate": "Call the gap before the bowler starts their run-up so the batter has time to plan their footwork.",
+"high": "Call the gap just as the bowler releases the ball to test sharp late hands and wrists."
+}
+},
+{
+"code": "BAT-07",
+"name": "Back-Foot Punch & Pull Control",
+"category": "Batting",
+"role": "main",
+"minPlayers": 4,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": false,
+"space": "1 Batting Net",
+"duration": 20,
+"outcomes": ["batting_technique"],
+"intensity": ["moderate", "high"],
+"diagramType": "net_singles",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Batting Nets": 1,
+"Cones": 4,
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 1
+},
+"setup": [
+"Place 2 cones halfway down the pitch (8–9m from the batter) as a target zone for bowlers/throwdown feeders.",
+"Bowlers or sidearm feeders deliver back-of-a-length balls between waist and chest height.",
+"Batters step back and across into the line, punching straight/cover or rolling wrists on controlled pull shots along the ground."
+],
+"cues": "Move your back foot back and across toward off-stump, keep your head over your back knee, and keep your top hand firm to keep the ball down.",
+"rules": {
+"fun": "Score 1 point for every controlled back-foot shot hit below waist height into the net side curtains.",
+"moderate": "Use softer training balls so batters of all levels can practice back-foot weight transfer without fear.",
+"high": "Mix full yorkers in every 4th ball so batters cannot camp permanently on the back foot."
+}
+},
+{
+"code": "BAT-08",
+"name": "The 'Survival First 10 Balls' Challenge",
+"category": "Batting",
+"role": "scenario",
+"minPlayers": 4,
+"idealPlayers": 8,
+"maxPlayers": 12,
+"awayBagCompatible": false,
+"space": "1 Batting Net",
+"duration": 20,
+"outcomes": ["batting_technique", "batting_game_scenario"],
+"intensity": ["moderate", "high"],
+"diagramType": "net_singles",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Batting Nets": 1,
+"Cones": 2,
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 1
+},
+"setup": [
+"Simulate walking in at 20-for-2 with the new ball moving around. Each batter gets a 10-ball test innings.",
+"Batters must leave well outside off-stump, defend straight balls cleanly under their eyes, and punish only genuine bad balls.",
+"Any edge, bowled, LBW, or false shot in the air ends the 10-ball survival test."
+],
+"cues": "Watch the ball right out of the bowler's hand, play late with soft hands, and know exactly where your off-stump is when leaving.",
+"rules": {
+"fun": "Everyone who survives all 10 balls joins the 'Top Order Club' for a bonus 6-ball free-hit over.",
+"moderate": "Reward disciplined leaves outside off-stump with +1 bonus run to build patience.",
+"high": "Bowlers bowl with a new ball from 19 yards (1 yard shorter) to simulate sharp opening pace."
+}
+},
+{
+"code": "BAT-09",
+"name": "Death-Over Boundary & Two's Drill",
+"category": "Batting",
+"role": "scenario",
+"minPlayers": 6,
+"idealPlayers": 10,
+"maxPlayers": 14,
+"awayBagCompatible": false,
+"space": "1 Batting Net + 20m run strip",
+"duration": 25,
+"outcomes": ["batting_game_scenario", "cardio"],
+"intensity": ["moderate", "high"],
+"diagramType": "power_net",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Batting Nets": 1,
+"Cones": 6,
+"Training Balls": 6,
+"Sets of Spring Back Stumps": 2
+},
+"setup": [
+"Set a full 22-yard running strip beside or inside the net with spring-back stumps at both ends.",
+"Batting pairs face a 12-ball death-overs block against yorkers and slower balls.",
+"Every shot hit into the deep net zones requires running an immediate hard two (44 yards) with a bat slide and sharp turn."
+],
+"cues": "Expect a two on every hit into the deep, turn low on your toes with your bat in your hand, and communicate early with your partner.",
+"rules": {
+"fun": "Pairs compete to post the highest 2-over total; failing to slide the bat cancels the second run.",
+"moderate": "Focus on turning ones into twos through sharp calling and clean turns rather than swinging wildly.",
+"high": "Target is 24 runs off 12 balls—failing the chase costs the pair a 20m shuttle sprint."
+}
+},
+{
+"code": "BAT-10",
+"name": "Two-Net Dual-Focus Rotation",
+"category": "Batting",
+"role": "main",
+"minPlayers": 8,
+"idealPlayers": 14,
+"maxPlayers": 20,
+"awayBagCompatible": false,
+"space": "2 Batting Nets",
+"duration": 25,
+"outcomes": ["batting_technique", "batting_game_scenario", "bowling_technique"],
+"intensity": ["moderate", "high"],
+"diagramType": "net_singles",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Batting Nets": 2,
+"BOLA Machine": 1,
+"Training Balls": 10,
+"Sets of Spring Back Stumps": 2,
+"Cones": 4
+},
+"setup": [
+"Split the squad across both batting nets: Net 1 runs the BOLA machine for high-rep technical batting, while Net 2 runs live bowlers vs. batters.",
+"Batters face 12 balls in Net 1 (technique focus) and immediately rotate into Net 2 for 12 balls of live match scenario batting.",
+"Swap groups halfway through the block so every player gets both machine reps and live bowling."
+],
+"cues": "Carry the exact footwork and balance you just grooved on the BOLA machine straight into your live net innings.",
+"rules": {
+"fun": "Pairs track their combined score in Net 2 after warming up their eye in Net 1.",
+"moderate": "Keep rotation brisk—next batter padded up and ready before the previous batter finishes their 12th ball.",
+"high": "Net 2 operates on 'one life only'—getting out ends your turn early and brings the next batter straight in."
+}
+},
+{
+"code": "FLD-16",
+"name": "Dynamic Cricket Pulse-Raiser & Mobility",
+"category": "Fielding",
+"role": "warmup",
+"minPlayers": 4,
+"idealPlayers": 12,
+"maxPlayers": 25,
+"awayBagCompatible": true,
+"space": "20m × 15m strip",
+"duration": 15,
+"outcomes": ["warmup", "agility", "cardio"],
+"intensity": ["fun", "moderate", "high"],
+"diagramType": "gates",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 8
+},
+"setup": [
+"Set 2 parallel lines of 4 cones 15m apart. Line the whole squad up along the baseline.",
+"Run 4 progressive lengths out and back: (1) Easy jog + arm circles, (2) Side-shuffles & carioca cross-steps, (3) High knees & heel flicks, (4) Open-the-gate / close-the-gate hip openers.",
+"Finish with 3 progressive build-up sprints (60%, 80%, 95% effort) and gentle shoulder/hamstring swings."
+],
+"cues": "Start at 50% pace and build gradually—warm up shoulders, groins, and hamstrings properly before any explosive throwing or diving.",
+"rules": {
+"fun": "Finish with a 15m 'reaction start' race on the captain's clap.",
+"moderate": "Keep everyone moving together in waves of 4–5 across the cones with zero standing around.",
+"high": "Add quick drop-to-chest 'pop-ups' at the halfway cones before sprinting through the finish."
+}
+},
+{
+"code": "FLD-17",
+"name": "Agility Ladder & Cone Mirror Drill",
+"category": "Fielding",
+"role": "warmup",
+"minPlayers": 4,
+"idealPlayers": 10,
+"maxPlayers": 16,
+"awayBagCompatible": true,
+"space": "15m × 10m zone",
+"duration": 15,
+"outcomes": ["warmup", "agility", "cardio"],
+"intensity": ["fun", "moderate", "high"],
+"diagramType": "diamond",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 10,
+"Training Balls": 2
+},
+"setup": [
+"Lay 6 cones in a straight slalom line (1.5m apart) and place 2 wider finish cones 5m beyond.",
+"Players weave fast through the slalom cones using quick lateral steps, then sprint out to take a gentle roll/catch at the finish cone.",
+"Pair up players to mirror each other's footwork side-by-side through the cones."
+],
+"cues": "Stay low in an athletic fielding crouch, pump your arms, and keep your weight on the balls of your feet as you change direction.",
+"rules": {
+"fun": "Partner mirror race: first player through the cones who takes a clean catch wins the round.",
+"moderate": "Focus on sharp, balanced footwork around every cone rather than rushing and slipping.",
+"high": "Add a ball toss at the exit cone so players must complete a pick-up and throw immediately after the agility weave."
+}
+},
+{
+"code": "FLD-18",
+"name": "22-Yard Cricket Shuttle & Bat-Slide Relay",
+"category": "Fielding",
+"role": "warmup",
+"minPlayers": 6,
+"idealPlayers": 12,
+"maxPlayers": 20,
+"awayBagCompatible": true,
+"space": "22m × 12m strip",
+"duration": 15,
+"outcomes": ["warmup", "cardio", "agility"],
+"intensity": ["fun", "moderate", "high"],
+"diagramType": "net_singles",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 6,
+"Fielding Bats": 2
+},
+"setup": [
+"Place 2 crease lines of cones 22 yards (20m) apart and split the squad into 2 equal relay teams.",
+"First runner in each team holds a fielding bat, sprints 22 yards, slides the bat across the far cone line, turns low, and sprints back to hand over.",
+"Complete 3 full relays per player with 30 seconds rest between sets."
+],
+"cues": "Keep the bat in two hands until the last stride, slide it flat across the crease line, and push off low on your outside foot for the turn.",
+"rules": {
+"fun": "Team relay race: first team to complete 2 full circuits (running twos) wins.",
+"moderate": "Emphasise clean, legal bat slides across the line and sharp low turns.",
+"high": "Run continuous 'threes' (66 yards) per runner to build match-winning late-innings running endurance."
+}
+},
+{
+"code": "FLD-19",
+"name": "Four-Corner Cone Touch & Toss",
+"category": "Fielding",
+"role": "warmup",
+"minPlayers": 4,
+"idealPlayers": 8,
+"maxPlayers": 14,
+"awayBagCompatible": true,
+"space": "12m × 12m square",
+"duration": 15,
+"outcomes": ["warmup", "agility", "catching_close"],
+"intensity": ["fun", "moderate", "high"],
+"diagramType": "diamond",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 5,
+"Training Balls": 3
+},
+"setup": [
+"Place 4 cones in a 10m square and 1 cone in the centre. One feeder stands outside with 3 balls.",
+"Active player starts at the centre cone; feeder shouts a corner ('1, 2, 3, or 4!'), player sprints to touch the cone, turns back to the middle, and takes a catch.",
+"Complete 4 touches and 4 catches per turn, then swap in the next player."
+],
+"cues": "Drop your hips when touching the cone so you push off explosively, and get your eyes up early to find the ball.",
+"rules": {
+"fun": "Time each player's 4-cone circuit—shortest time with zero dropped catches wins.",
+"moderate": "Feeder lobs gentle chest-high catches so players focus on clean deceleration and soft hands.",
+"high": "Feeder mixes low half-volleys and high lobs immediately as the player touches the corner cone."
+}
+},
+{
+"code": "FLD-20",
+"name": "Captain Says: Cricket Reaction Warm-Up",
+"category": "Fielding",
+"role": "warmup",
+"minPlayers": 6,
+"idealPlayers": 14,
+"maxPlayers": 25,
+"awayBagCompatible": true,
+"space": "20m × 20m grid",
+"duration": 15,
+"outcomes": ["warmup", "agility", "cardio"],
+"intensity": ["fun", "moderate", "high"],
+"diagramType": "diamond",
+"diagramImage": "",
+"videoUrl": "",
+"kit": {
+"Cones": 8,
+"Training Balls": 4
+},
+"setup": [
+"Mark a 15m × 15m square with cones. All players jog, side-step, or skip freely inside the box.",
+"Leader calls out cricket commands: 'BOWL!' (shadow bowling action), 'DIVE LEFT/RIGHT!' (controlled sprawl), 'HIGH CATCH!' (jump & catch), or 'SPRINT!' (touch nearest perimeter cone).",
+"In the final 5 minutes, toss 4 balls into the grid for players to underarm-pass continuously while moving."
+],
+"cues": "Keep your head up inside the box to avoid collisions, stay light on your feet, and communicate loudly when passing balls.",
+"rules": {
+"fun": "Last player to touch a perimeter cone on 'SPRINT!' does 5 quick squats.",
+"moderate": "Great ice-breaker warm-up for mixed-ability squads—easy to follow with zero complex setup.",
+"high": "Increase call frequency every 3 seconds and finish with 60 seconds of rapid keep-ball passing."
 }
 }
 ]
