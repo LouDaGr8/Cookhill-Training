@@ -2,31 +2,46 @@
   "outdoor": {
     "label": "The HBMG Shed & Nets",
     "items": {
-      "Cones": 40,
-      "Cricket Balls": 24,
-      "Sets of Stumps": 4,
+      "BOLA Machine": 1,
+      "Batting Nets": 2,
       "Katchet Ramps": 2,
-      "Target Mats": 2
+      "Fielding Bats": 3,
+      "Training Balls": 10,
+      "Cones": 40,
+      "Sets of Spring Back Stumps": 4,
+      "Sets of Flexi Stumps": 2,
+      "Sets of Pop-Up Stumps": 2,
+      "Baseball Mitts": 2
     }
   },
   "indoor": {
-    "label": "Winter Nets Kit Bag",
+    "label": "Winter Nets Kit Pool",
     "items": {
-      "Cones": 20,
-      "Cricket Balls": 18,
-      "Sets of Stumps": 2,
-      "Katchet Ramps": 1,
-      "Target Mats": 1
+      "BOLA Machine": 0,
+      "Batting Nets": 0,
+      "Katchet Ramps": 2,
+      "Fielding Bats": 3,
+      "Training Balls": 10,
+      "Cones": 40,
+      "Sets of Spring Back Stumps": 4,
+      "Sets of Flexi Stumps": 2,
+      "Sets of Pop-Up Stumps": 2,
+      "Baseball Mitts": 2
     }
   },
   "prematch": {
     "label": "Away Match Kit Bag",
     "items": {
-      "Cones": 12,
-      "Cricket Balls": 6,
-      "Sets of Stumps": 1,
+      "BOLA Machine": 0,
+      "Batting Nets": 0,
       "Katchet Ramps": 1,
-      "Target Mats": 0
+      "Fielding Bats": 1,
+      "Training Balls": 6,
+      "Cones": 10,
+      "Sets of Spring Back Stumps": 0,
+      "Sets of Flexi Stumps": 0,
+      "Sets of Pop-Up Stumps": 1,
+      "Baseball Mitts": 1
     }
   }
 }
